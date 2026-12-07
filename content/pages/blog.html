@@ -1,0 +1,449 @@
+<!--@@pre@@--><script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const headerHeight = document.querySelector(".top-strip").offsetHeight +
+            document.querySelector(".navbar").offsetHeight;
+        document.querySelector(".hero-section").style.marginTop = headerHeight + "px";
+    });
+</script>
+
+
+
+<style>
+    .card-item {
+        height: fit-content;
+        border-radius: 16px;
+        overflow: hidden;
+        background: #1313130D;
+        transition: box-shadow 0.3s ease;
+        cursor: pointer;
+        padding: 8px;
+    }
+
+    .card-item:hover {
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+    }
+
+    .card-item img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        display: block;
+        border-radius: 16px;
+    }
+
+    .card-body-custom {
+        padding: 6px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .card-text-wrap h6 {
+        font-size: 15px;
+        font-weight: 700;
+        margin-bottom: 6px;
+        color: #111;
+        line-height: 1.4;
+    }
+
+    .card-text-wrap p {
+        font-size: 13px;
+        color: #555;
+        margin: 0;
+        line-height: 1.5;
+    }
+
+    .arrow-btn {
+        min-width: 40px;
+        height: 40px;
+        width: 40px;
+        border-radius: 50%;
+        background: #111;
+        border: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition: background 0.3s ease;
+    }
+
+    .arrow-btn svg {
+        transition: transform 0.3s ease;
+        fill: none;
+        stroke: #fff;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .card-item:hover .arrow-btn {
+        background: #333;
+    }
+
+    .card-item:hover .arrow-btn svg {
+        transform: rotate(-45deg);
+    }
+
+    .grid-wrapper {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    @media (max-width: 1024px) {
+        .grid-wrapper {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (max-width: 576px) {
+        .grid-wrapper {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<!--@@head@@-->
+            <link rel="canonical" href="https://makerspacemasters.com/blog" />
+    <!--@@seo@@-->        
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://makerspacemasters.com/blog#webpage",
+      "url": "https://makerspacemasters.com/blog",
+      "name": "STEM & Makerspace Education Blog | Makerspace Masters",
+      "description": "Explore articles on makerspaces, hands-on learning, future-ready classrooms, innovation in education, and building creativity through making.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://makerspacemasters.com/#website"
+      },
+      "about": {
+        "@id": "https://makerspacemasters.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://makerspacemasters.com/#organization"
+      },
+      "mainEntity": {
+        "@id": "https://makerspacemasters.com/blog#blog"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://makerspacemasters.com/blog#blog",
+      "name": "Makerspace Masters Blog",
+      "url": "https://makerspacemasters.com/blog",
+      "description": "Insights and resources on makerspaces, STEM education, hands-on learning, creativity, and future-ready classrooms.",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://makerspacemasters.com/#organization"
+      },
+      "blogPost": [
+        {
+          "@type": "BlogPosting",
+          "@id": "https://makerspacemasters.com/blog#how-makerspaces-spark-creativity",
+          "url": "https://makerspacemasters.com/blog#how-makerspaces-spark-creativity",
+          "name": "How makerspaces spark creativity",
+          "description": "Exploring why hands-on learning beats textbooks."
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://makerspacemasters.com/blog#designing-future-ready-classrooms",
+          "url": "https://makerspacemasters.com/blog#designing-future-ready-classrooms",
+          "name": "Designing future-ready classrooms",
+          "description": "Simple shifts that make learning more engaging and help projects turn students into problem solvers."
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://makerspacemasters.com/blog#building-confidence-by-making",
+          "url": "https://makerspacemasters.com/blog#building-confidence-by-making",
+          "name": "Building confidence by making",
+          "description": "How hands-on projects help students build confidence and become problem solvers."
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://makerspacemasters.com/blog#enhancing-user-experience-through-design",
+          "url": "https://makerspacemasters.com/blog#enhancing-user-experience-through-design",
+          "name": "Enhancing user experience through design",
+          "description": "Lessons from schools adopting makerspaces globally."
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://makerspacemasters.com/blog#scaling-innovation-in-education",
+          "url": "https://makerspacemasters.com/blog#scaling-innovation-in-education",
+          "name": "Scaling innovation in education",
+          "description": "Lessons from schools adopting makerspaces globally."
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://makerspacemasters.com/blog#implementing-sustainable-practices-in-technology",
+          "url": "https://makerspacemasters.com/blog#implementing-sustainable-practices-in-technology",
+          "name": "Implementing sustainable practices in technology",
+          "description": "Lessons from schools adopting makerspaces globally."
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://makerspacemasters.com/blog#fostering-collaboration-in-remote-teams",
+          "url": "https://makerspacemasters.com/blog#fostering-collaboration-in-remote-teams",
+          "name": "Fostering collaboration in remote teams",
+          "description": "Lessons from schools adopting makerspaces globally."
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://makerspacemasters.com/blog#advancing-accessibility-in-digital-platforms",
+          "url": "https://makerspacemasters.com/blog#advancing-accessibility-in-digital-platforms",
+          "name": "Advancing accessibility in digital platforms",
+          "description": "Lessons from schools adopting makerspaces globally."
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://makerspacemasters.com/blog#blog-post-list",
+      "name": "Latest Blog Posts",
+      "url": "https://makerspacemasters.com/blog",
+      "numberOfItems": 8,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "url": "https://makerspacemasters.com/blog#how-makerspaces-spark-creativity",
+          "name": "How makerspaces spark creativity"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "url": "https://makerspacemasters.com/blog#designing-future-ready-classrooms",
+          "name": "Designing future-ready classrooms"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "url": "https://makerspacemasters.com/blog#building-confidence-by-making",
+          "name": "Building confidence by making"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "url": "https://makerspacemasters.com/blog#enhancing-user-experience-through-design",
+          "name": "Enhancing user experience through design"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "url": "https://makerspacemasters.com/blog#scaling-innovation-in-education",
+          "name": "Scaling innovation in education"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "url": "https://makerspacemasters.com/blog#implementing-sustainable-practices-in-technology",
+          "name": "Implementing sustainable practices in technology"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "url": "https://makerspacemasters.com/blog#fostering-collaboration-in-remote-teams",
+          "name": "Fostering collaboration in remote teams"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "url": "https://makerspacemasters.com/blog#advancing-accessibility-in-digital-platforms",
+          "name": "Advancing accessibility in digital platforms"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://makerspacemasters.com/blog#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://makerspacemasters.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://makerspacemasters.com/blog"
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+    
+    <!--@@css@@-->    
+    
+        <link rel="preload" as="style" href="{{vite:resources/css/index.css}}" /><link rel="stylesheet" href="{{vite:resources/css/index.css}}" />
+
+<!--@@main@@-->
+        
+    <div class="hero-section">
+        <div class="misson-wrapper section-wrapper">
+            <div class="section-headings">
+                <h1 class="montserrat text-center" style="font-size:inherit;line-height:inherit;margin:0;font-weight:inherit;">One Mission. Four Ways to Build It.</h1>
+                <p class="montserrat text-center">Each division serves a different purpose, but they all lead to
+                    real-world
+                    innovation.
+                </p>
+            </div>
+        </div>
+
+        <div class="advantage-section content-section mt-5">
+            <div class="grid-wrapper">
+
+                <div class="card-item">
+                    <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=400&q=80"
+                        alt="Makerspaces spark creativity" />
+                    <div class="card-body-custom">
+                        <div class="card-text-wrap">
+                            <h6>How makerspaces spark creativity</h6>
+                            <p>Exploring why hands-on learning beats textbooks.</p>
+                        </div>
+                        <button class="arrow-btn">
+                            <svg width="18" height="18" viewBox="0 0 24 24">
+                                <line x1="5" y1="12" x2="19" y2="12" />
+                                <polyline points="12 5 19 12 12 19" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card-item">
+                    <img src="https://images.unsplash.com/photo-1581092334651-ddf26d9a09d0?w=400&q=80"
+                        alt="Future-ready classrooms" />
+                    <div class="card-body-custom">
+                        <div class="card-text-wrap">
+                            <h6>Designing future-ready classrooms</h6>
+                            <p>Simple shifts that make learning more engaging. How projects turn students into problem
+                                solvers.</p>
+                        </div>
+                        <button class="arrow-btn">
+                            <svg width="18" height="18" viewBox="0 0 24 24">
+                                <line x1="5" y1="12" x2="19" y2="12" />
+                                <polyline points="12 5 19 12 12 19" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card-item">
+                    <img src="https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?w=400&q=80"
+                        alt="Building confidence" />
+                    <div class="card-body-custom">
+                        <div class="card-text-wrap">
+                            <h6>Building confidence by making</h6>
+                            <p>How projects turn students.</p>
+                        </div>
+                        <button class="arrow-btn">
+                            <svg width="18" height="18" viewBox="0 0 24 24">
+                                <line x1="5" y1="12" x2="19" y2="12" />
+                                <polyline points="12 5 19 12 12 19" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card-item">
+                    <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=400&q=80"
+                        alt="Enhancing user experience" />
+                    <div class="card-body-custom">
+                        <div class="card-text-wrap">
+                            <h6>Enhancing user experience through design</h6>
+                            <p>Lessons from schools adopting makerspaces globally. How projects turn students into problem solvers. How projects turn students into problem solvers. Lessons from schools adopting makerspaces globally.</p>
+                        </div>
+                        <button class="arrow-btn">
+                            <svg width="18" height="18" viewBox="0 0 24 24">
+                                <line x1="5" y1="12" x2="19" y2="12" />
+                                <polyline points="12 5 19 12 12 19" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card-item">
+                    <img src="https://images.unsplash.com/photo-1517420704952-d9f39e95b43e?w=400&q=80"
+                        alt="Scaling innovation" />
+                    <div class="card-body-custom">
+                        <div class="card-text-wrap">
+                            <h6>Scaling innovation in education</h6>
+                            <p>Lessons from schools.</p>
+                        </div>
+                        <button class="arrow-btn">
+                            <svg width="18" height="18" viewBox="0 0 24 24">
+                                <line x1="5" y1="12" x2="19" y2="12" />
+                                <polyline points="12 5 19 12 12 19" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card-item">
+                    <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=400&q=80"
+                        alt="Sustainable practices" />
+                    <div class="card-body-custom">
+                        <div class="card-text-wrap">
+                            <h6>Implementing sustainable practices in technology</h6>
+                            <p>Lessons from schools adopting makerspaces globally.</p>
+                        </div>
+                        <button class="arrow-btn">
+                            <svg width="18" height="18" viewBox="0 0 24 24">
+                                <line x1="5" y1="12" x2="19" y2="12" />
+                                <polyline points="12 5 19 12 12 19" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card-item">
+                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=400&q=80"
+                        alt="Fostering collaboration" />
+                    <div class="card-body-custom">
+                        <div class="card-text-wrap">
+                            <h6>Fostering collaboration in remote teams</h6>
+                            <p>Lessons from schools adopting makerspaces globally. How projects turn students into problem
+                                solvers.</p>
+                        </div>
+                        <button class="arrow-btn">
+                            <svg width="18" height="18" viewBox="0 0 24 24">
+                                <line x1="5" y1="12" x2="19" y2="12" />
+                                <polyline points="12 5 19 12 12 19" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card-item">
+                    <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?w=400&q=80"
+                        alt="Advancing accessibility" />
+                    <div class="card-body-custom">
+                        <div class="card-text-wrap">
+                            <h6>Advancing accessibility in digital platforms</h6>
+                            <p>Lessons from schools adopting.</p>
+                        </div>
+                        <button class="arrow-btn">
+                            <svg width="18" height="18" viewBox="0 0 24 24">
+                                <line x1="5" y1="12" x2="19" y2="12" />
+                                <polyline points="12 5 19 12 12 19" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!--@@js@@-->
+        <link rel="modulepreload" as="script" href="{{vite:resources/js/index.js}}" /><script type="module" src="{{vite:resources/js/index.js}}"></script>

@@ -1,0 +1,46 @@
+# Makerspace Masters
+
+> Makerspace Masters designs, delivers, and manages premium innovation labs and hands-on learning spaces for schools, colleges, and educational institutions across India and globally. Fully aligned with NEP 2020, offering end-to-end solutions including infrastructure setup, cutting-edge equipment, structured curriculum, teacher enablement, LMS, and ongoing operational support.
+
+## Overview
+
+Makerspace Masters transforms traditional classrooms into experiential maker hubs. We empower students with future-ready skills in STEM, Robotics, Artificial Intelligence, Mechatronics, 3D Printing, Woodworking, Pottery, and Composite Innovation.
+
+- Canonical Website: https://makerspacemasters.com
+- Contact Email: hello@makerspacemasters.com
+- Toll-Free Phone: 1800-547-7600
+- Region: India (Pan-India & International Deployments)
+
+## Key Pages & Offerings
+
+- [Home](https://makerspacemasters.com/): Comprehensive lab setup for schools and institutions, feature highlights, virtual walkthroughs, and lab modules.
+- [About Us](https://makerspacemasters.com/about-us): Vision, founder's mission (Darpan Sethi), leadership team, and educational philosophy.
+- [Makerspace Masters](https://makerspacemasters.com/makerspace-masters): End-to-end K-12 school innovation lab setup, curriculum, and technology integration.
+- [Makerspace-X](https://makerspacemasters.com/makerspace-masters-x): Advanced next-generation innovation labs for experiential STEAM learning and prototyping.
+- [Makerspace Arena](https://makerspacemasters.com/makerspace-masters-arena): Interactive innovation arenas, hackathons, maker expos, and student competition platforms.
+- [Franchise Opportunities](https://makerspacemasters.com/makerspace-masters-franchise): Partnership and franchise models to establish maker hubs and learning centers.
+- [Kaushal Initiative](https://makerspacemasters.com/makerspace-Kaushal): Vocational skills and vocational lab enablement aligned with skill-building frameworks.
+- [Contact Us](https://makerspacemasters.com/contact): Enquiries, lab setup consultations, and free demo bookings.
+
+## Core Lab Modules & Disciplines
+
+- **STEM & Tinkering**: Hands-on science, technology, engineering, and mathematics kits and experiments.
+- **Robotics & Automation**: Microcontrollers, sensors, actuators, and autonomous robot building.
+- **Artificial Intelligence & Coding**: Machine learning fundamentals, computer vision, block coding, and Python programming.
+- **3D Printing & Rapid Prototyping**: Additive manufacturing, CAD modeling, and product design.
+- **Mechatronics**: Integration of mechanical, electrical, and electronic systems.
+- **Woodworking & Carpentry**: Safe, hands-on fabrication tools and material crafting.
+- **Pottery & Clay Modeling**: Tactile design, spatial awareness, and creative artistry.
+- **Composite Labs**: Comprehensive multi-disciplinary spaces merging digital design and physical fabrication.
+
+## Educational Articles & Insights
+
+- [Beyond Atal Tinkering](https://makerspacemasters.com/blogs/beyond-atal-tinkering): How modern school labs evolve beyond standard ATL setups.
+- [The Innovation Advantage](https://makerspacemasters.com/blogs/the-innovation-advantage): Why experiential learning gives schools and students a competitive edge.
+- [The Third Digital Revolution](https://makerspacemasters.com/blogs/third-digital-revolution): Digital fabrication, personal manufacturing, and the future of work.
+- [Startup School Revolution](https://makerspacemasters.com/blogs/startup-school-revolution): Fostering entrepreneurship and innovation mindsets from school age.
+
+## Canonical Domain Information
+
+- Primary & Canonical Domain: `https://makerspacemasters.com`
+- Note: The site strictly resolves to `makerspacemasters.com` (non-www). All `www` requests redirect with HTTP 301 to the canonical domain.

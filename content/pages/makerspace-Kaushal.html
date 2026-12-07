@@ -1,0 +1,1637 @@
+<!--@@pre@@--><style>
+    .stat-card {
+        border-radius: 16px;
+        padding: 40px 24px;
+        text-align: center;
+        height: 100%;
+    }
+
+    .icon-feature-card {
+        padding: 20px 16px;
+    }
+
+    .icon-feature-card i {
+        display: block;
+        margin: 0 auto 1rem;
+        font-size: 2.5rem;
+    }
+
+    /* Hover paragraph */
+    .ma-hover-text {
+        opacity: 0 !important;
+        max-height: 0 !important;
+        overflow: hidden !important;
+        transform: translateY(10px) !important;
+        transition: all 0.35s ease !important;
+    }
+
+    .ma-card:hover .ma-hover-text {
+        opacity: 1 !important;
+        max-height: 200px !important;
+        transform: translateY(0) !important;
+    }
+
+    /* Card styling */
+    .ma-card {
+        border-radius: 24px !important;
+        border: none !important;
+        overflow: hidden !important;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08) !important;
+        height: 100% !important;
+        padding: 20px !important;
+        background-color: #dbd9d9 !important;
+    }
+
+    .ma-card img {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+        border-radius: 24px !important;
+    }
+
+    .ma-card-body {
+        padding: 1.25rem !important;
+    }
+
+    .ma-card-title {
+        font-weight: 600 !important;
+        font-size: 1.1rem !important;
+    }
+
+    .ma-card-text {
+        color: #6c757d !important;
+        font-size: 0.95rem !important;
+    }
+
+    /* Large image fix */
+    .ma-hero-img {
+        height: 320px !important;
+    }
+
+    @media (min-width: 992px) {
+        .ma-hero-img {
+            height: 100% !important;
+        }
+    }
+</style>
+
+<style>
+    .faq-section {
+        align-content: baseline;
+
+    }
+
+    .faq-tab-btn {
+        border: 2px solid #bbb;
+        border-radius: 12px;
+        padding: 4px 12px;
+        font-weight: 400;
+        font-size: 18px;
+        color: #4C4C4C;
+        transition: background 0.2s, color 0.2s;
+        cursor: pointer;
+    }
+
+    .faq-tab-btn.active {
+        background: #222;
+        color: #fff;
+        border-color: #222;
+    }
+
+    .faq-accordion {
+        display: none;
+        margin: 0 auto;
+    }
+
+    .faq-accordion.active {
+        display: block;
+    }
+
+    .faq-item {
+        border-radius: 24px;
+        margin-bottom: 16px;
+        box-shadow: 0px 3px 0px #0000000d;
+        overflow: hidden;
+    }
+
+    .faq-question {
+        width: 100%;
+        text-align: left;
+        background: none;
+        border: none;
+        outline: none;
+        font-size: 1.2rem;
+        font-weight: 400;
+        padding: 10px 32px;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: background 0.2s;
+        font-family: "Work Sans", sans-serif;
+    }
+
+    .faq-question:hover {
+        background: #f0f0f0;
+    }
+
+    .faq-plus {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #00000096;
+        margin-left: 12px;
+        transition: transform 0.2s;
+    }
+
+    .faq-item.open {
+        background: #3030300d;
+    }
+
+    .faq-item.open .faq-plus {
+        transform: rotate(45deg);
+    }
+
+    .faq-answer {
+        font-family: "Work Sans", sans-serif;
+        max-height: 0;
+        overflow: hidden;
+        padding: 0 32px;
+        font-size: 1.1rem;
+        color: #4C4C4C;
+        font-weight: 400;
+        line-height: 28px;
+        width: 90%;
+        text-align: left;
+        transition:
+            max-height 0.4s cubic-bezier(0.6, 0.2, 0.1, 1),
+            padding 0.4s cubic-bezier(0.6, 0.2, 0.1, 1);
+    }
+
+    .faq-item.open .faq-answer {
+        max-height: 400px;
+        padding: 0 32px 15px 32px;
+    }
+
+    .faq-item.open .faq-answer {
+        display: block;
+    }
+
+    .faq-answer ul li {
+        color: #4C4C4C !important;
+        font-weight: 400 !important;
+    }
+</style>
+
+
+
+<style>
+    /* ===== Hover list behavior (reference style) ===== */
+
+    /* Option container */
+    .option-box-bg {
+        padding: 16px 18px;
+        border-radius: 14px;
+        cursor: pointer;
+        transition: all 0.35s ease;
+    }
+
+    /* TITLE — light by default */
+    .option-box-bg h3 {
+        font-weight: 600;
+        font-size: 15px;
+        margin-bottom: 4px;
+        color: #000;
+        opacity: 0.35;
+        display: flex;
+        align-items: center;
+        transition: all 0.35s ease;
+    }
+
+    /* DESCRIPTION — hidden by default */
+    .option-box-bg p {
+        font-family: "Work Sans", sans-serif;
+        font-size: 14px;
+        line-height: 22px;
+        font-weight: 400;
+        color: #000;
+        opacity: 0;
+        max-height: 0;
+        overflow: hidden;
+        transform: translateY(-4px);
+        transition: all 0.35s ease;
+    }
+
+    /* ICON — light */
+    .option-box-bg .mr-bg {
+        opacity: 0.35;
+        transition: all 0.35s ease;
+    }
+
+    /* ===== HOVER / ACTIVE ===== */
+
+    .option-box-bg:hover,
+    .option-box-bg.active {
+        background: #f2f2f2;
+    }
+
+    .option-box-bg:hover h3,
+    .option-box-bg.active h3 {
+        opacity: 1;
+        font-weight: 700;
+    }
+
+    .option-box-bg:hover p,
+    .option-box-bg.active p {
+        opacity: 0.85;
+        max-height: 140px;
+        transform: translateY(0);
+    }
+
+    .option-box-bg:hover .mr-bg,
+    .option-box-bg.active .mr-bg {
+        opacity: 1;
+    }
+
+    .explore-creator-innovator-portion {
+        margin-top: 7rem
+    }
+
+    .membership-section-bg {
+        min-height: 80vh !important;
+        background: url("{{site}}/images/franchise/bg-hover.png") no-repeat center center/cover;
+        position: relative;
+        padding: 15px;
+        border-radius: 40px
+    }
+
+
+
+    /* Card design */
+    .membership-card {
+        background: #fff;
+        border-radius: 25px;
+        padding: 20px;
+        max-width: 400px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        margin-bottom: 10px;
+        color: #000;
+    }
+
+    .membership-card-bg {
+        width: 650px;
+        background: #fff;
+        border-radius: 25px;
+        padding: 20px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        margin-bottom: 10px;
+        color: #000;
+        text-align: left
+    }
+
+
+    .membership-card h3 {
+        font-weight: 700;
+        font-size: 28px;
+        margin-bottom: 10px;
+    }
+
+    .membership-card-bg h3 {
+        font-weight: 700;
+        font-size: 15px;
+        margin-bottom: 5px;
+    }
+
+    .membership-card-bg p {
+        font-family: "Work Sans", sans-serif;
+        font-size: 15px;
+        line-height: 28px;
+        font-weight: 400;
+        color: #lightgray;
+
+    }
+
+
+    .membership-card ul {
+        padding-left: 20px;
+        margin-bottom: 25px;
+        text-align: left;
+        color: #000;
+    }
+
+    .membership-card li {
+        color: #000 !important
+    }
+
+    .membership-btn {
+        position: absolute;
+        background: black;
+        color: white;
+        bottom: 100px;
+        border-radius: 8px;
+        padding: 10px 25px;
+        font-size: 14px;
+        font-weight: 600;
+        border: none;
+    }
+
+    .mr-bg {
+        margin-right: 10px
+    }
+</style>
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const headerHeight = document.querySelector(".top-strip").offsetHeight +
+            document.querySelector(".navbar").offsetHeight;
+        document.querySelector(".hero-section").style.marginTop = headerHeight + "px";
+    });
+</script>
+
+
+
+
+<style>
+    /* .bg-image-blue {
+        height: 100vh;
+        width: 100vw;
+        margin: 0;
+        display: grid;
+        place-items: center;
+        place-content: center;
+        background:
+            linear-gradient(90deg, rgba(2, 38, 64, 0.9) 0%, rgba(45, 86, 118, 0.9) 100%),
+            var(--bg-img) no-repeat center / cover;
+
+
+    } */
+
+    .bg-image-blue {
+        height: 100vh;
+        width: 100vw;
+        margin: 0;
+
+        display: grid;
+        place-items: center;
+
+        background-image:
+            linear-gradient(90deg,
+                rgba(2, 38, 64, 0.9) 0%,
+                rgba(45, 86, 118, 0.9) 100%),
+            var(--bg-img);
+
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: cover;
+    }
+
+    @media screen and (max-width:600px) {
+        .bg-image-blue {
+            height: auto !important;
+            padding: 10px;
+        }
+
+        .image-portion {
+            flex-direction: column;
+        }
+    }
+
+    .build-text {
+        font-size: 44px;
+        font-weight: 600;
+        color: #fff !important;
+    }
+
+    .build-sub-text {
+        font-size: 24px;
+        font-weight: 500;
+        color: #BDBDBD;
+    }
+
+
+    .blue-card-arena {
+        max-width: 400px;
+        height: 500px;
+        border-radius: 40px;
+        padding: 20px;
+        background: rgba(23, 37, 54, 0.2);
+        backdrop-filter: blur(1px);
+        position: relative;
+        overflow: hidden;
+    }
+
+    /* Wrap inner content */
+    .inner-zoom-wrapper {
+        transform: scale(1.15);
+        /* 🔥 Default = ZOOM IN */
+        transition: 0.4s ease;
+        padding: 13px;
+    }
+
+    /* 🔥 On hover = ZOOM OUT (normal size) */
+    .blue-card-arena:hover .inner-zoom-wrapper {
+        transform: scale(1);
+    }
+
+    .image-portion-card img {
+        width: 100%;
+        border-radius: 25px;
+
+        transition: 0.4s ease;
+    }
+
+    .blue-card-arena:hover .image-portion-card img {
+        opacity: 1;
+    }
+
+    /* Default = only 1 line */
+    .blue-card-arena p {
+        margin: 0;
+        /* remove space above & below */
+        padding: 0;
+        /* remove extra padding */
+        margin-top: 12px;
+        /* add only the space you want */
+        font-size: 15px;
+        font-weight: 500;
+        color: rgba(255, 255, 255, 0.7);
+        display: -webkit-box;
+        -webkit-line-clamp: 1;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        transition: 0.4s ease;
+    }
+
+    .blue-card-arena:hover p {
+        -webkit-line-clamp: unset;
+        color: white;
+    }
+</style>
+
+
+<style>
+    .outer-tab-arena {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 24px;
+        margin: 0;
+    }
+
+    .outer-tab-arena button {
+        color: #4C4C4C;
+        font-family: 'Work Sans';
+        font-weight: 500;
+        font-style: Medium;
+        font-size: 18px;
+        line-height: 28px;
+        border: 1px solid #4C4C4C;
+        padding: 8px 16px;
+        border-radius: 16px;
+    }
+
+    .outer-tab-arena button.active {
+        background-color: #131313;
+        color: #F5F5F5;
+        transition: all 0.3s ease;
+    }
+
+    .experience-connect-section {
+        --active-tab-bg-color: #f6e2e1;
+    }
+
+    .outer-tab-arena {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        position: relative;
+        z-index: 2;
+        margin-top: -5px;
+    }
+
+    .tab-button-container-arena.active {
+        position: relative;
+        background-color: var(--active-tab-bg-color);
+        padding: 10px;
+        border-radius: 18px 18px 0 0;
+    }
+
+
+
+    @media screen and (max-width:600px) {
+        .outer-tab-arena button {
+            line-height: 18px;
+            font-size: 8px;
+            padding: 1px 8px;
+            border-radius: 7px;
+
+        }
+
+        .tab-button-container-arena.active {
+            position: relative;
+            border-radius: 13px 13px 0 0;
+            padding: 5px !important;
+        }
+
+    }
+
+    @media screen and (max-width: 400px) {
+        .membership-card-bg {
+            width: 310px !important;
+            padding: 5px;
+            margin-left: -11px;
+        }
+
+        .membership-btn {
+            position: static !important;
+
+        }
+
+        .membership-section-bg {
+            padding: 10px !important;
+        }
+    }
+
+    /* @media screen and (max-width: 768px) {
+        .membership-card-bg {
+        width: 530px !important;
+        padding: 5px;
+        margin-left: -11px;
+    }
+    .membership-btn {
+        position: static !important;
+       
+    }
+    .membership-section-bg {
+        padding: 10px !important;
+    }
+} */
+</style>
+
+<script>
+    window.advantageSectionData = [{
+            image: '{{site}}/images/franchise/Image1.png'
+        },
+        {
+            image: '{{site}}/images/franchise/Image2.png'
+        },
+        {
+            image: '{{site}}/images/franchise/Image3.png'
+        },
+        {
+            image: '{{site}}/images/franchise/Image4.png'
+        }
+    ];
+</script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const advantageNav = document.querySelector('.advantage-nav');
+
+        // If the advantage section isn't on the page, don't run the script
+        if (!advantageNav) {
+            return;
+        }
+
+        const navItems = advantageNav.querySelectorAll('.advantage-nav-item');
+        const advantageImage = document.querySelector('.advantage-image');
+        let currentIndex = 0;
+        let intervalId;
+
+        // Data for the images is now read from the Blade template
+        const advantageData = window.advantageSectionData || [];
+
+        const setActiveItem = (index) => {
+            // Guard against missing data
+            if (!advantageData[index]) return;
+
+            navItems.forEach((item, i) => {
+                item.classList.remove('active');
+                if (i === index) {
+                    item.classList.add('active');
+                }
+            });
+
+            // Update the main image with a smoother fade transition
+            if (advantageImage) {
+                // 1. Start fading the image out
+                advantageImage.style.opacity = '0';
+
+                // 2. Wait for the fade-out to finish, then change the source
+                setTimeout(() => {
+                    advantageImage.src = advantageData[index].image;
+                    // 3. Fade the new image back in
+                    advantageImage.style.opacity = '1';
+                }, 600); // This duration should match the CSS transition time
+            }
+        };
+
+        const startAutoPlay = () => {
+            clearInterval(intervalId); // Clear previous interval
+            intervalId = setInterval(() => {
+                currentIndex = (currentIndex + 1) % navItems.length;
+                setActiveItem(currentIndex);
+            }, 5000); // 3 seconds
+        };
+
+        navItems.forEach((item, index) => {
+            item.addEventListener('click', () => {
+                clearInterval(intervalId); // Stop the autoplay on click
+                currentIndex = index;
+                setActiveItem(currentIndex);
+            });
+        });
+
+        // Initial setup
+        if (navItems.length > 0) {
+            setActiveItem(0);
+            startAutoPlay();
+        }
+    });
+</script>
+
+
+
+<script>
+    window.experienceSectionData = [{
+            key: "Work with Life Forms",
+            bgColor: "#FC3E331A",
+            spanColor: "#f6e2e1",
+            grades: [{
+                    grade: "Grade 6",
+                    subtitle: "Exposure",
+                    points: ["School Kitchen Garden", "Biodiversity Register", "School Kitchen Garden"]
+                },
+                {
+                    grade: "Grade 7",
+                    subtitle: "Exploration",
+                    points: ["Plant Nursery", "Habitat Garden", "Plant Nursery"]
+                },
+                {
+                    grade: "Grade 8",
+                    subtitle: "Application",
+                    points: ["Hydroponics", "Animal Care", "Hydroponics"]
+                }
+            ]
+        },
+        {
+            key: "Work with Materials & Machines",
+            bgColor: "#e1f2da",
+            spanColor: "#e1f2da",
+            grades: [{
+                    grade: "Grade 6",
+                    subtitle: "Exposure",
+                    points: ["Basic Woodworking", "Simple Circuits", "Paper Craft"]
+                },
+                {
+                    grade: "Grade 7",
+                    subtitle: "Exploration",
+                    points: ["3D Printing Basics", "Electronics Assembly", "Metal Craft"]
+                },
+                {
+                    grade: "Grade 8",
+                    subtitle: "Application",
+                    points: ["CNC Machining", "Robotics Build", "Laser Cutting"]
+                }
+            ]
+        },
+        {
+            key: "Human Services",
+            bgColor: "#e6e9f6",
+            spanColor: "#e6e9f6",
+            grades: [{
+                    grade: "Grade 6",
+                    subtitle: "Exposure",
+                    points: ["Community Mapping", "Elder Care Visit", "Food Distribution"]
+                },
+                {
+                    grade: "Grade 7",
+                    subtitle: "Exploration",
+                    points: ["Health Awareness Drive", "Waste Management", "Peer Tutoring"]
+                },
+                {
+                    grade: "Grade 8",
+                    subtitle: "Application",
+                    points: ["Social Enterprise", "Accessibility Audit", "Community App"]
+                }
+            ]
+        }
+    ];
+</script>
+
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+
+        const imageElement = document.querySelector(".experience-image-wrapper img");
+        const titleElement = document.querySelector(".experience-item-title");
+        const descElement = document.querySelector(".experience-item-desc");
+        const tagsElement = document.querySelector(".experience-item-tags")
+        const tabContainer = document.querySelector(".experience-tab-container");
+        const buttons = document.querySelectorAll(".outer-tab-arena button");
+        const toolsIconsContainer = document.querySelector(".tools-icons-container");
+
+
+        // function updateExperienceContent(key) {
+        //     const data = window.experienceSectionData.find(item => item.key === key);
+        //     if (!data) return;
+        //     imageElement.classList.add("fade-out");
+        //     titleElement.classList.add("fade-out");
+        //     descElement.classList.add("fade-out");
+        //     document.querySelector(".experience-connect-grid").style.backgroundColor = data.bgColor;
+
+        //     setTimeout(() => {
+        //         imageElement.src = data.image;
+        //         titleElement.textContent = data.title;
+        //         descElement.textContent = data.description;
+        //         tagsElement.innerHTML = data.tags.map(tag => `<h6>${tag}</h6>`).join("");
+
+
+        //         toolsIconsContainer.innerHTML = "";
+
+        //         data.icons.forEach(iconUrl => {
+        //             const img = document.createElement("img");
+        //             img.src = iconUrl;
+        //             img.className = "tool-icon";
+        //             toolsIconsContainer.appendChild(img);
+        //         });
+
+        //         //   tabContainer.innerHTML = "";
+        //         //   data.tabs.forEach(tab => {
+        //         //     const div = document.createElement("div");
+        //         //     div.className = "experience-tab-content";
+        //         //     div.innerHTML = `<span><img src='images/makerspace/icons/icon.png' alt="icon"></span>
+        //         //      <span class="tab-point">${tab}</span>`;
+
+        //         //     tabContainer.appendChild(div);
+        //         //   });
+
+        //         imageElement.classList.remove("fade-out");
+        //         titleElement.classList.remove("fade-out");
+        //         descElement.classList.remove("fade-out");
+
+        //         imageElement.classList.add("fade-in");
+        //         titleElement.classList.add("fade-in");
+        //         descElement.classList.add("fade-in");
+
+        //         setTimeout(() => {
+        //             imageElement.classList.remove("fade-in");
+        //             titleElement.classList.remove("fade-in");
+        //             descElement.classList.remove("fade-in");
+        //         }, 400);
+        //     }, 200);
+        // }
+
+        function updateExperienceContent(key) {
+            const data = window.experienceSectionData.find(item => item.key === key);
+            if (!data) return;
+
+            const grid = document.querySelector(".experience-connect-grid");
+            const cardsWrapper = document.querySelector(".grade-cards-wrapper");
+
+            grid.style.backgroundColor = data.bgColor;
+
+            cardsWrapper.innerHTML = data.grades.map(g => `
+        <div class="col-12 col-md-4">
+            <div class="grade-card">
+                <h5 class="fw-bold mb-1">${g.grade}</h5>
+                <p class="text-muted mb-3" style="font-size:0.9rem;">${g.subtitle}</p>
+                <ul class="grade-point-list">
+                    ${g.points.map(p => `<li>${p}</li>`).join("")}
+                </ul>
+            </div>
+        </div>
+    `).join("");
+        }
+
+        buttons.forEach(button => {
+            button.addEventListener("click", () => {
+                const selectedKey = button.textContent.trim();
+                const newdata = window.experienceSectionData.find(item => item.key ===
+                    selectedKey);
+
+                buttons.forEach(btn => {
+                    btn.classList.remove("active");
+                    btn.parentElement.classList.remove("active");
+                    // btn.parentElement.style.backgroundColor = "transparent";
+
+                });
+
+                button.classList.add("active");
+
+                const parentSpan = button.parentElement;
+                parentSpan.classList.add("active");
+
+                // parentSpan.style.backgroundColor = newdata.spanColor;
+
+                const section = document.querySelector(".experience-connect-section");
+                section.style.setProperty('--active-tab-bg-color', newdata.spanColor);
+
+
+                updateExperienceContent(selectedKey);
+            });
+        });
+
+
+        updateExperienceContent("Work with Life Forms");
+    });
+</script>
+
+<style>
+    /* testimonials section css  */
+    .grade-card {
+        background: #fff;
+        border-radius: 14px;
+        padding: 28px 24px;
+        height: 100%;
+    }
+
+    .grade-point-list {
+        list-style: disc;
+        padding-left: 18px;
+        margin: 0;
+    }
+
+    .grade-point-list li {
+        font-size: 0.92rem;
+        color: #444;
+        margin-bottom: 6px;
+    }
+
+
+    .testimonial-text {
+        background: #1313131c;
+    }
+
+    .swiper-slide p {
+        font-family: "montserrat", sans-serif;
+        font-weight: 600;
+        font-size: var(--fs-2xl);
+        line-height: 40px;
+        color: #131313
+    }
+
+    .swiper-slide-subhead {
+        font-family: "work sans", sans-serif;
+        font-weight: 500;
+        font-size: var(--fs-md);
+        line-height: 30px;
+        color: #4C4C4C;
+        margin-top: 1rem;
+    }
+
+    .slide-wrapper {
+        padding: 1rem 7rem;
+    }
+
+    .custom-arrow {
+        width: 60px !important;
+        height: 60px !important;
+        border-radius: 50% !important;
+        background: #111 !important;
+        color: #fff !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        font-size: 18px !important;
+        font-weight: bold !important;
+        cursor: pointer !important;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2) !important;
+        transition: all 0.3s ease !important;
+    }
+
+    /* Positioning */
+    .swiper-button-prev {
+        left: 15px;
+    }
+
+    .swiper-button-next {
+        right: 15px;
+    }
+
+    .swiper-button-prev,
+    .swiper-button-next {
+        top: 50%;
+        transform: translateY(-50%);
+    }
+
+    /* Hover effect */
+    .custom-arrow:hover {
+        background: #4C4C4C;
+        color: #111;
+    }
+
+    .swiper-button-prev::after,
+    .swiper-button-next::after {
+        display: none !important;
+    }
+</style>
+
+
+
+
+
+
+
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const boxes = document.querySelectorAll(".option-box");
+        const mainImage = document.getElementById("mainImage");
+
+        if (!boxes.length || !mainImage) return;
+
+        boxes.forEach(box => {
+            box.addEventListener("mouseenter", function() {
+                mainImage.src = this.dataset.img;
+                boxes.forEach(b => b.classList.remove("active"));
+                this.classList.add("active");
+            });
+        });
+    });
+</script>
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const boxes = document.querySelectorAll(".option-box-bg");
+        const mainImage = document.getElementById("mainImage-bg");
+
+        if (!boxes.length || !mainImage) return;
+
+        boxes.forEach(box => {
+            box.addEventListener("mouseenter", function() {
+                mainImage.src = this.dataset.img;
+                boxes.forEach(b => b.classList.remove("active"));
+                this.classList.add("active");
+            });
+        });
+    });
+</script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        // FAQ Tab switching
+        const tabButtons = document.querySelectorAll('.faq-tab-btn');
+        const accordions = document.querySelectorAll('.faq-accordion');
+
+        tabButtons.forEach(btn => {
+            btn.addEventListener('click', function() {
+
+                tabButtons.forEach(b => b.classList.remove('active'));
+
+                btn.classList.add('active');
+
+
+                accordions.forEach(tab => tab.classList.remove('active'));
+
+                const target = btn.getAttribute('data-faq-tab');
+                document.getElementById(target).classList.add('active');
+            });
+        });
+
+        // Accordion toggle
+        //  document.querySelectorAll('.faq-question').forEach(q => {
+        //      q.addEventListener('click', function () {
+        //          const item = q.parentElement;
+        //          // Close all other open items in the same accordion group
+        //          item.parentElement.querySelectorAll('.faq-item.open').forEach(openItem => {
+        //              if (openItem !== item) openItem.classList.remove('open');
+        //          });
+        //          // Toggle open state for this item
+        //          item.classList.toggle('open');
+        //      });
+        //  });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.faq-question').forEach(q => {
+                q.addEventListener('click', function() {
+                    const item = q.closest(
+                        '.faq-item'); // FIX: safer than parentElement
+                    const container = item.parentElement;
+
+                    // Close other open items
+                    container.querySelectorAll('.faq-item.open').forEach(openItem => {
+                        if (openItem !== item) {
+                            openItem.classList.remove('open');
+                        }
+                    });
+
+                    // Toggle this item
+                    item.classList.toggle('open');
+                });
+            });
+        });
+
+    });
+</script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        var swiper = new Swiper(".makerspaceSwiper", {
+            slidesPerView: 1, // number of visible slides
+            spaceBetween: 30,
+            loop: true,
+            speed: 2000, // big number -> slow continuous movement feel
+            autoplay: {
+                delay: 4000,
+                disableOnInteraction: false,
+            },
+            navigation: {
+                nextEl: ".swiper-button-next",
+                prevEl: ".swiper-button-prev",
+            }
+        });
+    });
+</script>
+
+<!--@@head@@-->
+            <link rel="canonical" href="https://makerspacemasters.com/makerspace-Kaushal" />
+    <!--@@seo@@-->        
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "@id": "https://makerspacemasters.com/makerspace-Kaushal#service",
+      "name": "Kaushal Bodh: CBSE-Aligned Vocational Skill Labs",
+      "serviceType": "CBSE Kaushal Bodh Lab Design, Setup, Curriculum Implementation, and Teacher Enablement",
+      "url": "https://makerspacemasters.com/makerspace-Kaushal",
+      "description": "Makerspace Masters provides an end-to-end delivery system for CBSE Kaushal Bodh in Classes 6-8, including lab design and setup, NCERT-aligned curriculum, teacher training and facilitation support, assessment systems, and Kaushal Mela execution.",
+      "provider": {
+        "@id": "https://makerspacemasters.com/#organization"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "India"
+      },
+      "audience": [
+        {
+          "@type": "EducationalAudience",
+          "audienceType": "CBSE schools implementing Kaushal Bodh for Classes 6-8"
+        },
+        {
+          "@type": "EducationalAudience",
+          "audienceType": "School principals and academic directors"
+        }
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "@id": "https://makerspacemasters.com/makerspace-Kaushal#delivery-system",
+        "name": "Kaushal Bodh End-to-End Delivery System",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Lab Design & Setup",
+              "description": "Design and buildout of maker infrastructure, including tools, materials, and space layout mapped to the three NCERT work domains."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "NCERT-Aligned Curriculum",
+              "description": "A structured learning framework combining hands-on making with future skills, designed for consistent engagement across learner segments."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Teacher Training & Facilitation Support",
+              "description": "Standard operating procedures, daily workflows, systems, training, and processes to help teachers move from instruction to project facilitation."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Assessment & Kaushal Mela",
+              "description": "Assessment support, ongoing mentorship, updates, and guidance for portfolio documentation, project evaluation, and year-end Kaushal Mela execution."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://makerspacemasters.com/makerspace-Kaushal#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://makerspacemasters.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Kaushal Bodh",
+          "item": "https://makerspacemasters.com/makerspace-Kaushal"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://makerspacemasters.com/makerspace-Kaushal#kaushal-bodh-domains",
+      "name": "Kaushal Bodh Work Domains",
+      "description": "The three NCERT work domains covered through Kaushal Bodh projects in Classes 6-8.",
+      "url": "https://makerspacemasters.com/makerspace-Kaushal",
+      "numberOfItems": 3,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "Course",
+            "name": "Work with Life Forms",
+            "description": "Kaushal Bodh projects focused on working with life forms."
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "Course",
+            "name": "Work with Materials & Machines",
+            "description": "Kaushal Bodh projects focused on working with materials and machines."
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "Course",
+            "name": "Human Services",
+            "description": "Kaushal Bodh projects focused on human services."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+    
+    <!--@@css@@-->    
+    
+        
+    <link rel="preload" as="style" href="{{vite:resources/css/franchise.css}}" /><link rel="stylesheet" href="{{vite:resources/css/franchise.css}}" />
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+
+<!--@@main@@-->
+        
+    <section class="hero-section position-relative text-center mb-5">
+        <!-- Background -->
+        <img src="{{site}}/images/kaushal/kaushal.webp" fetchpriority="high" alt="Makerspace X Background" class="img-fluid w-100 hero-bg">
+
+        <!-- Overlay Image -->
+        <img src="{{site}}/images/makerspace/grey-bg.png" alt="Gray Overlay" class="img-fluid w-100 hero-gray-overlay">
+
+        <!-- Text Content -->
+        <div class="hero-content">
+
+
+            <div class="misson-wrapper section-wrapper">
+                <div class="inner-section-headings text-center mt-4">
+                    <h1 class="main-title mt-3" style="font-size:inherit;line-height:inherit;margin:0;font-weight:inherit;">Kaushal Bodh</h1>
+                    <p class="main-subtitle">What It Is, What It Demands, and How to Get It Right.</p>
+                    <p class="main-desc" style="font-size:15px;">
+                        A complete guide for school principals and academic directors navigating India's new mandatory skill
+                        subject — Classes 6 to 8, effective 2025–26.
+                    </p>
+                    <div class="d-flex justify-content-between align-items-center gap-5 mt-4 text-nowrap ">
+                        <button class="btn btn-light px-4 py-2 fw-semibold join-btn">Mandatory from 2025–26</button>
+                        <button class="btn btn-light px-4 py-2 fw-semibold join-btn">110 hours per year</button>
+                        <button class="btn btn-light px-4 py-2 fw-semibold join-btn">9 projects across 3 years</button>
+                    </div>
+                    <a href="#" class="btn btn-dark px-4 py-2 fw-semibold join-btn mt-5" id="bookDemoBtn">Know More</a>
+                  
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="makerspace-x-Advantage advantage-section  video-section">
+        <div class="interactive-container col-10 p-0 m-auto">
+
+            <div class="misson-wrapper section-wrapper m-auto" style="width:70%;">
+                <div class="inner-section-headings text-center">
+                    <h2 class="main-title">India's First Mandatory Skill Subject.
+                        Here's Exactly What It Means for Your School.</h2>
+                    <p class="main-subtitle" style="font-size:15px;">
+                        Students don't study skills. They build, execute, document, and present real
+                        projects. It is not extracurricular. It is assessed.</p>
+                </div>
+            </div>
+
+            <div class="container mb-5">
+                <div class="row justify-content-center g-4">
+
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="stat-card" style="background:#fde8e8;">
+                            <h5 class="fw-bold mb-1">Mandatory from 2025–26</h5>
+                            <p class="text-muted mb-0">CBSE, Classes 6–8</p>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="stat-card" style="background:#e8f5e9;">
+                            <h5 class="fw-bold mb-1">110 hours per year</h5>
+                            <p class="text-muted mb-0">5 periods per week embedded in timetable</p>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="stat-card" style="background:#ede8f5;">
+                            <h5 class="fw-bold mb-1">9 projects across 3 years</h5>
+                            <p class="text-muted mb-0">3 per year, 1 per domain, minimum</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="container mt-5">
+                <div class="row justify-content-center g-5">
+
+                    <div class="col-12 col-md-6 col-lg-4 text-center">
+                        <div class="icon-feature-card">
+                            <i class="fa-regular fa-building fa-2x mb-4" style="color: #e57373;"></i>
+                            <h5 class="fw-bold mb-3">Infrastructure</h5>
+                            <p class="text-muted mb-0" style="font-size:0.95rem; line-height:1.7;">
+                                Projects across all three domains require physical materials, fabrication tools, growing
+                                setups,
+                                and digital equipment. A repurposed classroom doesn't qualify.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-6 col-lg-4 text-center">
+                        <div class="icon-feature-card">
+                            <i class="fa-solid fa-person-chalkboard fa-2x mb-4" style="color: #81c784;"></i>
+                            <h5 class="fw-bold mb-3">Facilitation Capability</h5>
+                            <p class="text-muted mb-0" style="font-size:0.95rem; line-height:1.7;">
+                                Teachers must shift from instructor to project guide. CBSE mandates facilitator training.
+                                Without it, the subject defaults to a supervised activity period.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-6 col-lg-4 text-center">
+                        <div class="icon-feature-card">
+                            <i class="fa-solid fa-network-wired fa-2x mb-4" style="color: #7986cb;"></i>
+                            <h5 class="fw-bold mb-3">Execution Framework</h5>
+                            <p class="text-muted mb-0" style="font-size:0.95rem; line-height:1.7;">
+                                110 hours needs a session plan, portfolio documentation system, and a Kaushal Mela at
+                                year-end.
+                                That's not something built mid-term from scratch.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+
+        </div>
+    </section>
+
+
+    <section class="experience-connect-section content-section mt-5">
+        <div class="col-10 p-0 ">
+
+            <div class="misson-wrapper section-wrapper">
+                <div class="inner-section-headings text-center">
+                    <h2 class="montserrat">Three Domains. Three Years. One Coherent Skill Arc.</h2>
+                    
+                </div>
+            </div>
+
+
+            <div class="outer-tab-arena">
+                <span class="tab-button-container-arena active">
+                    <button class="active">Work with Life Forms</button>
+                </span>
+                <span class="tab-button-container-arena">
+                    <button>Work with Materials & Machines</button>
+                </span>
+                <span class="tab-button-container-arena">
+                    <button>Human Services</button>
+                </span>
+                
+            </div>
+            <div class="contai ner m y-5">
+                <div class="align-items-center experience-connect-grid">
+
+                    <div class="col-12 experience-content-wrapper"> 
+                        <div class="bg-experience">
+                            <div class="row g-4 grade-cards-wrapper">
+                                
+                            </div>
+                        </div>
+                    </div>
+
+                    
+
+                </div>
+            </div>
+
+
+        <div class="m-auto text-center">
+        <p class="main-subtitle mt-5  " style="font-size:15px;">Each project runs ~30 hours. Every project is assessed through process documentation, output quality, and reflection — not a final exam.</p>
+        <a href="{{site}}/files/Kaushal_Bodh.pdf" download class="btn btn-dark px-4 py-2 fw-semibold join-btn mt-5">Download CBSE curriculum framework</a>
+        </div>
+
+
+
+
+        </div>
+    </section>
+
+    <section id="makerspaceAdvantage" class="advantage-section content-section">
+        <div class="interactive-container col-10 p-0">
+            <!-- Section Header -->
+            <div class="misson-wrapper section-wrapper">
+                <div id="we-manage" class="section-headings text-center">
+                    <h2 class="main-title">We've Built the End-to-End Delivery System for Kaushal Bodh.</h2>
+                    <p class="main-subtitle">From infrastructure design to the Kaushal Mela — we handle every layer so your school executes the mandate with confidence.</p>
+                </div>
+            </div>
+
+            <!-- Main Content Grid -->
+            <div class="advantage-grid">
+                <!-- Left Column: Navigation Tabs -->
+                <div class="advantage-nav col-md-6">
+                    <div class="advantage-nav-item active">
+                        <h3 class="advantage-item-title">Lab Design & Setup</h3>
+                        <p class="advantage-item-desc">
+                        We design and build the maker infrastructure your school needs — tools, materials, and space layout — mapped to all three NCERT work domains.
+                        </p>
+                    </div>
+                    <div class="advantage-nav-item">
+                        <h3 class="advantage-item-title">NCERT-Aligned Curriculum</h3>
+                        <p class="advantage-item-desc">
+                            A structured learning framework that blends hands-on making with future skills,ensuring
+                            consistent engagement across all learner segments
+
+                        </p>
+                    </div>
+                    <div class="advantage-nav-item">
+                        <h3 class="advantage-item-title">Teacher Training & Facilitation Support</h3>
+                        <p class="advantage-item-desc">
+                            From SOPs to daily workflows,we provide the systems,training,and processes that keep your
+                            makerspace running with precision.
+                        </p>
+                    </div>
+                    <div class="advantage-nav-item">
+                        <h3 class="advantage-item-title">Assessment & Kaushal Mela</h3>
+                        <p class="advantage-item-desc">
+                            Ongoing mentorship, Updates, and guidance that strength franchise performance and help you grow
+                            your impact sustainably over time.
+                        </p>
+                    </div>
+                    <a href="#" class="btn btn-dark px-4 py-2 fw-semibold join-btn w-50 join-master">
+                        Book a School Consultation
+                       </a>
+                </div>
+
+                <!-- Right Column: Image -->
+                <div class="advantage-image-wrapper col-md-6">
+                    <img src="{{site}}/images/franchise/Image1.png"
+                        alt="A modern makerspace lab with computers and workstations." class="advantage-image">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq-section container-fluid row bg-white pt-5">
+        
+        <div class="section-headings mb-2 mb-md-5">
+
+            <h2 class="montserrat text-center">Frequently Asked Questions</h2>
+            <p class="montserrat text-center">Quick answers, clear guidance
+            </p>
+        </div>
+
+        <div class="col-10 p-0">
+            
+            <div class="faq-tab-content">
+                <!-- Tab 1 -->
+                <div class="faq-accordion active" id="tab1">
+                    <div class="faq-item">
+                        <button class="faq-question">What's the total investment required?<span
+                                class="faq-plus">+</span></button>
+                        <div class="faq-answer">Investment covers lab design and buildout, equipment, Masters Connect
+                            platform licensing, trainer certification, initial marketing, and 12 months of support. Specific
+                            costs vary by location and space size.</div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">What's the break-even timeline?<span
+                                class="faq-plus">+</span></button>
+                        <div class="faq-answer">Most franchises achieve break-even within 6-12 months based on footfall,
+                            membership adoption, and program uptake. Your operations dashboard tracks real-time revenue
+                            metrics.
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">Are there ongoing royalties or fees?<span
+                                class="faq-plus">+</span></button>
+                        <div class="faq-answer">Yes, a percentage-based monthly service fee covers platform maintenance,
+                            trainer support, curriculum updates, content creation, and technical assistance for seamless
+                            operations.</div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">Can I operate multiple locations?<span
+                                class="faq-plus">+</span></button>
+                        <div class="faq-answer">Absolutely. Successful franchisees scale to 2-3 locations within 18-24
+                            months. We provide multi-location operational support and consolidated analytics.
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">What happens if revenue projections aren't met?<span
+                                class="faq-plus">+</span></button>
+                        <div class="faq-answer">We conduct monthly business reviews, identify growth opportunities,
+                            optimize pricing and programming, and adjust marketing strategies to drive footfall and
+                            retention.
+
+                        </div>
+                    </div>
+                </div>
+                <!-- Tab 2 -->
+                <div class="faq-accordion" id="tab2">
+                    <div class="faq-item">
+                        <button class="faq-question">Who manages day-to-day operations?<span
+                                class="faq-plus">+</span></button>
+                        <div class="faq-answer">You manage the space, community relationships, and bookings. We provide
+                            trained facilitators, curriculum delivery, technical support, and operational systems via
+                            Masters Connect.</div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">How much staff do I need to hire?
+                            <span class="faq-plus">+</span></button>
+                        <div class="faq-answer">Depends on your space size and session volume. We provide trainer
+                            recruitment guidance, certification programs, and ongoing upskilling to build your team
+                            efficiently.</div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">What training do I receive before launch?<span
+                                class="faq-plus">+</span></button>
+                        <div class="faq-answer">Comprehensive onboarding includes site setup, system training, curriculum
+                            overview, marketing strategy, pricing optimization, and a dedicated launch week with our team
+                            on-site.
+
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">How often are new modules and content added?<span
+                                class="faq-plus">+</span></button>
+                        <div class="faq-answer">We release updated modules quarterly with latest industry tools like Fusion
+                            360, Arduino IDE, Unreal Engine. All updates are automatically available to your students.
+                        </div>
+                    </div>
+                    <div class="faq-item">
+
+                        <button class="faq-question">What if equipment breaks down?<span
+                                class="faq-plus">+</span></button>
+                        <div class="faq-answer"> Technical support team handles troubleshooting remotely. We coordinate
+                            repairs, provide backup equipment during downtime, and cover maintenance costs under the service
+                            agreement.
+                        </div>
+                    </div>
+                </div>
+                <!-- Tab 3 -->
+                <div class="faq-accordion" id="tab3">
+                    <div class="faq-item">
+                        <button class="faq-question">How do I generate revenue from different age groups?<span
+                                class="faq-plus">+</span></button>
+                        <div class="faq-answer">Drop-in sessions serve casual learners, memberships lock in recurring
+                            revenue, bootcamps offer premium pricing, school programs add bulk revenue, and corporate
+                            workshops create seasonal spikes.
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">Can I sell equipment and kits to students?<span
+                                class="faq-plus">+</span></button>
+                        <div class="faq-answer">Yes. Branded kits, take-home projects, and advanced equipment purchases
+                            create additional margin. We provide inventory management and supplier relationships to optimize
+                            margins.</div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">How do I attract walk-in customers?<span
+                                class="faq-plus">+</span></button>
+                        <div class="faq-answer">Masters Connect platform includes marketing templates, social media
+                            content, local SEO optimization, and referral program management. We support community events
+                            and grand openings.
+
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">What's typical monthly revenue potential?
+                            <span class="faq-plus">+</span></button>
+                        <div class="faq-answer">Varies by location, footfall, and program mix. Strong franchises generate
+                            between recurring memberships, per-visit sessions, bootcamps, and corporate programs combined
+                            revenue streams.
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">How do I scale revenue without hiring more staff?<span
+                                class="faq-plus">+</span></button>
+                        <div class="faq-answer">Automation through Masters Connect reduces administrative overhead. Tiered
+                            pricing, group programs, and online extended content keep revenue growing without proportional
+                            staff increases.</div>
+                    </div>
+                </div>
+                <!-- Tab 4 -->
+                <div class="faq-accordion" id="tab4">
+                    <div class="faq-item">
+                        <button class="faq-question">How does Masters Connect help manage my business?<span
+                                class="faq-plus">+</span></button>
+                        <div class="faq-answer">Complete dashboard tracks student profiles, revenue per session, footfall
+                            analytics, staff scheduling, booking management, automated invoicing, and student progression
+                            data in real-time.</div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">What is PAL and how does it work?<span
+                                class="faq-plus">+</span></button>
+                        <div class="faq-answer">PAL (Personalized AI Learning) assesses student skill levels, recommends
+                            personalized learning paths across 21+ modules, and tracks progress with adaptive difficulty
+                            adjustments.
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">Do parents see their child's progress?
+                            <span class="faq-plus">+</span></button>
+                        <div class="faq-answer">Yes. Parents access portfolios, skill badges, project showcases, and
+                            progress reports through Masters Connect—giving them visibility into real skill-building
+                            outcomes.</div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">Is the platform user-friendly for non-tech franchisees?<span
+                                class="faq-plus">+</span></button>
+                        <div class="faq-answer">Completely. Intuitive design requires minimal training. Dashboard is visual
+                            with key metrics highlighted. Support team is available 24/7 for troubleshooting or questions.
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">Can I integrate my existing booking or payment system?<span
+                                class="faq-plus">+</span></button>
+                        <div class="faq-answer">Masters Connect integrates with popular tools and can work alongside your
+                            existing systems. Our technical team assists with smooth integration and data migration.</div>
+                    </div>
+                </div>
+                <!-- Tab 5 -->
+                <div class="faq-accordion" id="tab5">
+                    <div class="faq-item">
+                        <button class="faq-question">What age groups can use the makerspace?<span
+                                class="faq-plus">+</span></button>
+                        <div class="faq-answer">All ages. Modules and experiences are tailored for K-12 (5-18), with
+                            separate offerings for adults and lifelong learners. Same space serves everyone with different
+                            experiences.
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">What skills do students actually develop?<span
+                                class="faq-plus">+</span></button>
+                        <div class="faq-answer">Design thinking, collaboration, problem-solving, hands-on technical skills
+                            (robotics, fabrication, coding), creativity, iterative prototyping, and confidence through
+                            tangible project outcomes.
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">How is safety managed with power tools and equipment?<span
+                                class="faq-plus">+</span></button>
+                        <div class="faq-answer">All equipment is designed for student use with comprehensive safety
+                            protocols. Trainers provide certification, supervision ratios are maintained, and safety audits
+                            happen regularly.
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">Can I customize programs for my local market?
+                            <span class="faq-plus">+</span></button>
+                        <div class="faq-answer">Yes. While core curriculum is standardized, you can add local workshops,
+                            partner with schools on custom modules, and tailor programs to community interests.
+
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">How do you build community and loyalty?
+                            <span class="faq-plus">+</span></button>
+                        <div class="faq-answer">Gamified portfolios, peer projects, showcase events, graduation ceremonies
+                            for bootcamps, member recognition, and exclusive community events foster belonging and long-term
+                            retention.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!--@@js@@-->
+        
+    <link rel="modulepreload" as="script" href="{{vite:resources/js/index.js}}" /><script type="module" src="{{vite:resources/js/index.js}}"></script>    <link rel="modulepreload" as="script" href="{{vite:resources/js/navroutes.js}}" /><script type="module" src="{{vite:resources/js/navroutes.js}}"></script>
+

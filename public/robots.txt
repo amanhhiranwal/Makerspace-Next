@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /thankyou
+Disallow: /enquiries
+Disallow: /storage/
+Disallow: /build/
+
+Sitemap: https://makerspacemasters.com/sitemap.xml

@@ -1,0 +1,1894 @@
+<!--@@pre@@--><style>
+    /* Hover paragraph */
+    .ma-hover-text {
+        opacity: 0 !important;
+        max-height: 0 !important;
+        overflow: hidden !important;
+        transform: translateY(10px) !important;
+        transition: all 0.35s ease !important;
+    }
+
+    .ma-card:hover .ma-hover-text {
+        opacity: 1 !important;
+        max-height: 200px !important;
+        transform: translateY(0) !important;
+    }
+
+    /* Card styling */
+    .ma-card {
+        border-radius: 24px !important;
+        border: none !important;
+        overflow: hidden !important;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08) !important;
+        height: 100% !important;
+        padding: 20px !important;
+        background-color: #dbd9d9 !important;
+    }
+
+    .ma-card img {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+        border-radius: 24px !important; 
+    }
+
+    .ma-card-body {
+        padding: 1.25rem !important;
+    }
+
+    .ma-card-title {
+        font-weight: 600 !important;
+        font-size: 1.1rem !important;
+    }
+
+    .ma-card-text {
+        color: #6c757d !important;
+        font-size: 0.95rem !important;
+    }
+
+    /* Large image fix */
+    .ma-hero-img {
+        height: 320px !important;
+    }
+
+    @media (min-width: 992px) {
+        .ma-hero-img {
+            height: 100% !important;
+        }
+    }
+</style>
+
+<style>
+    .faq-section {
+        align-content: baseline;
+
+    }
+
+    .faq-tab-btn {
+        border: 2px solid #bbb;
+        border-radius: 12px;
+        padding: 4px 12px;
+        font-weight: 400;
+        font-size: 18px;
+        color: #4C4C4C;
+        transition: background 0.2s, color 0.2s;
+        cursor: pointer;
+    }
+
+    .faq-tab-btn.active {
+        background: #222;
+        color: #fff;
+        border-color: #222;
+    }
+
+    .faq-accordion {
+        display: none;
+        margin: 0 auto;
+    }
+
+    .faq-accordion.active {
+        display: block;
+    }
+
+    .faq-item {
+        border-radius: 24px;
+        margin-bottom: 16px;
+        box-shadow: 0px 3px 0px #0000000d;
+        overflow: hidden;
+    }
+
+    .faq-question {
+        width: 100%;
+        text-align: left;
+        background: none;
+        border: none;
+        outline: none;
+        font-size: 1.2rem;
+        font-weight: 400;
+        padding: 10px 32px;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: background 0.2s;
+        font-family: "Work Sans", sans-serif;
+    }
+
+    .faq-question:hover {
+        background: #f0f0f0;
+    }
+
+    .faq-plus {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #00000096;
+        margin-left: 12px;
+        transition: transform 0.2s;
+    }
+
+    .faq-item.open {
+        background: #3030300d;
+    }
+
+    .faq-item.open .faq-plus {
+        transform: rotate(45deg);
+    }
+
+    .faq-answer {
+        font-family: "Work Sans", sans-serif;
+        max-height: 0;
+        overflow: hidden;
+        padding: 0 32px;
+        font-size: 1.1rem;
+        color: #4C4C4C;
+        font-weight: 400;
+        line-height: 28px;
+        width: 90%;
+        text-align: left;
+        transition:
+            max-height 0.4s cubic-bezier(0.6, 0.2, 0.1, 1),
+            padding 0.4s cubic-bezier(0.6, 0.2, 0.1, 1);
+    }
+
+    .faq-item.open .faq-answer {
+        max-height: 400px;
+        padding: 0 32px 15px 32px;
+    }
+
+    .faq-item.open .faq-answer {
+        display: block;
+    }
+
+    .faq-answer ul li {
+        color: #4C4C4C !important;
+        font-weight: 400 !important;
+    }
+</style>
+
+
+
+<style>
+        /* ===== Hover list behavior (reference style) ===== */
+
+    /* Option container */
+    .option-box-bg {
+        padding: 16px 18px;
+        border-radius: 14px;
+        cursor: pointer;
+        transition: all 0.35s ease;
+    }
+
+    /* TITLE — light by default */
+    .option-box-bg h3 {
+        font-weight: 600;
+        font-size: 15px;
+        margin-bottom: 4px;
+        color: #000;
+        opacity: 0.35;
+        display: flex;
+        align-items: center;
+        transition: all 0.35s ease;
+    }
+
+    /* DESCRIPTION — hidden by default */
+    .option-box-bg p {
+        font-family: "Work Sans", sans-serif;
+        font-size: 14px;
+        line-height: 22px;
+        font-weight: 400;
+        color: #000;
+        opacity: 0;
+        max-height: 0;
+        overflow: hidden;
+        transform: translateY(-4px);
+        transition: all 0.35s ease;
+    }
+
+    /* ICON — light */
+    .option-box-bg .mr-bg {
+        opacity: 0.35;
+        transition: all 0.35s ease;
+    }
+
+    /* ===== HOVER / ACTIVE ===== */
+
+    .option-box-bg:hover,
+    .option-box-bg.active {
+        background: #f2f2f2;
+    }
+
+    .option-box-bg:hover h3,
+    .option-box-bg.active h3 {
+        opacity: 1;
+        font-weight: 700;
+    }
+
+    .option-box-bg:hover p,
+    .option-box-bg.active p {
+        opacity: 0.85;
+        max-height: 140px;
+        transform: translateY(0);
+    }
+
+    .option-box-bg:hover .mr-bg,
+    .option-box-bg.active .mr-bg {
+        opacity: 1;
+    }
+
+    .explore-creator-innovator-portion {
+        margin-top: 7rem
+    }
+
+    .membership-section-bg {
+        min-height: 80vh !important;
+        background: url("{{site}}/images/franchise/bg-hover.png") no-repeat center center/cover;
+        position: relative;
+        padding: 15px;
+        border-radius: 40px
+    }
+
+
+
+    /* Card design */
+    .membership-card {
+        background: #fff;
+        border-radius: 25px;
+        padding: 20px;
+        max-width: 400px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        margin-bottom: 10px;
+        color: #000;
+    }
+
+    .membership-card-bg {
+        width: 650px;
+        background: #fff;
+        border-radius: 25px;
+        padding: 20px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        margin-bottom: 10px;
+        color: #000;
+        text-align: left
+    }
+
+
+    .membership-card h3 {
+        font-weight: 700;
+        font-size: 28px;
+        margin-bottom: 10px;
+    }
+
+    .membership-card-bg h3 {
+        font-weight: 700;
+        font-size: 15px;
+        margin-bottom: 5px;
+    }
+
+    .membership-card-bg p {
+        font-family: "Work Sans", sans-serif;
+        font-size: 15px;
+        line-height: 28px;
+        font-weight: 400;
+        color: #lightgray;
+
+    }
+
+
+    .membership-card ul {
+        padding-left: 20px;
+        margin-bottom: 25px;
+        text-align: left;
+        color: #000;
+    }
+
+    .membership-card li {
+        color: #000 !important
+    }
+
+    .membership-btn {
+        position: absolute;
+        background: black;
+        color: white;
+        bottom: 100px;
+        border-radius: 8px;
+        padding: 10px 25px;
+        font-size: 14px;
+        font-weight: 600;
+        border: none;
+    }
+
+    .mr-bg {
+        margin-right: 10px
+    }
+</style>
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const headerHeight = document.querySelector(".top-strip").offsetHeight +
+            document.querySelector(".navbar").offsetHeight;
+        document.querySelector(".hero-section").style.marginTop = headerHeight + "px";
+    });
+</script>
+
+
+
+
+<style>
+    /* .bg-image-blue {
+        height: 100vh;
+        width: 100vw;
+        margin: 0;
+        display: grid;
+        place-items: center;
+        place-content: center;
+        background:
+            linear-gradient(90deg, rgba(2, 38, 64, 0.9) 0%, rgba(45, 86, 118, 0.9) 100%),
+            var(--bg-img) no-repeat center / cover;
+
+
+    } */
+
+    .bg-image-blue {
+        height: 100vh;
+        width: 100vw;
+        margin: 0;
+
+        display: grid;
+        place-items: center;
+
+        background-image:
+            linear-gradient(90deg,
+                rgba(2, 38, 64, 0.9) 0%,
+                rgba(45, 86, 118, 0.9) 100%),
+            var(--bg-img);
+
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: cover;
+    }
+
+    @media screen and (max-width:600px) {
+        .bg-image-blue {
+            height: auto !important;
+            padding: 10px;
+        }
+
+        .image-portion {
+            flex-direction: column;
+        }
+    }
+
+    .build-text {
+        font-size: 44px;
+        font-weight: 600;
+        color: #fff !important;
+    }
+
+    .build-sub-text {
+        font-size: 24px;
+        font-weight: 500;
+        color: #BDBDBD;
+    }
+
+
+    .blue-card-arena {
+        max-width: 400px;
+        height: 500px;
+        border-radius: 40px;
+        padding: 20px;
+        background: rgba(23, 37, 54, 0.2);
+        backdrop-filter: blur(1px);
+        position: relative;
+        overflow: hidden;
+    }
+
+    /* Wrap inner content */
+    .inner-zoom-wrapper {
+        transform: scale(1.15);
+        /* 🔥 Default = ZOOM IN */
+        transition: 0.4s ease;
+        padding: 13px;
+    }
+
+    /* 🔥 On hover = ZOOM OUT (normal size) */
+    .blue-card-arena:hover .inner-zoom-wrapper {
+        transform: scale(1);
+    }
+
+    .image-portion-card img {
+        width: 100%;
+        border-radius: 25px;
+
+        transition: 0.4s ease;
+    }
+
+    .blue-card-arena:hover .image-portion-card img {
+        opacity: 1;
+    }
+
+    /* Default = only 1 line */
+    .blue-card-arena p {
+        margin: 0;
+        /* remove space above & below */
+        padding: 0;
+        /* remove extra padding */
+        margin-top: 12px;
+        /* add only the space you want */
+        font-size: 15px;
+        font-weight: 500;
+        color: rgba(255, 255, 255, 0.7);
+        display: -webkit-box;
+        -webkit-line-clamp: 1;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        transition: 0.4s ease;
+    }
+
+    .blue-card-arena:hover p {
+        -webkit-line-clamp: unset;
+        color: white;
+    }
+</style>
+
+
+<style>
+    .outer-tab-arena {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 24px;
+        margin: 0;
+    }
+
+    .outer-tab-arena button {
+        color: #4C4C4C;
+        font-family: 'Work Sans';
+        font-weight: 500;
+        font-style: Medium;
+        font-size: 18px;
+        line-height: 28px;
+        border: 1px solid #4C4C4C;
+        padding: 8px 16px;
+        border-radius: 16px;
+    }
+
+    .outer-tab-arena button.active {
+        background-color: #131313;
+        color: #F5F5F5;
+        transition: all 0.3s ease;
+    }
+
+    .experience-connect-section {
+        --active-tab-bg-color: #f6e2e1;
+    }
+
+    .outer-tab-arena {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        position: relative;
+        z-index: 2;
+        margin-top: -5px;
+    }
+
+    .tab-button-container-arena.active {
+        position: relative;
+        background-color: var(--active-tab-bg-color);
+        padding: 10px;
+        border-radius: 18px 18px 0 0;
+    }
+
+
+
+    @media screen and (max-width:600px) {
+        .outer-tab-arena button {
+           line-height: 18px;
+            font-size: 8px;
+            padding: 1px 8px;
+             border-radius: 7px;
+
+        }
+
+        .tab-button-container-arena.active {
+            position: relative;
+            border-radius: 13px 13px 0 0;
+            padding: 5px !important;
+        }
+
+    }
+
+    @media screen and (max-width: 400px) {
+        .membership-card-bg {
+        width: 310px !important;
+        padding: 5px;
+        margin-left: -11px;
+    }
+    .membership-btn {
+        position: static !important;
+       
+    }
+    .membership-section-bg {
+        padding: 10px !important;
+    }
+}
+
+/* @media screen and (max-width: 768px) {
+        .membership-card-bg {
+        width: 530px !important;
+        padding: 5px;
+        margin-left: -11px;
+    }
+    .membership-btn {
+        position: static !important;
+       
+    }
+    .membership-section-bg {
+        padding: 10px !important;
+    }
+} */
+
+</style>
+
+<script>
+    window.advantageSectionData = [{
+            image: '{{site}}/images/franchise/Image1.png'
+        },
+        {
+            image: '{{site}}/images/franchise/Image2.png'
+        },
+        {
+            image: '{{site}}/images/franchise/Image3.png'
+        },
+        {
+            image: '{{site}}/images/franchise/Image4.png'
+        }
+    ];
+</script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const advantageNav = document.querySelector('.advantage-nav');
+
+        // If the advantage section isn't on the page, don't run the script
+        if (!advantageNav) {
+            return;
+        }
+
+        const navItems = advantageNav.querySelectorAll('.advantage-nav-item');
+        const advantageImage = document.querySelector('.advantage-image');
+        let currentIndex = 0;
+        let intervalId;
+
+        // Data for the images is now read from the Blade template
+        const advantageData = window.advantageSectionData || [];
+
+        const setActiveItem = (index) => {
+            // Guard against missing data
+            if (!advantageData[index]) return;
+
+            navItems.forEach((item, i) => {
+                item.classList.remove('active');
+                if (i === index) {
+                    item.classList.add('active');
+                }
+            });
+
+            // Update the main image with a smoother fade transition
+            if (advantageImage) {
+                // 1. Start fading the image out
+                advantageImage.style.opacity = '0';
+
+                // 2. Wait for the fade-out to finish, then change the source
+                setTimeout(() => {
+                    advantageImage.src = advantageData[index].image;
+                    // 3. Fade the new image back in
+                    advantageImage.style.opacity = '1';
+                }, 600); // This duration should match the CSS transition time
+            }
+        };
+
+        const startAutoPlay = () => {
+            clearInterval(intervalId); // Clear previous interval
+            intervalId = setInterval(() => {
+                currentIndex = (currentIndex + 1) % navItems.length;
+                setActiveItem(currentIndex);
+            }, 5000); // 3 seconds
+        };
+
+        navItems.forEach((item, index) => {
+            item.addEventListener('click', () => {
+                clearInterval(intervalId); // Stop the autoplay on click
+                currentIndex = index;
+                setActiveItem(currentIndex);
+            });
+        });
+
+        // Initial setup
+        if (navItems.length > 0) {
+            setActiveItem(0);
+            startAutoPlay();
+        }
+    });
+</script>
+
+
+<script>
+    window.experienceSectionData = [{
+            key: "Deliverables",
+            image: "{{site}}/images/franchise/9a74da01b068b49b7d2bd440c632c391087b3417.webp",
+            title: "Everything You Need to Launch.",
+            description: "Complete lab design and buildout, industry-grade equipment and kits, Masters Connect LMS platform, AI-powered learning system, initial trainer certification, branding materials, and pre-launch marketing support.",
+            bgColor: "#FC3E331A",
+            spanColor: "#f6e2e1"
+
+        },
+        {
+            key: "Operations Management",
+            image: "{{site}}/images/franchise/8dcf691c333f1bbd52e31756575300d20bf1b05a.png",
+            title: "We Handle Complexity, You Focus on Growth",
+            description: "Expert trainers manage daily operations and curriculum delivery. Technical support, content updates, quality assurance, and real-time analytics tracking revenue, footfall, equipment utilization, and student progression continuously.",
+            bgColor: "#e1f2da",
+            spanColor: "#e1f2da"
+        },
+        {
+            key: "Masters Connect",
+            image: "{{site}}/images/franchise/848c2d5f5c24c38e2fd574179bb8af8559994e25.png",
+            title: "Your Command Center for Everything",
+            description: "Unified dashboard for student profiles, skill assessments, personalized learning paths, gamified portfolios, real-time progress tracking, automated invoicing, revenue analytics, booking management, and marketing support tools.",
+            bgColor: "#e6e9f6",
+            spanColor: "#e6e9f6"
+        },
+        {
+            key: "Engagement Model",
+            image: "{{site}}/images/franchise/Frame 152.png",
+            title: "Multiple Touchpoints, One Thriving Community",
+            description: "Drop-in sessions for quick exploration, structured master classes for deep learning, intensive bootcamps for project-based skill building, all formats generate recurring revenue and build loyal community engagement.",
+            bgColor: "#e6e9f6",
+            spanColor: "#e6e9f6"
+        }
+    ];
+</script>
+
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+
+        const imageElement = document.querySelector(".experience-image-wrapper img");
+        const titleElement = document.querySelector(".experience-item-title");
+        const descElement = document.querySelector(".experience-item-desc");
+        const tagsElement = document.querySelector(".experience-item-tags")
+        const tabContainer = document.querySelector(".experience-tab-container");
+        const buttons = document.querySelectorAll(".outer-tab-arena button");
+        const toolsIconsContainer = document.querySelector(".tools-icons-container");
+
+
+        function updateExperienceContent(key) {
+            const data = window.experienceSectionData.find(item => item.key === key);
+            if (!data) return;
+            imageElement.classList.add("fade-out");
+            titleElement.classList.add("fade-out");
+            descElement.classList.add("fade-out");
+            document.querySelector(".experience-connect-grid").style.backgroundColor = data.bgColor;
+
+            setTimeout(() => {
+                imageElement.src = data.image;
+                titleElement.textContent = data.title;
+                descElement.textContent = data.description;
+                tagsElement.innerHTML = data.tags.map(tag => `<h6>${tag}</h6>`).join("");
+
+
+                toolsIconsContainer.innerHTML = "";
+
+                data.icons.forEach(iconUrl => {
+                    const img = document.createElement("img");
+                    img.src = iconUrl;
+                    img.className = "tool-icon";
+                    toolsIconsContainer.appendChild(img);
+                });
+
+                //   tabContainer.innerHTML = "";
+                //   data.tabs.forEach(tab => {
+                //     const div = document.createElement("div");
+                //     div.className = "experience-tab-content";
+                //     div.innerHTML = `<span><img src='images/makerspace/icons/icon.png' alt="icon"></span>
+                //      <span class="tab-point">${tab}</span>`;
+
+                //     tabContainer.appendChild(div);
+                //   });
+
+                imageElement.classList.remove("fade-out");
+                titleElement.classList.remove("fade-out");
+                descElement.classList.remove("fade-out");
+
+                imageElement.classList.add("fade-in");
+                titleElement.classList.add("fade-in");
+                descElement.classList.add("fade-in");
+
+                setTimeout(() => {
+                    imageElement.classList.remove("fade-in");
+                    titleElement.classList.remove("fade-in");
+                    descElement.classList.remove("fade-in");
+                }, 400);
+            }, 200);
+        }
+
+        buttons.forEach(button => {
+            button.addEventListener("click", () => {
+                const selectedKey = button.textContent.trim();
+                const newdata = window.experienceSectionData.find(item => item.key ===
+                    selectedKey);
+
+                buttons.forEach(btn => {
+                    btn.classList.remove("active");
+                    btn.parentElement.classList.remove("active");
+                    // btn.parentElement.style.backgroundColor = "transparent";
+
+                });
+
+                button.classList.add("active");
+
+                const parentSpan = button.parentElement;
+                parentSpan.classList.add("active");
+
+                // parentSpan.style.backgroundColor = newdata.spanColor;
+
+                const section = document.querySelector(".experience-connect-section");
+                section.style.setProperty('--active-tab-bg-color', newdata.spanColor);
+
+
+                updateExperienceContent(selectedKey);
+            });
+        });
+
+
+        updateExperienceContent("Deliverables");
+    });
+</script>
+
+<style>
+    /* testimonials section css  */
+
+    .testimonial-text {
+        background: #1313131c;
+    }
+
+    .swiper-slide p {
+        font-family: "montserrat", sans-serif;
+        font-weight: 600;
+        font-size: var(--fs-2xl);
+        line-height: 40px;
+        color: #131313
+    }
+
+    .swiper-slide-subhead {
+        font-family: "work sans", sans-serif;
+        font-weight: 500;
+        font-size: var(--fs-md);
+        line-height: 30px;
+        color: #4C4C4C;
+        margin-top: 1rem;
+    }
+
+    .slide-wrapper {
+        padding: 1rem 7rem;
+    }
+
+    .custom-arrow {
+        width: 60px !important;
+        height: 60px !important;
+        border-radius: 50% !important;
+        background: #111 !important;
+        color: #fff !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        font-size: 18px !important;
+        font-weight: bold !important;
+        cursor: pointer !important;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2) !important;
+        transition: all 0.3s ease !important;
+    }
+
+    /* Positioning */
+    .swiper-button-prev {
+        left: 15px;
+    }
+
+    .swiper-button-next {
+        right: 15px;
+    }
+
+    .swiper-button-prev,
+    .swiper-button-next {
+        top: 50%;
+        transform: translateY(-50%);
+    }
+
+    /* Hover effect */
+    .custom-arrow:hover {
+        background: #4C4C4C;
+        color: #111;
+    }
+
+    .swiper-button-prev::after,
+    .swiper-button-next::after {
+        display: none !important;
+    }
+</style>
+
+
+
+
+
+
+
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const boxes = document.querySelectorAll(".option-box");
+        const mainImage = document.getElementById("mainImage");
+
+        if (!boxes.length || !mainImage) return;
+
+        boxes.forEach(box => {
+            box.addEventListener("mouseenter", function() {
+                mainImage.src = this.dataset.img;
+                boxes.forEach(b => b.classList.remove("active"));
+                this.classList.add("active");
+            });
+        });
+    });
+</script>
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const boxes = document.querySelectorAll(".option-box-bg");
+        const mainImage = document.getElementById("mainImage-bg");
+
+        if (!boxes.length || !mainImage) return;
+
+        boxes.forEach(box => {
+            box.addEventListener("mouseenter", function() {
+                mainImage.src = this.dataset.img;
+                boxes.forEach(b => b.classList.remove("active"));
+                this.classList.add("active");
+            });
+        });
+    });
+</script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        // FAQ Tab switching
+        const tabButtons = document.querySelectorAll('.faq-tab-btn');
+        const accordions = document.querySelectorAll('.faq-accordion');
+
+        tabButtons.forEach(btn => {
+            btn.addEventListener('click', function() {
+
+                tabButtons.forEach(b => b.classList.remove('active'));
+
+                btn.classList.add('active');
+
+
+                accordions.forEach(tab => tab.classList.remove('active'));
+
+                const target = btn.getAttribute('data-faq-tab');
+                document.getElementById(target).classList.add('active');
+            });
+        });
+
+        // Accordion toggle
+        //  document.querySelectorAll('.faq-question').forEach(q => {
+        //      q.addEventListener('click', function () {
+        //          const item = q.parentElement;
+        //          // Close all other open items in the same accordion group
+        //          item.parentElement.querySelectorAll('.faq-item.open').forEach(openItem => {
+        //              if (openItem !== item) openItem.classList.remove('open');
+        //          });
+        //          // Toggle open state for this item
+        //          item.classList.toggle('open');
+        //      });
+        //  });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.faq-question').forEach(q => {
+                q.addEventListener('click', function() {
+                    const item = q.closest(
+                        '.faq-item'); // FIX: safer than parentElement
+                    const container = item.parentElement;
+
+                    // Close other open items
+                    container.querySelectorAll('.faq-item.open').forEach(openItem => {
+                        if (openItem !== item) {
+                            openItem.classList.remove('open');
+                        }
+                    });
+
+                    // Toggle this item
+                    item.classList.toggle('open');
+                });
+            });
+        });
+
+    });
+</script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        var swiper = new Swiper(".makerspaceSwiper", {
+            slidesPerView: 1, // number of visible slides
+            spaceBetween: 30,
+            loop: true,
+            speed: 2000, // big number -> slow continuous movement feel
+            autoplay: {
+                delay: 4000,
+                disableOnInteraction: false,
+            },
+            navigation: {
+                nextEl: ".swiper-button-next",
+                prevEl: ".swiper-button-prev",
+            }
+        });
+    });
+</script>
+
+<!--@@head@@-->
+        <link rel="canonical" href="https://makerspacemasters.com/makerspace-masters-franchise" />
+    <!--@@seo@@-->        
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "@id": "https://makerspacemasters.com/makerspace-masters-franchise#service",
+      "name": "Makerspace+ Franchise & Partner Opportunities",
+      "serviceType": "Makerspace Franchise Setup, Operations Support, and Business Enablement",
+      "url": "https://makerspacemasters.com/makerspace-masters-franchise",
+      "description": "Makerspace+ provides a turnkey franchise model for launching and operating makerspaces, including lab design and buildout, equipment and kits, curriculum, Masters Connect platform access, trainer certification, branding, marketing support, operational systems, and ongoing business support.",
+      "provider": {
+        "@id": "https://makerspacemasters.com/#organization"
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "India"
+        },
+        {
+          "@type": "Country",
+          "name": "United Arab Emirates"
+        },
+        {
+          "@type": "Country",
+          "name": "United States"
+        }
+      ],
+      "audience": {
+        "@type": "BusinessAudience",
+        "audienceType": "Entrepreneurs, investors, and partners interested in operating a Makerspace Masters franchise"
+      },
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "@id": "https://makerspacemasters.com/makerspace-masters-franchise#franchise-deliverables",
+        "name": "Franchise Launch Deliverables",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Turnkey Buildout",
+              "description": "Complete lab design and buildout, industry-grade equipment and kits, and a curriculum-ready makerspace operational from day one."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Proven Curriculum",
+              "description": "A structured learning framework that blends hands-on making with future skills for consistent engagement across learner segments."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Operational Backbone",
+              "description": "Standard operating procedures, daily workflows, systems, training, and processes for running the makerspace."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Continuous Support",
+              "description": "Ongoing mentorship, updates, and guidance to strengthen franchise performance and support sustainable growth."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Masters Connect Platform",
+              "description": "Learning-management and business-management platform with student profiles, bookings, revenue analytics, staff scheduling, automated invoicing, and student progression tracking."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://makerspacemasters.com/makerspace-masters-franchise#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://makerspacemasters.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Franchise & Partner Opportunities",
+          "item": "https://makerspacemasters.com/makerspace-masters-franchise"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://makerspacemasters.com/makerspace-masters-franchise#faq",
+      "url": "https://makerspacemasters.com/makerspace-masters-franchise",
+      "name": "Makerspace+ Franchise FAQs",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://makerspacemasters.com/makerspace-masters-franchise#webpage"
+      },
+      "about": {
+        "@id": "https://makerspacemasters.com/makerspace-masters-franchise#service"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What's the total investment required?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Investment covers lab design and buildout, equipment, Masters Connect platform licensing, trainer certification, initial marketing, and 12 months of support. Specific costs vary by location and space size."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What's the break-even timeline?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Most franchises achieve break-even within 6-12 months based on footfall, membership adoption, and program uptake. Your operations dashboard tracks real-time revenue metrics."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are there ongoing royalties or fees?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, a percentage-based monthly service fee covers platform maintenance, trainer support, curriculum updates, content creation, and technical assistance for seamless operations."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I operate multiple locations?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Absolutely. Successful franchisees scale to 2-3 locations within 18-24 months. We provide multi-location operational support and consolidated analytics."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens if revenue projections aren't met?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We conduct monthly business reviews, identify growth opportunities, optimize pricing and programming, and adjust marketing strategies to drive footfall and retention."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who manages day-to-day operations?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You manage the space, community relationships, and bookings. We provide trained facilitators, curriculum delivery, technical support, and operational systems via Masters Connect."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much staff do I need to hire?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on your space size and session volume. We provide trainer recruitment guidance, certification programs, and ongoing upskilling to build your team efficiently."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What training do I receive before launch?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Comprehensive onboarding includes site setup, system training, curriculum overview, marketing strategy, pricing optimization, and a dedicated launch week with our team on-site."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How often are new modules and content added?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We release updated modules quarterly with the latest industry tools such as Fusion 360, Arduino IDE, and Unreal Engine. All updates are automatically available to your students."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if equipment breaks down?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The technical support team handles troubleshooting remotely. We coordinate repairs, provide backup equipment during downtime, and cover maintenance costs under the service agreement."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I generate revenue from different age groups?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Drop-in sessions serve casual learners, memberships lock in recurring revenue, bootcamps offer premium pricing, school programs add bulk revenue, and corporate workshops create seasonal spikes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I sell equipment and kits to students?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Branded kits, take-home projects, and advanced equipment purchases create additional margin. We provide inventory management and supplier relationships to optimize margins."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I attract walk-in customers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The Masters Connect platform includes marketing templates, social media content, local SEO optimization, and referral program management. We support community events and grand openings."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What's typical monthly revenue potential?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Revenue varies by location, footfall, and program mix. Strong franchises generate revenue through recurring memberships, per-visit sessions, bootcamps, and corporate programs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I scale revenue without hiring more staff?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Automation through Masters Connect reduces administrative overhead. Tiered pricing, group programs, and online extended content keep revenue growing without proportional staff increases."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does Masters Connect help manage my business?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The complete dashboard tracks student profiles, revenue per session, footfall analytics, staff scheduling, booking management, automated invoicing, and student progression data in real time."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is PAL and how does it work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "PAL (Personalized AI Learning) assesses student skill levels, recommends personalized learning paths across 21+ modules, and tracks progress with adaptive difficulty adjustments."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do parents see their child's progress?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Parents access portfolios, skill badges, project showcases, and progress reports through Masters Connect, giving them visibility into real skill-building outcomes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the platform user-friendly for non-tech franchisees?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The intuitive design requires minimal training. The dashboard is visual with key metrics highlighted, and the support team is available 24/7 for troubleshooting or questions."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I integrate my existing booking or payment system?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Masters Connect integrates with popular tools and can work alongside existing systems. The technical team assists with smooth integration and data migration."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What age groups can use the makerspace?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "All ages. Modules and experiences are tailored for K-12 students aged 5-18, with separate offerings for adults and lifelong learners. The same space serves everyone through different experiences."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What skills do students actually develop?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Students develop design thinking, collaboration, problem-solving, hands-on technical skills in robotics, fabrication, and coding, creativity, iterative prototyping, and confidence through tangible project outcomes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is safety managed with power tools and equipment?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "All equipment is designed for student use with comprehensive safety protocols. Trainers provide certification, supervision ratios are maintained, and safety audits happen regularly."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I customize programs for my local market?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. While the core curriculum is standardized, franchisees can add local workshops, partner with schools on custom modules, and tailor programs to community interests."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do you build community and loyalty?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Gamified portfolios, peer projects, showcase events, graduation ceremonies for bootcamps, member recognition, and exclusive community events foster belonging and long-term retention."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+    
+    <!--@@css@@-->    
+    
+        <link rel="preload" as="style" href="{{vite:resources/css/franchise.css}}" /><link rel="stylesheet" href="{{vite:resources/css/franchise.css}}" />
+    
+
+
+
+<!--@@main@@-->
+        
+    <section class="hero-section position-relative text-center mb-5">
+        <!-- Background -->
+        <img src="{{site}}/images/franchise/Franchise Image.webp" alt="Makerspace X Background"
+            fetchpriority="high"
+            class="img-fluid w-100 hero-bg">
+
+        <!-- Overlay Image -->
+        <img src="{{site}}/images/makerspace/grey-bg.png" alt="Gray Overlay" class="img-fluid w-100 hero-gray-overlay">
+
+        <!-- Text Content -->
+        <div class="hero-content">
+
+
+            <div class="misson-wrapper section-wrapper">
+                <div class="inner-section-headings text-center">
+                    <h1 class="main-title" style="font-size:inherit;line-height:inherit;margin:0;font-weight:inherit;">Makerspace +</h1>
+                    <p class="main-subtitle">Turn academic learning into entrepreneurial action</p>
+                    <a href="#" class="btn btn-dark px-4 py-2 fw-semibold join-btn">Join the Makerspace + Network</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="makerspaceAdvantage" class="advantage-section content-section">
+        <div class="interactive-container col-10 p-0">
+            <!-- Section Header -->
+            <div class="misson-wrapper section-wrapper">
+                <div id="we-manage" class="section-headings text-center">
+                    <h2 class="main-title">We Manage. You Earn.</h2>
+                    <p class="main-subtitle">The foundation for scalable impact</p>
+                </div>
+            </div>
+
+            <!-- Main Content Grid -->
+            <div class="advantage-grid">
+                <!-- Left Column: Navigation Tabs -->
+                <div class="advantage-nav col-md-6">
+                    <div class="advantage-nav-item active">
+                        <h3 class="advantage-item-title">Turnkey Buildout</h3>
+                        <p class="advantage-item-desc">
+                            We design and deliver fully-equipped, curriculum-ready makerspaces that are operational from day
+                            one with zero setup friction.
+                        </p>
+                    </div>
+                    <div class="advantage-nav-item">
+                        <h3 class="advantage-item-title">Proven Curriculum</h3>
+                        <p class="advantage-item-desc">
+                            A structured learning framework that blends hands-on making with future skills,ensuring
+                            consistent engagement across all learner segments
+
+                        </p>
+                    </div>
+                    <div class="advantage-nav-item">
+                        <h3 class="advantage-item-title">Operational Backbone</h3>
+                        <p class="advantage-item-desc">
+                            From SOPs to daily workflows,we provide the systems,training,and processes that keep your
+                            makerspace running with precision.
+                        </p>
+                    </div>
+                    <div class="advantage-nav-item">
+                        <h3 class="advantage-item-title">Continuous Support</h3>
+                        <p class="advantage-item-desc">
+                            Ongoing mentorship, Updates, and guidance that strength franchise performance and help you grow
+                            your impact sustainably over time.
+                        </p>
+                    </div>
+                    <a href="#" class="btn btn-dark px-4 py-2 fw-semibold join-btn w-50 join-master">Join the Makerspace +
+                        Network</a>
+                </div>
+
+                <!-- Right Column: Image -->
+                <div class="advantage-image-wrapper col-md-6">
+                    <img src="{{site}}/images/franchise/Image1.png"
+                        alt="A modern makerspace lab with computers and workstations." class="advantage-image">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="experience-connect-section content-section mt-5">
+        <div class="col-10 p-0">
+
+            <div class="misson-wrapper section-wrapper">
+                <div class="inner-section-headings text-center">
+                    <h2 class="montserrat">How It All Works</h2>
+                    <p class="montserrat">A structured path to scale</p>
+                </div>
+            </div>
+
+
+            <div class="outer-tab-arena">
+                <span class="tab-button-container-arena active">
+                    <button class="active">Deliverables</button>
+                </span>
+                <span class="tab-button-container-arena">
+                    <button>Operations Management</button>
+                </span>
+                <span class="tab-button-container-arena">
+                    <button>Masters Connect</button>
+                </span>
+                <span class="tab-button-container-arena">
+                    <button>Engagement Model</button>
+                </span>
+            </div>
+            <div class="contai ner m y-5">
+                <div class="align-items-center experience-connect-grid">
+
+
+
+              
+                    <div class="col-md-6 experience-content-wrapper">
+                        <div class="bg-experience">
+                            <h3 class="experience-item-title mb-3">
+                                Everything You Need to Launch
+                            </h3>
+
+                            <p class="experience-item-desc mb-4">
+                                Complete lab design and buildout, industry-grade equipment and kits, Masters Connect LMS platform, AI-powered learning system, initial trainer certification, branding materials, and pre-launch marketing support.
+                            </p>
+
+                        </div>
+
+
+
+                    </div>
+
+                    <div class="col-md-6 experience-image-wrapper text-center">
+                        <img src="{{site}}/images/makerspace/experience-connect-image.png" alt="Experience Connect"
+                            class="img-fluid">
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </section>
+
+
+    <div class="container my-5 ">
+        <div class="misson-wrapper section-wrapper">
+            <div class="section-headings">
+                <h2 class="montserrat text-center">Why This Model Works</h2>
+                <p class="montserrat text-center">Scalable impact with profitability</p>
+            </div>
+        </div>
+        <div class="container py-5">
+
+            <!-- Main Image -->
+            <div class="main-image-container mb-4">
+                <img id="mainImage" src="{{site}}/images/Arena/Property1.webp" alt="Main Image">
+            </div>
+
+            <!-- Hover Grid Options -->
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <div class="option-box active" data-img="{{site}}/images/Arena/Property1.webp">
+                        Proven Revenue Engine
+                        <p>Income from memberships, drop-ins, bootcamps, and workshops—diversified for cash flow.</p>
+                    </div>
+
+                </div>
+
+                <div class="col-md-4">
+                    <div class="option-box" data-img="{{site}}/images/Arena/Property2.png">
+                        Trusted Global Brand
+                        <p>Leverage Makerspace Masters' reputation to attract partnerships and enhance market position.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="col-md-4">
+                    <div class="option-box" data-img="{{site}}/images/Arena/Property3.webp">
+                        Ready-to-Run Setup
+                        <p>Equipped makerspace with facilitators, systems, curriculum, technology, and support for revenue.</p>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <section class="explore-creator-innovator-portion px-5 mb-5">
+        <section class="membership-section-bg text-center text-white p-3">
+            <div class="container-fluid d-flex align-items-center ">
+                <div class="margin-fix">
+
+                    <!-- CARD 1 -->
+                    <div class="membership-card-bg">
+                        <h2 class="">How You Earn</h2>
+                        <p>Multiple streams, one system</p>
+
+                        <div class="container-fluid  p-0">
+
+
+
+                            <!-- Hover Grid Options -->
+                            <div class="row g-2 d-flex justify-content-center">
+                                <div class="col-md-6">
+                                    <div class="option-box-bg active" data-img="{{site}}/images/franchise/hover5.png">
+                                        <h3><span class="mr-bg"><i class="bi bi-calendar"></i></span>Memberships & Walk-ins
+                                        </h3>
+                                        <p>Daily visits, weekend clubs, monthly subscriptions form your most consistent revenue stream with predictable recurring income and high customer lifetime value.</p>
+                                    </div>
+                                    <div class="option-box-bg" data-img="{{site}}/images/franchise/hover2.2.png">
+                                        <h3><span class="mr-bg"><i class="bi bi-calendar"></i></span>Kits & Components</h3>
+                                        <p>Professional-grade 3D printers, laser engravers, woodworking machines, robotics kits drive strong margins through retail sales and equipment upgrade cycles.
+                                        </p>
+                                    </div>
+                                    <div class="option-box-bg  " data-img="{{site}}/images/franchise/hover3.png">
+                                        <h3><span class="mr-bg"><i class="bi bi-calendar"></i></span>School Programs</h3>
+                                        <p>Team-building workshops, innovation labs for companies, summer camps, parties create seasonal revenue spikes and expand market reach beyond students.</p>
+                                    </div>
+                                    
+                                    <button class="membership-btn">Start Your Revenue Journey</button>
+
+                                </div>
+                                <div class="main-image-container-bg mb-4 col-md-6">
+                                    <img id="mainImage-bg" src="{{site}}/images/franchise/hover1.png" alt="Hover 1">
+                                </div>
+
+
+                            </div>
+
+
+                        </div>
+
+
+
+
+
+                    </div>
+
+                    <!-- Main Image -->
+
+
+
+
+
+
+                </div>
+            </div>
+        </section>
+    </section>
+
+
+
+    <section class="blue-overlay-section">
+        <div class="bg-image-blue" style="--bg-img: url('{{site}}/images/franchise/bluefranchise-bg.jpg');">
+            <div class="build-blue-section">
+                <div class="inner-section-blue text-center">
+                    <h2 class="montserrat build-text">Let’s Look At The Numbers</h2>
+                    <p class="montserrat build-sub-text">A scalable franchise model engineered for steady, predictable revenue.</p>
+                </div>
+            </div>
+            <div class="image-portion d-flex justify-content-center gap-3 align-items-center">
+                
+                <div class="blue-card-arena">
+                    <div class="inner-zoom-wrapper">
+                        <div class="image-portion-card">
+                            <img src="{{site}}/images/makerspace/Frame 205.png" alt="Frame 205" />
+                        </div>
+                        <p class="">
+                            Recurring Membership Growth predictable,compounding monthly revenue.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="blue-card-arena">
+                    <div class="inner-zoom-wrapper">
+                        <div class="image-portion-card">
+                            <img src="{{site}}/images/makerspace/Frame 363.png" alt="Frame 363" />
+                        </div>
+                        <p class="">
+                            Workshops Conversations Rate Short Programs turn into member.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="blue-card-arena">
+                    <div class="inner-zoom-wrapper">
+                        <div class="image-portion-card">
+                            <img src="{{site}}/images/makerspace/Frame 206.png" alt="Frame 206" />
+                        </div>
+                        <p class="">
+                            Event-Driven Upsell Potential Challenges drive repeat sign-ups
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <div class="how-you-earn-section container my-5 ">
+        <div class="misson-wrapper section-wrapper">
+            <div class="section-headings">
+                <h2 class="montserrat text-center">How You Earn</h2>
+                <p class="montserrat text-center">Multiple streams, one system</p>
+            </div>
+        </div>
+        
+
+        <div class="container py-5">
+            <div class="row g-4">
+
+                <!-- LEFT LARGE CARD -->
+                <div class="col-lg-8">
+                    <div class="card ma-card h-100">
+                        <img src="{{site}}/images/franchise/whyearnlarge.webp" alt="Membership" class="ma-hero-img">
+                        <div class="ma-card-body">
+                            <h5 class="ma-card-title">Memberships & Walk-ins</h5>
+                            <p class="ma-card-text ma-hover-text">
+                                Daily visits, weekend clubs, and monthly memberships form your most consistent revenue
+                                stream
+                                with steady recurring inflow.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT STACK -->
+                <div class="col-lg-4">
+                    <div class="row g-4">
+
+                        <!-- TOP RIGHT -->
+                        
+                            <div class="card ma-card ">
+                                <img src="{{site}}/images/franchise/whyearnsmall1.png" alt="Kits & Components" class="ma-hero-img">
+                                <div class="ma-card-body">
+                                    <h5 class="ma-card-title">Kits & Components</h5>
+                                    <p class="ma-card-text ma-hover-text">
+                                        STEM kits and robotics drive strong margins and repeat purchases.
+                                    </p>
+                                </div>
+                            </div>
+                    
+
+                        <!-- BOTTOM RIGHT -->
+                       
+                            <div class="card ma-card ">
+                                <img src="{{site}}/images/franchise/whyearnsmall2.webp" alt="School Programs" class="ma-hero-img">
+                                <div class="ma-card-body">
+                                    <h5 class="ma-card-title">School Programs</h5>
+                                    <p class="ma-card-text ma-hover-text">
+                                        Host school visits or programs on campuses—both increase visibility and
+                                        institutional
+                                        billing.
+                                    </p>
+                                </div>
+                            </div>
+                    
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    
+    <div class="testimonial-section container content-section mb-0">
+        <div class="card col-9 border-0 shadow-sm rounded-5 overflow-hidden">
+            <!-- Fixed Image -->
+            <div class="testimonial-image">
+                <img src="{{site}}/images/makerspace/testimonials.webp" class="w-100"
+                    style="object-fit: cover; height: 300px;"
+                    alt="Makerspace Masters Testimonials ">
+            </div>
+
+            <!-- Swiper Text -->
+            <div class="testimonial-text  p-4">
+                <div class="swiper makerspaceSwiper">
+                    <div class="swiper-wrapper">
+
+                        <!-- Slide 1 -->
+                        <div class="swiper-slide">
+                            <div class="slide-wrapper">
+                                <blockquote class="mb-3">
+                                    <p class=" fw-semibold">
+                                        <i class="bi bi-quote" style="font-size:2rem; color:#999;"></i> Our students now
+                                        approach science and technology with curiosity, not hesitation.
+                                        The makerspace has become the highlight of their school day.
+                                        <i class="bi bi-quote" style="font-size:2rem; color:#999; transform: rotate(180deg); display: inline-block;"></i>
+                                    </p>
+                                </blockquote>
+                                <small class="swiper-slide-subhead">— Principal, Shalom Hills School, Gurgaon</small>
+                            </div>
+                        </div>
+
+                        <!-- Slide 2 -->
+                        <div class="swiper-slide">
+                            <div class="slide-wrapper">
+                                <blockquote class="mb-3">
+                                    <p class=" fw-semibold">
+                                        <i class="bi bi-quote" style="font-size:2rem; color:#999;"></i>Makerspace has
+                                        completely transformed our learning environment.
+                                        Students are more engaged and excited about problem-solving.
+                                        <i class="bi bi-quote" style="font-size:2rem; color:#999; transform: rotate(180deg); display: inline-block;"></i>
+                                    </p>
+                                </blockquote>
+                                <small class="swiper-slide-subhead">— Teacher, Silver Line Prestige School.</small>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Navigation buttons -->
+                    <div class="d-flex justify-content-between align-items-center mt-3">
+                        <div class="swiper-button-prev custom-arrow"> <i class="bi bi-arrow-left"
+                                style="font-size:1.5rem; color:#ffffff;"></i></div>
+                        <div class="swiper-button-next custom-arrow"> <i class="bi bi-arrow-right"
+                                style="font-size:1.5rem; color:#ffffff;"></i></div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <section class="faq-section container-fluid row bg-white pt-5">
+        
+        <div class="section-headings mb-2 mb-md-5">
+
+            <h2 class="montserrat text-center">Frequently Asked Questions</h2>
+            <p class="montserrat text-center">Quick answers, clear guidance
+            </p>
+        </div>
+
+        <div class="col-10 p-0">
+            <div class="d-flex justify-content-center mb-4 flex-wrap gap-2">
+                <button class="faq-tab-btn active" data-faq-tab="tab1">Investment & Financial</button>
+                <button class="faq-tab-btn" data-faq-tab="tab2">Operations & Support</button>
+                <button class="faq-tab-btn" data-faq-tab="tab3">Revenue & Growth</button>
+                <button class="faq-tab-btn" data-faq-tab="tab4">Technology & Platform</button>
+                <button class="faq-tab-btn" data-faq-tab="tab5">Student Experience & Community</button>
+            </div>
+            <div class="faq-tab-content">
+                <!-- Tab 1 -->
+                <div class="faq-accordion active" id="tab1">
+                    <div class="faq-item">
+                        <button class="faq-question">What's the total investment required?<span
+                                class="faq-plus">+</span></button>
+                        <div class="faq-answer">Investment covers lab design and buildout, equipment, Masters Connect platform licensing, trainer certification, initial marketing, and 12 months of support. Specific costs vary by location and space size.</div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">What's the break-even timeline?<span
+                                class="faq-plus">+</span></button>
+                        <div class="faq-answer">Most franchises achieve break-even within 6-12 months based on footfall, membership adoption, and program uptake. Your operations dashboard tracks real-time revenue metrics.
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">Are there ongoing royalties or fees?<span
+                                class="faq-plus">+</span></button>
+                        <div class="faq-answer">Yes, a percentage-based monthly service fee covers platform maintenance, trainer support, curriculum updates, content creation, and technical assistance for seamless operations.</div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">Can I operate multiple locations?<span
+                                class="faq-plus">+</span></button>
+                        <div class="faq-answer">Absolutely. Successful franchisees scale to 2-3 locations within 18-24 months. We provide multi-location operational support and consolidated analytics.
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">What happens if revenue projections aren't met?<span class="faq-plus">+</span></button>
+                        <div class="faq-answer">We conduct monthly business reviews, identify growth opportunities, optimize pricing and programming, and adjust marketing strategies to drive footfall and retention.
+
+                        </div>
+                    </div>
+                </div>
+                <!-- Tab 2 -->
+                <div class="faq-accordion" id="tab2">
+                    <div class="faq-item">
+                        <button class="faq-question">Who manages day-to-day operations?<span
+                                class="faq-plus">+</span></button>
+                        <div class="faq-answer">You manage the space, community relationships, and bookings. We provide trained facilitators, curriculum delivery, technical support, and operational systems via Masters Connect.</div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">How much staff do I need to hire?
+                            <span class="faq-plus">+</span></button>
+                        <div class="faq-answer">Depends on your space size and session volume. We provide trainer recruitment guidance, certification programs, and ongoing upskilling to build your team efficiently.</div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">What training do I receive before launch?<span
+                                class="faq-plus">+</span></button>
+                        <div class="faq-answer">Comprehensive onboarding includes site setup, system training, curriculum overview, marketing strategy, pricing optimization, and a dedicated launch week with our team on-site.
+                           
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">How often are new modules and content added?<span
+                                class="faq-plus">+</span></button>
+                        <div class="faq-answer">We release updated modules quarterly with latest industry tools like Fusion 360, Arduino IDE, Unreal Engine. All updates are automatically available to your students.
+                        </div>
+                    </div>
+                    <div class="faq-item">
+
+                        <button class="faq-question">What if equipment breaks down?<span
+                                class="faq-plus">+</span></button>
+                        <div class="faq-answer"> Technical support team handles troubleshooting remotely. We coordinate repairs, provide backup equipment during downtime, and cover maintenance costs under the service agreement.
+                        </div>
+                    </div>
+                </div>
+                <!-- Tab 3 -->
+                <div class="faq-accordion" id="tab3">
+                    <div class="faq-item">
+                        <button class="faq-question">How do I generate revenue from different age groups?<span
+                                class="faq-plus">+</span></button>
+                        <div class="faq-answer">Drop-in sessions serve casual learners, memberships lock in recurring revenue, bootcamps offer premium pricing, school programs add bulk revenue, and corporate workshops create seasonal spikes.
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">Can I sell equipment and kits to students?<span
+                                class="faq-plus">+</span></button>
+                        <div class="faq-answer">Yes. Branded kits, take-home projects, and advanced equipment purchases create additional margin. We provide inventory management and supplier relationships to optimize margins.</div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">How do I attract walk-in customers?<span
+                                class="faq-plus">+</span></button>
+                        <div class="faq-answer">Masters Connect platform includes marketing templates, social media content, local SEO optimization, and referral program management. We support community events and grand openings.
+                          
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">What's typical monthly revenue potential?
+                            <span class="faq-plus">+</span></button>
+                        <div class="faq-answer">Varies by location, footfall, and program mix. Strong franchises generate between recurring memberships, per-visit sessions, bootcamps, and corporate programs combined revenue streams.
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">How do I scale revenue without hiring more staff?<span
+                                class="faq-plus">+</span></button>
+                        <div class="faq-answer">Automation through Masters Connect reduces administrative overhead. Tiered pricing, group programs, and online extended content keep revenue growing without proportional staff increases.</div>
+                    </div>
+                </div>
+                <!-- Tab 4 -->
+                <div class="faq-accordion" id="tab4">
+                    <div class="faq-item">
+                        <button class="faq-question">How does Masters Connect help manage my business?<span
+                                class="faq-plus">+</span></button>
+                        <div class="faq-answer">Complete dashboard tracks student profiles, revenue per session, footfall analytics, staff scheduling, booking management, automated invoicing, and student progression data in real-time.</div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">What is PAL and how does it work?<span
+                                class="faq-plus">+</span></button>
+                        <div class="faq-answer">PAL (Personalized AI Learning) assesses student skill levels, recommends personalized learning paths across 21+ modules, and tracks progress with adaptive difficulty adjustments.
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">Do parents see their child's progress?
+                            <span class="faq-plus">+</span></button>
+                        <div class="faq-answer">Yes. Parents access portfolios, skill badges, project showcases, and progress reports through Masters Connect—giving them visibility into real skill-building outcomes.</div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">Is the platform user-friendly for non-tech franchisees?<span
+                                class="faq-plus">+</span></button>
+                        <div class="faq-answer">Completely. Intuitive design requires minimal training. Dashboard is visual with key metrics highlighted. Support team is available 24/7 for troubleshooting or questions.
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">Can I integrate my existing booking or payment system?<span
+                                class="faq-plus">+</span></button>
+                        <div class="faq-answer">Masters Connect integrates with popular tools and can work alongside your existing systems. Our technical team assists with smooth integration and data migration.</div>
+                    </div>
+                </div>
+                <!-- Tab 5 -->
+                <div class="faq-accordion" id="tab5">
+                    <div class="faq-item">
+                        <button class="faq-question">What age groups can use the makerspace?<span
+                                class="faq-plus">+</span></button>
+                        <div class="faq-answer">All ages. Modules and experiences are tailored for K-12 (5-18), with separate offerings for adults and lifelong learners. Same space serves everyone with different experiences.
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">What skills do students actually develop?<span
+                                class="faq-plus">+</span></button>
+                        <div class="faq-answer">Design thinking, collaboration, problem-solving, hands-on technical skills (robotics, fabrication, coding), creativity, iterative prototyping, and confidence through tangible project outcomes.
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">How is safety managed with power tools and equipment?<span
+                                class="faq-plus">+</span></button>
+                        <div class="faq-answer">All equipment is designed for student use with comprehensive safety protocols. Trainers provide certification, supervision ratios are maintained, and safety audits happen regularly.
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">Can I customize programs for my local market?
+                            <span class="faq-plus">+</span></button>
+                        <div class="faq-answer">Yes. While core curriculum is standardized, you can add local workshops, partner with schools on custom modules, and tailor programs to community interests.
+                            
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">How do you build community and loyalty?
+                            <span class="faq-plus">+</span></button>
+                        <div class="faq-answer">Gamified portfolios, peer projects, showcase events, graduation ceremonies for bootcamps, member recognition, and exclusive community events foster belonging and long-term retention.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!--@@js@@-->
+        <script src="{{site}}/js/index.js"></script>
+    <script src="{{site}}/js/navroutes.js"></script>
+
+

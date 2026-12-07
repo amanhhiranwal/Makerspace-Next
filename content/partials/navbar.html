@@ -1,0 +1,1654 @@
+
+    <!-- common/navbar.blade.php -->
+
+<!-- Fireworks Overlay (Spans Top Strip and Navbar) -->
+<!-- <canvas id="headerFireworks" class="header-fireworks" aria-hidden="true"></canvas> -->
+
+<!-- Top Strip -->
+<div class="top-strip container-fluid text-white d-flex justify-content-center align-items-center py-1 small worksans">
+    A creative ecosystem for&nbsp;
+    <span class="rotating-wrapper">
+        <span id="rotating-word" class="top-rotating-word">learners</span>
+    </span>
+</div>
+
+<!-- Main Navbar -->
+<nav class="navbar navbar-expand-lg fixed-top navbar-glass justify-content-center ">
+    <!-- Hanging Diyas Just Below Navbar -->
+    <!-- <img src="{{site}}/images/common/diya-left.png" alt="Diwali Diya" class="hanging-diya hanging-diya-left" aria-hidden="true">
+    <img src="{{site}}/images/common/diya-right.png" alt="Diwali Diya" class="hanging-diya hanging-diya-right" aria-hidden="true"> -->
+
+    <div class="col-10 d-flex align-items-center justify-content-between position-relative">
+
+        <!-- Left Menu -->
+        <div class="navbar-left d-flex gap-4 ">
+            <a id="mega-menu-trigger" href="javascript:void(0)" role="button" aria-expanded="false" aria-haspopup="true" class="nav-link menu__link">
+                <span class="menu__word" data-hover="What We Do">What We Do</span>
+                <span class="dropdown-arrow mega-menu-arrow">▾</span>
+            </a>
+            <a href="{{site}}/about-us" class="nav-link menu__link">
+                <span class="menu__word" data-hover="Who We Are">Who We Are</span>
+            </a>
+                    </div>
+
+        <button class="navbar-toggler d-none burger-menu" type="button"
+            aria-controls="sidebarMenu" aria-expanded="false"
+            aria-label="Toggle navigation">
+            <img src="{{site}}/images/icons/menu.png" alt="menu" width="24" height="24">
+        </button>
+
+        <!-- Center Logo -->
+        <div class="navbar-logo position-absolute start-50 translate-middle-x text-center">
+            <a href="{{site}}" aria-label="Makerspace Masters Home">
+                <img src="{{site}}/images/common/mainLogo.svg" alt="Makerspace Masters - Premium Innovation Labs & Learning Spaces" width="294" height="60" class="ms-logo">
+            </a>
+        </div>
+
+        <!-- Right Menu -->
+        <div class="navbar-right d-flex gap-4 align-items-center">
+
+            <a class="nav-link menu__link d-none" href="#">
+                <span class="menu__word" data-hover="Contact">Contact</span>
+            </a>
+            <a class="btn btn-dark btn-sm black-btn demo-btn" href="#" id="bookDemoBtn">Book Your Demo</a>
+        </div>
+    </div>
+    <style>
+    /* --- Mega Menu Component Styles --- */
+    :root {
+        --drawer-bg: #F5F5F5;
+        --sidebar-bg: rgba(19, 19, 19, 0.05); /* #1313130D */
+        --sidebar-border-color: rgba(19, 19, 19, 0.05);
+        --heading-color: #131313;
+        --item-selected-bg: #F5F5F5;
+        --subtitle-color: #848484;
+        --triangle-color: #DFDFDF;
+    }
+
+    .nav_shop span {
+        background: linear-gradient(to right, #022640, #5786AB);
+        font-weight:650 !important;
+        font-size: 16px;
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+
+    .mega-menu-arrow {
+        display: inline-block;
+        transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    #mega-menu-trigger:hover .mega-menu-arrow,
+    #mega-menu-trigger.trigger-active .mega-menu-arrow {
+        transform: rotate(28deg);
+    }
+    
+    #mega-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: var(--drawer-bg);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    height: 70vh !important;
+    overflow: hidden;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none; 
+    transform: translateY(-10px);
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0s linear 0.3s;
+}
+
+#mega-menu.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto; 
+    transform: translateY(0);
+    transition-delay: 0s;
+}
+
+    .mega-menu-content {
+        display: flex;
+        height: 100%;
+        /* max-height: 556px; */
+    }
+
+    .mega-menu-sidebar {
+        flex-shrink: 0;
+        /* width: 100%; */
+        max-width: 400px;
+        height: 100%;
+        /* height:auto; */
+        padding: 40px 0 40px 80px;
+        background-color: var(--sidebar-bg);
+        border-right: 2px solid var(--sidebar-border-color);
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        position: relative;
+    }
+
+    .mega-menu-main-content {
+        flex-grow: 1;
+        padding: 40px;
+        display: flex;
+        overflow-y: auto;
+        position: relative;
+    }
+
+    .mega-menu-panel {
+        display: none;
+        width: 100%;
+        opacity: 0;
+        transform: translateY(15px); 
+        pointer-events: none;
+
+    }
+
+    .mega-menu-panel.active {
+        display: flex;
+        opacity: 1;
+        transform: translateY(0); 
+        pointer-events: auto;
+        transition-delay: 0.1s;
+    }
+
+    .mega-menu-heading {
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 600;
+        font-size: 32px;
+        line-height: 40px;
+        color: var(--heading-color);
+    }
+
+    .mega-menu-subheading {
+        font-family: 'Work Sans', sans-serif;
+        font-weight: 500;
+        font-size: 24px;
+        line-height: 30px;
+        color: var(--heading-color);
+        margin-bottom: 1.5rem;
+    }
+
+    .sidebar-menu { list-style: none; padding: 0; margin: 0; }
+    
+    .sidebar-menu li {
+        position: relative;
+    }
+
+    .sidebar-menu li a,
+    .sidebar-menu li .taren {
+        display: flex;
+        align-items: center;
+        width: 300px;
+        padding: 16px 24px;
+        gap: 8px;
+        border-radius: 8px;
+        transition: background-color 0.2s, color 0.2s;
+        font-family: 'Work Sans', sans-serif;
+        font-weight: 500;
+        font-size: 18px;
+        line-height: 28px;
+        color: var(--subtitle-color);
+        text-decoration: none;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        text-align: left;
+    }
+    @media screen and (max-width: 1024px) {
+        .sidebar-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+         .sidebar-menu li {
+        position: relative;
+    }
+        .sidebar-menu li a,
+        .sidebar-menu li .taren {
+            padding: 12px 16px;
+            font-size: 16px;
+        }
+        
+    }
+    .sidebar-menu li.active a,
+    .sidebar-menu li.active .taren,
+    .sidebar-menu li a:hover,
+    .sidebar-menu li .taren:hover { 
+        color: var(--heading-color);
+    }
+
+    .sidebar-menu li a:hover,
+    .sidebar-menu li .taren:hover {
+        background-color: var(--sidebar-border-color);
+    }
+
+    .sidebar-menu li.active a,
+    .sidebar-menu li.active .taren {
+        background-color: var(--item-selected-bg);
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+
+.sidebar-menu li.active .taren,
+    .sidebar-menu li .taren:hover {
+        color: #000;
+	cursor:pointer;
+	background-color: var(--item-selected-bg);
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+	
+    }
+
+
+    .sidebar-menu li.active::after {
+        content: '';
+        position: absolute;
+        left: 100%;
+        top: 50%;
+        width: 28px;
+        height: 24px;
+        background-color: var(--triangle-color);
+        transform: translateY(-50%) rotate(90deg);
+        clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+    }
+
+    .sidebar-menu svg {
+        width: 24px;
+        height: 24px;
+        flex-shrink: 0;
+    }
+
+    .main-links a {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        width: 264px;
+        height: 64px;
+        padding: 8px 16px;
+        border-radius: 16px;
+        transition: background-color 0.2s;
+        gap: 2px;
+        text-decoration: none;
+    }
+
+    .main-links a:hover,
+    .main-links a.active { 
+        background-color: var(--sidebar-bg); 
+    }
+
+    .main-links p {
+        margin: 0;
+        line-height: normal;
+    }
+
+    .main-links p:first-child {
+        font-family: 'Work Sans', sans-serif;
+        font-weight: 500;
+        font-size: 20px;
+        color: var(--heading-color);
+    }
+    .main-links p:last-child {
+        font-family: 'Work Sans', sans-serif;
+        font-weight: 500;
+        font-size: 14px;
+        color: var(--subtitle-color);
+    }
+
+    .mega-menu-col-links {
+        flex-shrink: 0;
+    }
+
+    .mega-menu-col-cards {
+        flex-grow: 1;
+        width: 100%;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 1.5rem;
+        flex-wrap: wrap;
+        transition: opacity 0.2s ease-in-out;
+    }
+
+    .mega-menu-col-cards.is-fading{
+        opacity: 0;
+    }
+
+    .mega-menu-card {
+        display: flex;
+        justify-content: center;
+        align-items: start;
+        padding-top: 1rem;
+    }
+
+    .card-container{
+        width: 45%;
+        margin-right: 0.4rem ;
+    }
+
+    .card-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 16px 8px;
+    }
+
+    .card-text {
+        font-family: 'Work Sans', sans-serif;
+        font-weight: 600;
+        font-size: 20px;
+        line-height: 26px;
+        color: var(--heading-color);
+        flex-grow: 1;
+        padding-right: 1rem;
+    }
+
+    .card-button {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: var(--heading-color);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        color: white;
+        text-decoration: none;
+        transition: transform 0.2s ease;
+    }
+    .card-button:hover {
+        transform: scale(1.1);
+    }
+    .card-button svg {
+        color: white;
+    }
+
+
+
+    /* --- Responsive Styles for Menu Component --- */
+
+        @media only screen 
+    and (min-device-width: 1024px) 
+    and (max-device-width: 1366px) 
+    and (-webkit-min-device-pixel-ratio: 2) {
+        #mega-menu { 
+            height: 80vh; 
+        }
+    }
+
+
+
+    @media (max-width: 1023px) {
+        #mega-menu { 
+            position: fixed; 
+            top: 90px; 
+            max-height: none; 
+            height: calc(100vh - 90px); 
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+        #mega-menu.is-open {
+            transform: translateX(0);
+        }
+        .mega-menu-content { 
+            flex-direction: column; 
+            overflow-y: auto; 
+            max-height: none;
+            height: 100%;
+        }
+        .mega-menu-panel { 
+            flex-direction: column; 
+        }
+        .mega-menu-col-cards { 
+            flex-direction: column; 
+            align-items: center; 
+            margin-top: 2rem;
+            flex-wrap: nowrap;
+        }
+        .mega-menu-sidebar {
+            width: 100%;
+            max-width: none;
+            /* height: auto; */
+            height:111% !important;
+            padding: 20px;
+            border-right: none;
+            border-bottom: 2px solid var(--sidebar-border-color);
+        }
+        .sidebar-menu li a,
+        .sidebar-menu li .taren { 
+            width: 100%;
+            max-width: none;
+        }
+        .sidebar-menu li.active::after { 
+            display: none; 
+        }
+        .mega-menu-main-content {
+            padding: 20px;
+        }
+    }
+
+     @media only screen and (min-width: 992px) and (max-width: 1367px) {
+        #mega-menu{
+            height: 42vh !important;
+        }
+
+        .card-container{
+            width: 46% !important;
+        }
+
+        .menu-cards{
+            width: 200px !important;
+        }
+
+       .card-body .menu-image-title{
+            font-size: 12px !important;
+        }
+
+      .card-body .menu-image-desc{
+            font-size: 10px !important
+        }
+
+     .card-inner .card-visual img {
+            object-fit: fill;
+      }
+
+     }
+
+
+    @media only screen and (min-width: 1200px) and (max-width: 1400px) {
+            #mega-menu{
+                height: 75vh !important;
+            }
+
+            .menu-cards {
+                width: 282px !important;
+            }
+
+            .card-body .menu-image-title {
+                font-size: 16px !important;
+            }
+
+            .card-body .menu-image-desc {
+                font-size: 14px !important;
+            }
+    }
+
+    
+</style>
+
+<!-- Mega Menu Structure -->
+<div id="mega-menu">
+    <div class="mega-menu-content">
+        <div class="mega-menu-sidebar">
+            <h3 class="mega-menu-heading">What We Do</h3>
+            <ul class="sidebar-menu">
+                <!-- Fallback crawlable navigation links for search engine spiders -->
+                <noscript>
+                    <li><a href="{{site}}/makerspace-masters">Makerspace Masters (For Schools)</a></li>
+                    <li><a href="{{site}}/makerspace-masters-x">Masters X (For Colleges & Institutions)</a></li>
+                    <li><a href="{{site}}/makerspace-masters-arena">Masters + / Arena</a></li>
+                    <li><a href="{{site}}/makerspace-Kaushal">Kaushal Bodh (CBSE Skills)</a></li>
+                    <li><a href="{{site}}/makerspace-masters-franchise">Franchise & Partnerships</a></li>
+                    <li><a href="{{site}}/blog">Blogs & Insights</a></li>
+                </noscript>
+                <!-- Sidebar items will be populated by JS -->
+            </ul>
+        </div>
+        <div class="mega-menu-main-content">
+            <!-- Content panels will be populated by JS -->
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // --- Data for the menu ---
+    const megaMenuData = [
+    {
+        id: 'business-model',
+        title: 'Business Model',
+        iconPath: '{{site}}/images/index/mega-menu/icons/bussiness-model.svg',
+        subheading: 'Business Model',
+        links: [
+            {
+                title: 'Makerspace Masters',
+                subtitle: 'For Schools',
+                path: "/makerspace-masters",
+                cards: [
+                    { image: '{{site}}/images/blog/MakerspaceMasters1.png', path:'/makerspace-masters#why-makerspace', title: 'Why Makerspace Masters?', description: 'Applied learning, real impact',alt:"Why Makerspace Masters?" },
+                    { image: '{{site}}/images/blog/MakerspaceMasters2.png', path:'/makerspace-masters#beyond-the-classroom', title: 'Beyond the Classroom', description: 'Real tools, real skills, real impact',alt:"Beyond the Classroom" }
+                ]
+            },
+            {
+                title: 'Masters X',
+                subtitle: 'For Colleges & Institutions',
+                                path :'/makerspace-masters-x',
+
+                cards: [
+                    { image: '{{site}}/images/blog/mastersx.png',path:'/makerspace-masters-x#why-masters-x', title: 'Future-Ready Labs for Colleges & Institutions', description: 'Turn academic learning into entrepreneurial action', alt:'Future-Ready Labs for Colleges & Institutions' },
+                    { image: '{{site}}/images/blog/mastersx2.png',path:'/makerspace-masters-x#learning-that', title: 'Learning Beyond Labs', description: 'Turning academic insights into entrepreneurial impact' }
+                ]
+            },
+            {
+                title: 'Masters +',
+                subtitle: 'For Partners & Franchisees',
+                                path :'/makerspace-masters-arena',
+
+                cards: [
+                    { image: '{{site}}/images/blog/connect1.png', path:'/makerspace-masters-arena#what-happens-inside', title: 'What Happens Inside', description: 'Step into the Arena and you’ll find sparks flying' },
+                    { image: '{{site}}/images/blog/connect2.png', path:'/makerspace-masters-franchise#we-manage', title: 'We Manage. You Earn.', description: 'The foundation for scalable impact'}
+                ]
+            },
+            {
+                title: 'Kaushal Bodh',
+                subtitle: 'CBSE-Aligned Skill Learning',
+                path: '/makerspace-Kaushal',
+                cards: [
+                    { image: '{{site}}/images/kaushal/KaushalBodh01.png', path:'/makerspace-Kaushal',title: 'Built for CBSE Mandate', description: 'End-to-End CBSE Skill Subject Execution.', alt: 'Built for CBSE Mandate'},
+                    { image: '{{site}}/images/kaushal/KaushalBodh02.png',path:'/makerspace-Kaushal', title: 'From Classroom to Capability', description: 'Build. Document. Present. Real Projects.', alt: 'From Classroom to Capability' }
+                ]
+            },
+        ]
+    },
+    {
+        id: 'platform',
+        title: 'Platform',
+        iconPath: '{{site}}/images/index/mega-menu/icons/platform.svg',
+        subheading: 'Platform',
+        links: [
+            {
+                title: 'Master Connect',
+                subtitle: 'Knowledge Hub',
+                path: "https://mastersconnect.ai",
+                cards: [
+                    { image: '{{site}}/images/index/mega-menu/img-school-kid.png',path:'https://mastersconnect.ai', title: 'Centralized Knowledge Base', description: 'Access curriculum, projects, and resources instantly.',alt:"Centralized Knowledge Base" },
+                    { image: '{{site}}/images/index/woodworks.jpg',path:'https://mastersconnect.ai', title: 'Peer-to-Peer Collaboration', description: 'Share your best ideas and learn from the community.',alt:"woodworks lab for schools"}
+                ]
+            },
+            // {
+            //     title: 'Master Resolve',
+            //     subtitle: 'Clear Path',
+            //                     path :'/',
+
+            //     cards: [
+            //         { image: '{{site}}/images/index/woodworks.jpg', path:'/', title: 'Expert On-Demand Support', description: 'Get clear, actionable solutions to your problems.'},
+            //         { image: '{{site}}/images/index/mega-menu/img-school-kid.png',path:'/', title: 'Step-by-Step Documentation', description: 'Find answers quickly in our comprehensive guides.' }
+            //     ]
+            // }
+        ]
+    }
+];
+
+
+            // {
+            //     title: 'Masters Community',
+            //     subtitle: 'For Educators & Learners',
+            //     path: '/makerspace-masters-community',
+            //     cards: [
+            //         { image: '{{site}}/images/blog/community1.png', path:'/makerspace-masters-community',title: 'Connect and Collaborate', description: 'Share insights with passionate educators.', alt: 'Connect and Collaborate'},
+            //         { image: '{{site}}/images/blog/mastercommunity2.png',path:'/makerspace-masters-community', title: 'A World of Resources', description: 'Access lesson plans, projects, and support.', alt: 'A World of Resources' }
+            //     ]
+            // },
+
+    // --- HELPER FUNCTION to generate your specific card HTML ---
+    function generateCardsHTML(cards) {
+        if (!cards || cards.length === 0) return '<p>No content available.</p>';
+        return cards.map(card => `
+            <div class="col-md-3 p-1 card-container">
+                <div class="card blogs-cards menu-cards">
+                    <div class="card-inner">
+                        <div class="card-visual">
+                            <img src="${card.image}" class="card-img-top mega-menu-image", alt="${card.title}">
+                        </div>
+                        <div class="card-body blog-text">
+                            <h5 class="card-title menu-image-title fw-semibold">${card.title}</h5>
+                            <p class="card-desc menu-image-desc">${card.description}</p>
+                        </div>
+                    </div>
+                    <div class="text-end arrow-fixed">
+                        <a href="${card.path}" class="stretched-link text-dark" ${card.path && card.path.startsWith('http') ? 'target="_blank" rel="noopener noreferrer"' : ''}>
+                            <span class="tab-arrow blog-tab-arrow menu-arrow">
+                                <svg viewBox="0 0 24 24" class="arrow-ico">
+                                    <path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+    }
+    
+    // --- FUNCTION to build panels dynamically ---
+    function populatePanels(mainContent) {
+        if (!mainContent) return;
+        mainContent.innerHTML = '';
+        megaMenuData.forEach((item, itemIndex) => {
+            const panel = document.createElement('div');
+            panel.id = `panel-${item.id}`;
+            panel.className = 'mega-menu-panel';
+            panel.dataset.itemIndex = itemIndex;
+            if (itemIndex === 0) panel.classList.add('active');
+
+            const initialCardsHTML = item.links.length > 0 ? generateCardsHTML(item.links[0].cards) : '';
+
+            panel.innerHTML = `
+                <div class="mega-menu-col-links">
+                    <h4 class="mega-menu-subheading">${item.subheading}</h4>
+                    <div class="main-links ">
+                        ${item.links.map((link, linkIndex) => `
+                            <a href="${link.path}" class=" ${linkIndex === 0 ? 'active' : ''}" data-link-index="${linkIndex}" ${link.path && link.path.startsWith('http') ? 'target="_blank" rel="noopener noreferrer"' : ''}>
+                                <p>${link.title}</p>
+                                <p>${link.subtitle}</p>
+                            </a>`).join('')}
+                    </div>
+                </div>
+                <div class="mega-menu-col-cards mega-menu-card">
+                    <div class="row g-4 card-grid mega-menu-card">
+                        ${initialCardsHTML}
+                    </div>
+                </div>
+            `;
+            mainContent.appendChild(panel);
+        });
+    }
+
+    // --- MODIFIED FUNCTION to use mouseover ---
+    function addPanelLinkListeners() {
+        const panels = document.querySelectorAll('.mega-menu-panel');
+        panels.forEach(panel => {
+            const links = panel.querySelectorAll('.main-links a');
+            const cardContainer = panel.querySelector('.card-grid');
+            const itemIndex = panel.dataset.itemIndex;
+            
+            links.forEach(link => {
+                link.addEventListener('mouseover', function(event) { 
+                    links.forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+
+                    const linkIndex = this.dataset.linkIndex;
+                    const newCards = megaMenuData[itemIndex].links[linkIndex].cards;
+                    cardContainer.innerHTML = generateCardsHTML(newCards);
+                });
+            });
+        });
+    }
+
+    async function populateSidebar(sidebarList) {
+        if (!sidebarList) return;
+        sidebarList.innerHTML = '';
+        await Promise.all(megaMenuData.map(async (item, index) => {
+            const li = document.createElement('li');
+            const a = document.createElement('button');
+            a.type = 'button';
+            a.classList.add('taren');
+            a.dataset.target = `panel-${item.id}`;
+            a.setAttribute('aria-label', item.title);
+            try {
+                const response = await fetch(item.iconPath);
+                if (!response.ok) throw new Error('Icon not found');
+                const svgData = await response.text();
+                a.innerHTML = `${svgData}<span>${item.title}</span>`;
+            } catch (error) {
+                console.error('Error fetching icon:', error);
+                a.innerHTML = `<span>${item.title}</span>`;
+            }
+            li.appendChild(a);
+            if (index === 0) li.classList.add('active');
+            sidebarList.appendChild(li);
+        }));
+        addSidebarEventListeners();
+    }
+
+    function addSidebarEventListeners() {
+        const megaMenu = document.getElementById('mega-menu');
+        const sidebarLinks = megaMenu.querySelectorAll('.sidebar-menu .taren');
+        const contentPanels = megaMenu.querySelectorAll('.mega-menu-panel');
+        
+        sidebarLinks.forEach(link => {
+            link.addEventListener('mouseover', (event) => {
+                // This check prevents the code from running if the item is already active
+                if (event.isTrusted && link.parentElement.classList.contains('active')) {
+                    return;
+                }
+
+                // Deactivate all other sidebar items and panels
+                sidebarLinks.forEach(l => l.parentElement.classList.remove('active'));
+                contentPanels.forEach(p => p.classList.remove('active'));
+                
+                // Activate the hovered sidebar item and its corresponding panel
+                link.parentElement.classList.add('active');
+                const targetPanelId = link.getAttribute('data-target');
+                const targetPanel = document.getElementById(targetPanelId);
+                targetPanel.classList.add('active');
+
+                // --- THIS IS THE KEY LOGIC ---
+                // It finds the content inside the new panel and resets it to default.
+                const panelLinks = targetPanel.querySelectorAll('.main-links a');
+                const cardGrid = targetPanel.querySelector('.card-grid');
+                const itemIndex = targetPanel.dataset.itemIndex;
+
+                // Set the first link as active and update its cards
+                if (panelLinks.length > 0 && cardGrid) {
+                    panelLinks.forEach(l => l.classList.remove('active'));
+                    panelLinks[0].classList.add('active');
+                    cardGrid.innerHTML = generateCardsHTML(megaMenuData[itemIndex].links[0].cards);
+                }
+                // --- END OF KEY LOGIC ---
+            });
+        });
+    }
+
+    function initMegaMenu() {
+        const menuTrigger = document.getElementById('mega-menu-trigger');
+        const megaMenu = document.getElementById('mega-menu');
+
+        function resetMegaMenuState() {
+            const sidebarItems = megaMenu.querySelectorAll('.sidebar-menu li');
+            const contentPanels = megaMenu.querySelectorAll('.mega-menu-panel');
+
+            // 1. Reset main sidebar and panels (same as before)
+            sidebarItems.forEach(item => item.classList.remove('active'));
+            contentPanels.forEach(panel => panel.classList.remove('active'));
+            if (sidebarItems.length > 0) sidebarItems[0].classList.add('active');
+            if (contentPanels.length > 0) contentPanels[0].classList.add('active');
+
+            // 2. Reset the internal state of ALL panels
+            contentPanels.forEach((panel) => {
+                const panelLinks = panel.querySelectorAll('.main-links a');
+                if (panelLinks.length > 0) {
+                    // Remove active from all sub-links in this panel
+                    panelLinks.forEach(l => l.classList.remove('active'));
+                    // Add active back to the first sub-link
+                    panelLinks[0].classList.add('active');
+                }
+            });
+
+        }
+
+
+        if (!menuTrigger || !megaMenu) {
+            console.error("Mega menu trigger or container not found.");
+            return;
+        }
+
+        const sidebarList = megaMenu.querySelector('.sidebar-menu');
+        const mainContent = megaMenu.querySelector('.mega-menu-main-content');
+        
+        populatePanels(mainContent);
+        populateSidebar(sidebarList);
+        addPanelLinkListeners();
+
+        let menuCloseTimer;
+        let isClicked = false;
+
+        function openMenu() {
+            clearTimeout(menuCloseTimer);
+            menuTrigger.classList.add('trigger-active'); // ADD THIS LINE
+            megaMenu.classList.add('is-open');
+        }
+
+        function closeMenu() {
+            if (isClicked) return; 
+            menuCloseTimer = setTimeout(() => {
+                resetMegaMenuState();
+                menuTrigger.classList.remove("trigger-active");
+                megaMenu.classList.remove("is-open");
+            }, 300);
+        }
+
+        function toggleMenu() {
+            isClicked = !isClicked; // toggle state
+
+            if (isClicked) {
+                openMenu();
+            } else {
+                resetMegaMenuState();
+                menuTrigger.classList.remove("trigger-active");
+                megaMenu.classList.remove("is-open");
+            }
+        }
+
+        menuTrigger.addEventListener('mouseover', openMenu);
+        menuTrigger.addEventListener('mouseleave', closeMenu);
+        megaMenu.addEventListener('mouseover', openMenu);
+        megaMenu.addEventListener('mouseleave', closeMenu);
+        menuTrigger.addEventListener("click", toggleMenu);
+
+    }
+
+    initMegaMenu();
+});
+</script>
+</nav>
+
+<div class="sidebar" id="sidebarMenu">
+    <div class="sidebar-header">
+        <a href="{{site}}" aria-label="Makerspace Masters Home">
+            <img src="{{site}}/images/common/mainLogo.svg" alt="Makerspace Masters" height="30" class="ms-sidebar-logo">
+        </a>
+        <button type="button" class="btn-close" id="closeSidebarBtn" aria-label="Close"></button>
+    </div>
+
+    <ul class="navbar-nav flex-column">
+           <li class="nav-item">
+            <button id="whatWeDoToggler" class="nav-link accordion-button-custom" type="button"
+                data-bs-toggle="collapse" data-bs-target="#whatWeDoSubmenu" aria-expanded="true">
+                What we do
+                <i class="bi bi-chevron-down icon-arrow"></i>
+            </button>
+            <div class="collapse show" id="whatWeDoSubmenu">
+                <div class="submenu-section">
+                    <div class="submenu-header">
+                        <img src="{{site}}/images/index/mega-menu/icons/bussiness-model.svg" alt="business" />
+                        Business Model.
+                    </div>
+                    <ul class="list-unstyled submenu-items-group" id="businessModelItems">
+                        <!-- 1. Makerspace Masters -->
+                        <li class="submenu-item-entry">
+                            <div class="submenu-item-header">
+                                <a href="/makerspace-masters" class="submenu-item-link">
+                                    <div class="item-text">
+                                        <span class="item-title">Makerspace Masters</span>
+                                        <span class="item-subtitle">For Schools</span>
+                                    </div>
+                                </a>
+                                <button type="button" class="submenu-arrow-btn collapsed"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#dropdown-makerspace-masters"
+                                    aria-expanded="false"
+                                    aria-controls="dropdown-makerspace-masters"
+                                    aria-label="Toggle Makerspace Masters cards">
+                                    <span class="arrow-circle">
+                                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                                            <polyline points="12 5 19 12 12 19"></polyline>
+                                        </svg>
+                                    </span>
+                                </button>
+                            </div>
+                            <div class="collapse submenu-cards-dropdown" id="dropdown-makerspace-masters">
+                                <div class="sidebar-platform-cards">
+                                    <a href="/makerspace-masters#why-makerspace" class="sidebar-menu-card">
+                                        <div class="sidebar-card-image-wrap">
+                                            <img src="{{site}}/images/blog/MakerspaceMasters1.png" alt="Why Makerspace Masters?" class="sidebar-card-img" loading="lazy">
+                                        </div>
+                                        <div class="sidebar-card-footer">
+                                            <span class="sidebar-card-title">Why Makerspace Masters?</span>
+                                            <span class="sidebar-card-arrow" aria-hidden="true">
+                                                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                                </svg>
+                                            </span>
+                                        </div>
+                                    </a>
+                                    <a href="/makerspace-masters#beyond-the-classroom" class="sidebar-menu-card">
+                                        <div class="sidebar-card-image-wrap">
+                                            <img src="{{site}}/images/blog/MakerspaceMasters2.png" alt="Beyond the Classroom" class="sidebar-card-img" loading="lazy">
+                                        </div>
+                                        <div class="sidebar-card-footer">
+                                            <span class="sidebar-card-title">Beyond the Classroom</span>
+                                            <span class="sidebar-card-arrow" aria-hidden="true">
+                                                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                                </svg>
+                                            </span>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                        </li>
+
+                        <!-- 2. Masters X -->
+                        <li class="submenu-item-entry">
+                            <div class="submenu-item-header">
+                                <a href="/makerspace-masters-x" class="submenu-item-link">
+                                    <div class="item-text">
+                                        <span class="item-title">Masters X</span>
+                                        <span class="item-subtitle">For Colleges & Institutions</span>
+                                    </div>
+                                </a>
+                                <button type="button" class="submenu-arrow-btn collapsed"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#dropdown-masters-x"
+                                    aria-expanded="false"
+                                    aria-controls="dropdown-masters-x"
+                                    aria-label="Toggle Masters X cards">
+                                    <span class="arrow-circle">
+                                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                                            <polyline points="12 5 19 12 12 19"></polyline>
+                                        </svg>
+                                    </span>
+                                </button>
+                            </div>
+                            <div class="collapse submenu-cards-dropdown" id="dropdown-masters-x">
+                                <div class="sidebar-platform-cards">
+                                    <a href="/makerspace-masters-x#why-masters-x" class="sidebar-menu-card">
+                                        <div class="sidebar-card-image-wrap">
+                                            <img src="{{site}}/images/blog/mastersx.png" alt="Future-Ready Labs for Colleges & Institutions" class="sidebar-card-img" loading="lazy">
+                                        </div>
+                                        <div class="sidebar-card-footer">
+                                            <span class="sidebar-card-title">Future-Ready Labs for Colleges & Institutions</span>
+                                            <span class="sidebar-card-arrow" aria-hidden="true">
+                                                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                                </svg>
+                                            </span>
+                                        </div>
+                                    </a>
+                                    <a href="/makerspace-masters-x#learning-that" class="sidebar-menu-card">
+                                        <div class="sidebar-card-image-wrap">
+                                            <img src="{{site}}/images/blog/mastersx2.png" alt="Learning Beyond Labs" class="sidebar-card-img" loading="lazy">
+                                        </div>
+                                        <div class="sidebar-card-footer">
+                                            <span class="sidebar-card-title">Learning Beyond Labs</span>
+                                            <span class="sidebar-card-arrow" aria-hidden="true">
+                                                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                                </svg>
+                                            </span>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                        </li>
+
+                        <!-- 3. Masters + -->
+                        <li class="submenu-item-entry">
+                            <div class="submenu-item-header">
+                                <a href="/makerspace-masters-arena" class="submenu-item-link">
+                                    <div class="item-text">
+                                        <span class="item-title">Masters +</span>
+                                        <span class="item-subtitle">For Partners & Franchisees</span>
+                                    </div>
+                                </a>
+                                <button type="button" class="submenu-arrow-btn collapsed"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#dropdown-masters-plus"
+                                    aria-expanded="false"
+                                    aria-controls="dropdown-masters-plus"
+                                    aria-label="Toggle Masters + cards">
+                                    <span class="arrow-circle">
+                                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                                            <polyline points="12 5 19 12 12 19"></polyline>
+                                        </svg>
+                                    </span>
+                                </button>
+                            </div>
+                            <div class="collapse submenu-cards-dropdown" id="dropdown-masters-plus">
+                                <div class="sidebar-platform-cards">
+                                    <a href="/makerspace-masters-arena#what-happens-inside" class="sidebar-menu-card">
+                                        <div class="sidebar-card-image-wrap">
+                                            <img src="{{site}}/images/blog/connect1.png" alt="What Happens Inside" class="sidebar-card-img" loading="lazy">
+                                        </div>
+                                        <div class="sidebar-card-footer">
+                                            <span class="sidebar-card-title">What Happens Inside</span>
+                                            <span class="sidebar-card-arrow" aria-hidden="true">
+                                                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                                </svg>
+                                            </span>
+                                        </div>
+                                    </a>
+                                    <a href="/makerspace-masters-franchise#we-manage" class="sidebar-menu-card">
+                                        <div class="sidebar-card-image-wrap">
+                                            <img src="{{site}}/images/blog/connect2.png" alt="We Manage. You Earn." class="sidebar-card-img" loading="lazy">
+                                        </div>
+                                        <div class="sidebar-card-footer">
+                                            <span class="sidebar-card-title">We Manage. You Earn.</span>
+                                            <span class="sidebar-card-arrow" aria-hidden="true">
+                                                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                                </svg>
+                                            </span>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                        </li>
+
+                        <!-- 4. Kaushal Bodh -->
+                        <li class="submenu-item-entry">
+                            <div class="submenu-item-header">
+                                <a href="/makerspace-Kaushal" class="submenu-item-link">
+                                    <div class="item-text">
+                                        <span class="item-title">Kaushal Bodh</span>
+                                        <span class="item-subtitle">CBSE-Aligned Skill Learning</span>
+                                    </div>
+                                </a>
+                                <button type="button" class="submenu-arrow-btn collapsed"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#dropdown-kaushal-bodh"
+                                    aria-expanded="false"
+                                    aria-controls="dropdown-kaushal-bodh"
+                                    aria-label="Toggle Kaushal Bodh cards">
+                                    <span class="arrow-circle">
+                                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                                            <polyline points="12 5 19 12 12 19"></polyline>
+                                        </svg>
+                                    </span>
+                                </button>
+                            </div>
+                            <div class="collapse submenu-cards-dropdown" id="dropdown-kaushal-bodh">
+                                <div class="sidebar-platform-cards">
+                                    <a href="/makerspace-Kaushal" class="sidebar-menu-card">
+                                        <div class="sidebar-card-image-wrap">
+                                            <img src="{{site}}/images/kaushal/KaushalBodh01.png" alt="Built for CBSE Mandate" class="sidebar-card-img" loading="lazy">
+                                        </div>
+                                        <div class="sidebar-card-footer">
+                                            <span class="sidebar-card-title">Built for CBSE Mandate</span>
+                                            <span class="sidebar-card-arrow" aria-hidden="true">
+                                                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                                </svg>
+                                            </span>
+                                        </div>
+                                    </a>
+                                    <a href="/makerspace-Kaushal" class="sidebar-menu-card">
+                                        <div class="sidebar-card-image-wrap">
+                                            <img src="{{site}}/images/kaushal/KaushalBodh02.png" alt="From Classroom to Capability" class="sidebar-card-img" loading="lazy">
+                                        </div>
+                                        <div class="sidebar-card-footer">
+                                            <span class="sidebar-card-title">From Classroom to Capability</span>
+                                            <span class="sidebar-card-arrow" aria-hidden="true">
+                                                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                                </svg>
+                                            </span>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                        </li>
+
+                        <!-- 5. Masters Community -->
+                        <!-- <li class="submenu-item-entry">
+                            <div class="submenu-item-header">
+                                <a href="/makerspace-masters-community" class="submenu-item-link">
+                                    <div class="item-text">
+                                        <span class="item-title">Masters Community</span>
+                                        <span class="item-subtitle">For Educators & Learners</span>
+                                    </div>
+                                </a>
+                                <button type="button" class="submenu-arrow-btn collapsed"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#dropdown-masters-community"
+                                    aria-expanded="false"
+                                    aria-controls="dropdown-masters-community"
+                                    aria-label="Toggle Masters Community cards">
+                                    <span class="arrow-circle">
+                                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                                            <polyline points="12 5 19 12 12 19"></polyline>
+                                        </svg>
+                                    </span>
+                                </button>
+                            </div>
+                            <div class="collapse submenu-cards-dropdown" id="dropdown-masters-community">
+                                <div class="sidebar-platform-cards">
+                                    <a href="/makerspace-masters-community" class="sidebar-menu-card">
+                                        <div class="sidebar-card-image-wrap">
+                                            <img src="{{site}}/images/blog/community1.png" alt="Connect and Collaborate" class="sidebar-card-img" loading="lazy">
+                                        </div>
+                                        <div class="sidebar-card-footer">
+                                            <span class="sidebar-card-title">Connect and Collaborate</span>
+                                            <span class="sidebar-card-arrow" aria-hidden="true">
+                                                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                                </svg>
+                                            </span>
+                                        </div>
+                                    </a>
+                                    <a href="/makerspace-masters-community" class="sidebar-menu-card">
+                                        <div class="sidebar-card-image-wrap">
+                                            <img src="{{site}}/images/blog/mastercommunity2.png" alt="A World of Resources" class="sidebar-card-img" loading="lazy">
+                                        </div>
+                                        <div class="sidebar-card-footer">
+                                            <span class="sidebar-card-title">A World of Resources</span>
+                                            <span class="sidebar-card-arrow" aria-hidden="true">
+                                                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                                </svg>
+                                            </span>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                        </li> -->
+                    </ul>
+                </div>
+                <div class="submenu-section">
+                    <div class="submenu-header">
+                        <img src="{{site}}/images/index/mega-menu/icons/platform.svg" alt="platform" /> Platform
+                    </div>
+                    <ul class="list-unstyled submenu-items-group" id="platformItems">
+                        <!-- 6. Master Connect -->
+                        <li class="submenu-item-entry">
+                            <div class="submenu-item-header">
+                                <a href="https://mastersconnect.ai" target="_blank" rel="noopener noreferrer" class="submenu-item-link">
+                                    <div class="item-text">
+                                        <span class="item-title">Master Connect</span>
+                                        <span class="item-subtitle">Knowledge Hub</span>
+                                    </div>
+                                </a>
+                                <button type="button" class="submenu-arrow-btn collapsed"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#dropdown-master-connect"
+                                    aria-expanded="false"
+                                    aria-controls="dropdown-master-connect"
+                                    aria-label="Toggle Master Connect cards">
+                                    <span class="arrow-circle">
+                                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                                            <polyline points="12 5 19 12 12 19"></polyline>
+                                        </svg>
+                                    </span>
+                                </button>
+                            </div>
+                            <div class="collapse submenu-cards-dropdown" id="dropdown-master-connect">
+                                <div class="sidebar-platform-cards">
+                                    <a href="https://mastersconnect.ai" target="_blank" rel="noopener noreferrer" class="sidebar-menu-card">
+                                        <div class="sidebar-card-image-wrap">
+                                            <img src="{{site}}/images/index/mega-menu/img-school-kid.png" alt="Centralized Knowledge Base" class="sidebar-card-img" loading="lazy">
+                                        </div>
+                                        <div class="sidebar-card-footer">
+                                            <span class="sidebar-card-title">Centralized Knowledge Base</span>
+                                            <span class="sidebar-card-arrow" aria-hidden="true">
+                                                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                                </svg>
+                                            </span>
+                                        </div>
+                                    </a>
+                                    <a href="https://mastersconnect.ai" target="_blank" rel="noopener noreferrer" class="sidebar-menu-card">
+                                        <div class="sidebar-card-image-wrap">
+                                            <img src="{{site}}/images/index/woodworks.jpg" alt="Peer-to-Peer Collaboration" class="sidebar-card-img" loading="lazy">
+                                        </div>
+                                        <div class="sidebar-card-footer">
+                                            <span class="sidebar-card-title">Peer-to-Peer Collaboration</span>
+                                            <span class="sidebar-card-arrow" aria-hidden="true">
+                                                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                                </svg>
+                                            </span>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="{{site}}/about-us">Who We Are</a>
+        </li>
+        <li class="nav-item mt-3 pt-2">
+            <a class="btn btn-dark w-100 black-btn demo-btn" href="#" id="sidebarBookDemoBtn">Book Your Demo</a>
+        </li>
+    </ul>
+</div>
+
+<style>
+    .rotating-wrapper {
+        display: inline-block;
+        min-width: 90px;
+        text-align: left;
+    }
+
+    .rotating-word {
+        display: inline-block;
+        white-space: nowrap;
+    }
+
+    /* Diwali Hanging Diyas Below Navbar */
+    .hanging-diya {
+        position: absolute;
+        top: calc(100% - 2px) !important;
+        height: 76px;
+        width: auto;
+        pointer-events: none;
+        z-index: 1035 !important;
+        filter: drop-shadow(0 3px 12px rgba(255, 140, 0, 0.5));
+        transform-origin: top center;
+        animation: diyaSway 3.5s ease-in-out infinite alternate;
+        display: block !important;
+    }
+
+    .hanging-diya-left {
+        padding-top: 3px;
+        left: 118px !important;
+        right: auto !important;
+        margin-right: 0 !important;
+    }
+
+    .hanging-diya-right {
+        padding-top: 3px;
+        right: 118px !important;
+        left: auto !important;
+        margin-left: 0 !important;
+        animation-delay: -1.75s;
+    }
+
+    @keyframes diyaSway {
+        0% {
+            transform: rotate(-1.5deg);
+        }
+        100% {
+            transform: rotate(1.5deg);
+        }
+    }
+
+    @media (min-width: 1200px) and (max-width: 1400px) {
+        .hanging-diya {
+            height: 68px;
+        }
+        .hanging-diya-left {
+            left: 20px !important;
+        }
+        .hanging-diya-right {
+            right: 20px !important;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .hanging-diya {
+            height: 52px;
+        }
+        .hanging-diya-left {
+            left: 12px !important;
+        }
+        .hanging-diya-right {
+            right: 12px !important;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .hanging-diya {
+            animation: none !important;
+        }
+    }
+</style>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const words = ["learners", "builders", "innovators"];
+        let index = 0;
+        const rotatingWord = document.getElementById("rotating-word");
+
+        setInterval(() => {
+            rotatingWord.style.animation = "fadeOutUp 0.4s ease forwards";
+
+            setTimeout(() => {
+                index = (index + 1) % words.length;
+                rotatingWord.textContent = words[index];
+                rotatingWord.style.animation = "fadeInUp 0.4s ease forwards";
+            }, 600);
+        }, 2000);
+    });
+
+    // Fireworks across Top Strip & Navbar (Styled after CodePen: Happy Diwali with Firecrackers)
+    document.addEventListener("DOMContentLoaded", function() {
+        const canvas = document.getElementById("headerFireworks");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            return;
+        }
+
+        let width = 0;
+        let height = 0;
+        let dpr = window.devicePixelRatio || 1;
+
+        function resize() {
+            const topStrip = document.querySelector(".top-strip");
+            const navbar = document.querySelector(".navbar");
+            const totalHeight = (topStrip ? topStrip.offsetHeight : 43) + (navbar ? navbar.offsetHeight : 84);
+            
+            canvas.style.height = totalHeight + "px";
+            width = window.innerWidth;
+            height = totalHeight;
+
+            canvas.width = Math.floor(width * dpr);
+            canvas.height = Math.floor(height * dpr);
+
+            if (ctx.resetTransform) {
+                ctx.resetTransform();
+            } else {
+                ctx.setTransform(1, 0, 0, 1, 0, 0);
+            }
+            ctx.scale(dpr, dpr);
+        }
+
+        window.addEventListener("resize", resize, { passive: true });
+        resize();
+
+        // Authentic Diwali celebration palette: Golden Anar / Phuljhadi & Festive Jewel Tones
+        const diwaliGoldPalette = [
+            "#FFD700", // Brilliant Gold
+            "#FFC107", // Amber Gold
+            "#FFE082", // Shimmering Pale Gold
+            "#FFA000", // Deep Marigold
+            "#FF8F00", // Rich Saffron
+            "#FFFDE7", // Sparkler White
+            "#FFB300"  // Warm Goldenrod
+        ];
+
+        const diwaliFestivePalette = [
+            "#FF1744", // Festive Kumkum Red
+            "#FF5252", // Coral Flame
+            "#00E676", // Peacock Emerald Green
+            "#69F0AE", // Emerald Spark
+            "#E040FB", // Royal Gulal Violet
+            "#AB47BC", // Festive Magenta
+            "#FFD700", // Radiant Gold
+            "#00E5FF", // Peacock Blue
+            "#FFFFFF"  // Sparkler White
+        ];
+
+        class Rocket {
+            constructor() {
+                this.x = 40 + Math.random() * Math.max(10, width - 80);
+                this.y = height + 4;
+                // Detonate across both the top strip (y: 12-38px) and the navbar (y: 45-90px)
+                if (Math.random() < 0.45) {
+                    this.targetY = 12 + Math.random() * 26; // in top strip
+                } else {
+                    this.targetY = 46 + Math.random() * Math.max(15, height - 56); // in navbar
+                }
+                this.vx = (Math.random() - 0.5) * 0.6;
+                // Slower, graceful ascent
+                this.vy = -(1.5 + Math.random() * 1.0);
+                this.history = [];
+                this.maxTrail = 14 + Math.floor(Math.random() * 8);
+                this.color = "#FFD54F"; // Saffron-gold rocket trail
+            }
+
+            update() {
+                this.history.unshift({ x: this.x, y: this.y });
+                if (this.history.length > this.maxTrail) {
+                    this.history.pop();
+                }
+                // Gentle deceleration near apex
+                if (this.y - this.targetY < 24) {
+                    this.vy *= 0.985;
+                }
+                this.x += this.vx;
+                this.y += this.vy;
+                return this.y > this.targetY;
+            }
+
+            draw(context) {
+                if (this.history.length > 1) {
+                    context.save();
+                    context.strokeStyle = this.color;
+                    context.lineWidth = 1.2;
+                    context.beginPath();
+                    context.moveTo(this.x, this.y);
+                    for (let i = 0; i < this.history.length; i++) {
+                        context.lineTo(this.history[i].x, this.history[i].y);
+                    }
+                    context.stroke();
+
+                    // Bright golden head spark
+                    context.fillStyle = "#FFF9C4";
+                    context.shadowColor = "#FFB300";
+                    context.shadowBlur = 6;
+                    context.beginPath();
+                    context.arc(this.x, this.y, 1.4, 0, Math.PI * 2);
+                    context.fill();
+                    context.restore();
+                }
+            }
+        }
+
+        class Particle {
+            constructor(x, y, color, isGoldAnar = false) {
+                this.x = x;
+                this.y = y;
+                this.color = color;
+                this.isGoldAnar = isGoldAnar;
+                const angle = Math.random() * Math.PI * 2;
+                // Slower, graceful burst velocity
+                const speed = 0.5 + Math.random() * 1.6;
+                this.vx = Math.cos(angle) * speed;
+                this.vy = Math.sin(angle) * speed;
+                this.history = [];
+                this.maxTrail = isGoldAnar ? 8 + Math.floor(Math.random() * 6) : 6 + Math.floor(Math.random() * 4);
+                this.alpha = 1;
+                // Slower decay for long lingering embers
+                this.decay = 0.007 + Math.random() * 0.009;
+                this.size = 1.1 + Math.random() * 1.1;
+                this.friction = 0.965;
+                this.gravity = 0.034; // gentle downward drift
+                this.twinkle = true;
+            }
+
+            update() {
+                this.history.unshift({ x: this.x, y: this.y });
+                if (this.history.length > this.maxTrail) {
+                    this.history.pop();
+                }
+                this.vx *= this.friction;
+                this.vy = (this.vy * this.friction) + this.gravity;
+                this.x += this.vx;
+                this.y += this.vy;
+                this.alpha -= this.decay;
+                this.size = Math.max(0.3, this.size * 0.99);
+                return this.alpha > 0;
+            }
+
+            draw(context) {
+                if (this.alpha <= 0) return;
+                context.save();
+                
+                // Diwali sparkler crackle flicker
+                let a = this.alpha;
+                if (this.twinkle && Math.random() < 0.3) {
+                    a *= 0.4 + Math.random() * 0.6;
+                }
+                context.globalAlpha = Math.max(0, a);
+
+                // Trailing glowing ember path
+                if (this.history.length > 1) {
+                    context.strokeStyle = this.color;
+                    context.lineWidth = this.size;
+                    context.beginPath();
+                    context.moveTo(this.x, this.y);
+                    for (let i = 0; i < this.history.length; i++) {
+                        context.lineTo(this.history[i].x, this.history[i].y);
+                    }
+                    context.stroke();
+                }
+
+                // Glowing spark head
+                context.fillStyle = this.color;
+                if (this.isGoldAnar) {
+                    context.shadowColor = "#FFA000";
+                    context.shadowBlur = 4;
+                }
+                context.beginPath();
+                context.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                context.fill();
+                context.restore();
+            }
+        }
+
+        let rockets = [];
+        let particles = [];
+        let isRunning = true;
+        let lastLaunchTime = 0;
+        let nextLaunchInterval = 400 + Math.random() * 400;
+
+        function burst(x, y, count = 42) {
+            // 55% chance of traditional Golden Anar / Sparkler explosion
+            // 45% chance of vibrant festive jewel celebration
+            const isGoldAnar = Math.random() < 0.55;
+            const palette = isGoldAnar ? diwaliGoldPalette : diwaliFestivePalette;
+            
+            const isMultiColor = Math.random() < 0.5;
+            const mainColor = palette[Math.floor(Math.random() * (palette.length - 2))];
+
+            for (let i = 0; i < count; i++) {
+                const color = isMultiColor 
+                    ? palette[Math.floor(Math.random() * palette.length)] 
+                    : (Math.random() < 0.75 ? mainColor : palette[palette.length - 1]);
+                particles.push(new Particle(x, y, color, isGoldAnar));
+            }
+        }
+
+        function launchAmbient(timestamp) {
+            if (timestamp - lastLaunchTime > nextLaunchInterval) {
+                lastLaunchTime = timestamp;
+                nextLaunchInterval = 380 + Math.random() * 460; // Relaxed, elegant pacing (380ms - 840ms)
+
+                rockets.push(new Rocket());
+                if (Math.random() < 0.25) {
+                    rockets.push(new Rocket());
+                }
+            }
+        }
+
+        function loop(timestamp) {
+            if (!isRunning) return;
+
+            ctx.clearRect(0, 0, width, height);
+            launchAmbient(timestamp);
+
+            for (let i = rockets.length - 1; i >= 0; i--) {
+                const rocket = rockets[i];
+                if (rocket.update()) {
+                    rocket.draw(ctx);
+                } else {
+                    burst(rocket.x, rocket.y, 36 + Math.floor(Math.random() * 18));
+                    rockets.splice(i, 1);
+                }
+            }
+
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                if (p.update()) {
+                    p.draw(ctx);
+                } else {
+                    particles.splice(i, 1);
+                }
+            }
+
+            if (particles.length > 450) {
+                particles.splice(0, particles.length - 450);
+            }
+
+            requestAnimationFrame(loop);
+        }
+
+        requestAnimationFrame(loop);
+
+        document.addEventListener("visibilitychange", function() {
+            if (document.hidden) {
+                isRunning = false;
+            } else {
+                if (!isRunning) {
+                    isRunning = true;
+                    resize();
+                    requestAnimationFrame(loop);
+                }
+            }
+        });
+    });
+
+
+
+
+    document.addEventListener("DOMContentLoaded", function() {
+        const sidebar = document.getElementById("sidebarMenu");
+        const openBtn = document.querySelector(".burger-menu");
+        const closeBtn = document.getElementById("closeSidebarBtn");
+
+        const unlockScroll = () => {
+            document.body.style.overflow = "auto";
+        };
+
+        openBtn.addEventListener("click", () => {
+            const whatWeDo = document.getElementById("whatWeDoSubmenu");
+            const toggler = document.getElementById("whatWeDoToggler");
+            if (whatWeDo && !whatWeDo.classList.contains("show")) {
+                whatWeDo.classList.add("show");
+                if (toggler) toggler.setAttribute("aria-expanded", "true");
+            }
+            sidebar.classList.add("show");
+            document.body.style.overflow = "hidden"; // lock scroll
+        });
+
+        const closeSidebar = () => {
+            if (!sidebar.classList.contains("show")) return;
+            sidebar.classList.remove("show");
+            setTimeout(unlockScroll, 400);
+        };
+
+        closeBtn.addEventListener("click", closeSidebar);
+
+        const sidebarDemoBtn = document.getElementById("sidebarBookDemoBtn");
+        if (sidebarDemoBtn) {
+            sidebarDemoBtn.addEventListener("click", closeSidebar);
+        }
+
+        // Auto-close sibling card dropdowns when one expands
+        const cardDropdowns = document.querySelectorAll('.submenu-cards-dropdown');
+        cardDropdowns.forEach(dropdown => {
+            dropdown.addEventListener('show.bs.collapse', () => {
+                cardDropdowns.forEach(other => {
+                    if (other !== dropdown && other.classList.contains('show')) {
+                        const bsCollapse = bootstrap.Collapse.getInstance(other);
+                        if (bsCollapse) {
+                            bsCollapse.hide();
+                        } else {
+                            other.classList.remove('show');
+                        }
+                    }
+                });
+            });
+        });
+
+        // Close sidebar when navigating through menu links
+        sidebar.querySelectorAll('.submenu-item-link, .sidebar-menu-card').forEach(link => {
+            link.addEventListener('click', () => {
+                closeSidebar();
+            });
+        });
+
+        document.addEventListener("click", (e) => {
+            const isClickInsideSidebar = sidebar.contains(e.target);
+            const isClickOnOpenBtn = openBtn.contains(e.target);
+
+            if (sidebar.classList.contains("show") && !isClickInsideSidebar && !isClickOnOpenBtn) {
+                closeSidebar();
+            }
+        });
+
+        sidebar.addEventListener("transitionend", (e) => {
+            if (!sidebar.classList.contains("show")) unlockScroll();
+        });
+    });
+</script>
+    
+
+    
