@@ -29,7 +29,6 @@ const eslintConfig = defineConfig([
     // Static files, build output and the carried-over Laravel scripts/CSS.
     "public/**",
     "assets/**",
-    "content/**",
     ".playwright-mcp/**",
     ".handport-backup/**",
   ]),

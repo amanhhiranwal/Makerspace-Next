@@ -78,9 +78,9 @@ node scripts/snapshot-html.mjs save|check <dir>                   # rendered-HTM
 Copy `.env.example` to `.env.local` and fill in the DB and mail settings (the same
 values as the Laravel `.env`).
 
-`scripts/migrate-from-laravel.mjs` and `scripts/convert-to-jsx.mjs` are the one-off tools
-that captured the Laravel markup (`content/`) and turned it into the first JSX. They are
-kept for reference only: the components are now hand-maintained, so do not re-run them.
+The components were first generated from captured Laravel HTML by one-off scripts. Those
+scripts and the captured HTML have been removed (see git history before this change if you
+ever need them); the components are now maintained by hand.
 
 ## Differences from the Laravel site (intentional)
 
