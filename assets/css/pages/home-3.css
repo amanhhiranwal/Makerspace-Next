@@ -1,0 +1,114 @@
+.play-btn {
+        position: relative;
+        z-index: 1;
+        overflow: visible;
+        width: 72px !important;
+        height: 72px !important;
+        min-width: 72px !important;
+        min-height: 72px !important;
+        max-width: 72px !important;
+        max-height: 72px !important;
+        aspect-ratio: 1 / 1 !important;
+        border-radius: 50% !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        padding: 0 !important;
+        border: none !important;
+        background-color: #ffffff !important;
+        color: #131313 !important;
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.28) !important;
+        transition: transform 0.25s ease, box-shadow 0.25s ease !important;
+    }
+
+    .play-btn:hover {
+        transform: translate(-50%, -50%) scale(1.08) !important;
+        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.38) !important;
+    }
+
+    .play-btn i {
+        font-size: 2.25rem !important;
+        line-height: 1 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        margin-left: 4px !important;
+    }
+
+    @media (max-width: 768px) {
+        .play-btn {
+            width: 56px !important;
+            height: 56px !important;
+            min-width: 56px !important;
+            min-height: 56px !important;
+            max-width: 56px !important;
+            max-height: 56px !important;
+        }
+
+        .play-btn i {
+            font-size: 1.75rem !important;
+            margin-left: 3px !important;
+        }
+    }
+
+    .testimonials {
+        background: #1313130D;
+        height: 450px;
+        border-radius: 50px;
+        padding: 0px 2rem 1rem 2rem !important;
+        overflow: hidden;
+    }
+
+    .testimonialSwiper {
+        width: 100%;
+        height: 100%;
+    }
+
+    .testimonialSwiper .swiper-wrapper {
+        height: 100%;
+    }
+
+    .testimonialSwiper .swiper-slide {
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .makerspaceSwiper {
+        width: 100%;
+        height: auto !important;
+        padding: 15px 0;
+        overflow: hidden;
+        mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+        -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+    }
+
+    .makerspaceSwiper .swiper-wrapper {
+        height: auto !important;
+        transition-timing-function: linear !important;
+        align-items: center;
+    }
+
+    .makerspaceSwiper .swiper-slide {
+        height: auto !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: auto !important;
+    }
+
+    .client-card {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 75px;
+        padding: 0 15px;
+    }
+
+    .client-card img {
+        height: 55px;
+        width: auto;
+        max-width: 160px;
+        object-fit: contain;
+    }

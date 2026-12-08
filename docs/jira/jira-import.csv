@@ -1,0 +1,322 @@
+Issue Id,Parent Id,Issue Type,Summary,Description,Story Points,Labels,Priority
+1,,Epic,Discovery & architecture,"Inventory the Laravel site (makerspace-site) and choose a Next.js architecture that reproduces it exactly.
+
+*Planned:* Day 1 | *Stories:* 4 | *Points:* 9",,makerspace-next-migration,High
+2,1,Story,"Inventory Laravel routes, views, partials and redirects","List every route in routes/web.php, the Blade view it renders, the partials it includes (navbar, footer, mega menu, pop-ups) and all redirects.
+
+h3. Acceptance criteria
+* Route-to-view table covers all 15 public pages plus /thankyou and POST /enquiries
+* All redirects in routes/web.php and .htaccess are listed
+* Dynamic Blade logic is listed (client logo glob on /, world map SVG on /about-us, CSRF, session-gated /thankyou)
+
+_Planned for day 1._",2,makerspace-next-migration day-01 discovery,Medium
+3,1,Story,Inventory front-end assets and third-party scripts,"List the Vite entries (resources/css, resources/js), the legacy public/css and public/js files, the CDN libraries (Bootstrap, Swiper, GSAP, AOS, Lenis, jQuery, axios) and the analytics tags (GTM, GA4, Clarity).
+
+h3. Acceptance criteria
+* Every CSS/JS file is mapped to the pages that load it
+* Every CDN library and tracking tag is listed with its version
+
+_Planned for day 1._",2,makerspace-next-migration day-01 discovery,Medium
+4,1,Story,Decide the conversion approach and record it,"Compare a JSX rewrite with serving the rendered Blade markup verbatim from Next.js. Pick the approach that guarantees an exact copy and record the decision (ADR).
+
+h3. Acceptance criteria
+* Decision record explains why verbatim markup was chosen over a JSX rewrite
+* Known limits are listed (Next always emits <!DOCTYPE html>, so pages that rendered in quirks mode will render in standards mode)
+
+_Planned for day 1._",3,makerspace-next-migration day-01 architecture,Medium
+5,1,Story,Set up the Next.js project and tooling,"Next.js 16 Pages Router project, ESLint, npm scripts (assets, dev, build, start, verify), .gitignore, .env.example and README.
+
+h3. Acceptance criteria
+* npm run dev and npm run build both work on a clean checkout
+* Lint passes
+* .env.example lists every variable the app reads
+
+_Planned for day 1._",2,makerspace-next-migration day-01 setup,Medium
+6,,Epic,Content extraction & shared layout,"Move the HTML from the Laravel site into Next.js content files, split into shared partials and per-page sections.
+
+*Planned:* Days 2-3 | *Stories:* 4 | *Points:* 13",,makerspace-next-migration,High
+7,6,Story,Snapshot every Laravel page as rendered HTML,"Run the Laravel app locally (array session/cache drivers) and save the rendered HTML of every route, including /thankyou rendered via artisan tinker.
+
+h3. Acceptance criteria
+* One HTML snapshot per route, 16 in total
+* Snapshots are reproducible with a documented command
+
+_Planned for day 2._",2,makerspace-next-migration day-02 content,Medium
+8,6,Story,Build the extraction script (migrate-from-laravel.mjs),"Script that splits each snapshot into layout partials and page sections (pre-doctype output, robots/canonical, SEO/schema, page CSS, main content, page JS), turns asset URLs into placeholders and strips CSRF tokens.
+
+h3. Acceptance criteria
+* Script warns if a shared partial differs between pages
+* Vite asset URLs become {{vite:resources/...}} placeholders and absolute URLs become {{site}}
+* CSRF token values are removed from the output
+
+_Planned for day 2._",5,makerspace-next-migration day-02 content tooling,Medium
+9,6,Story,"Extract shared partials (head, navbar, mega menu, footer, scripts)","Shared HTML lives in content/partials. The header becomes a template with title, description, og and twitter placeholders.
+
+h3. Acceptance criteria
+* Navbar, footer and CDN script partials are byte-identical across all pages
+* Per-page title, description, og:type and og:image are stored in content/pages.json
+
+_Planned for day 2._",3,makerspace-next-migration day-02 content layout,Medium
+10,6,Story,Extract per-page sections for all 16 pages,"Write content/pages/<slug>.html with <!--@@section@@--> markers for each page.
+
+h3. Acceptance criteria
+* Every route has a content file
+* The client-logo slides on / are replaced by a {{clientLogos}} placeholder
+
+_Planned for day 3._",3,makerspace-next-migration day-03 content,Medium
+11,,Epic,Asset pipeline,"Replace Laravel Vite with a build step that outputs fingerprinted CSS/JS, and copy all static files.
+
+*Planned:* Day 3 | *Stories:* 3 | *Points:* 6",,makerspace-next-migration,High
+12,11,Story,Build hashed CSS/JS from assets/ (replaces Vite),"scripts/build-assets.mjs minifies assets/css (lightningcss) and assets/js (terser), writes public/build/assets/<name>-<hash>.<ext> and a manifest. Runs before dev and build.
+
+h3. Acceptance criteria
+* Page HTML links to the hashed files through the manifest
+* Browser targets match Vite's defaults
+* Build output is git-ignored
+
+_Planned for day 3._",3,makerspace-next-migration day-03 assets build,Medium
+13,11,Story,Copy static files from the Laravel public folder,"Copy images, videos, files, assets (brochure), legacy css/js, favicon, robots.txt, sitemap.xml and llms.txt.
+
+h3. Acceptance criteria
+* public/ matches the Laravel public folder except index.php, .htaccess and build
+
+_Planned for day 3._",1,makerspace-next-migration day-03 assets,Medium
+14,11,Story,Set cache and security headers,"Port the .htaccess cache rules: 1 year for images, videos, css and js, immutable for hashed build files. Add nosniff, referrer-policy and frame-options headers.
+
+h3. Acceptance criteria
+* Response headers checked with curl for each asset type
+
+_Planned for day 3._",2,makerspace-next-migration day-03 assets config,Medium
+15,,Epic,Page rendering & routes,"Render every page in Next.js with the same head, body and scripts as Laravel.
+
+*Planned:* Days 4-5 | *Stories:* 6 | *Points:* 21",,makerspace-next-migration,High
+16,15,Story,Build the page assembler (lib/site.js),"renderPage() puts the partials and page sections together in the order of master.blade.php and fills in placeholders (site URL, asset manifest, client logos).
+
+h3. Acceptance criteria
+* Head and body order matches master.blade.php
+* An unknown asset placeholder fails the build with a clear error
+
+_Planned for day 4._",3,makerspace-next-migration day-04 rendering,Medium
+17,15,Story,Emit head and body verbatim from _document,"In production, Document.getInitialProps returns the raw body so there is no #__next wrapper, and the head is raw HTML. This keeps React from reordering head tags and stops stray closing tags in the Blade markup from changing the DOM.
+
+h3. Acceptance criteria
+* No __NEXT_DATA__ and no /_next/static scripts in production HTML
+* Dev mode still works with hot reload
+
+_Planned for day 4._",5,makerspace-next-migration day-04 rendering,Medium
+18,15,Story,Route all static pages with SSG,"pages/[[...slug]].js with getStaticPaths from the ROUTES table, fallback false, and unstable_runtimeJS false. Routes are case-sensitive, as in Laravel (/makerspace-Kaushal).
+
+h3. Acceptance criteria
+* All 15 public pages are prerendered at build
+* Unknown paths return 404
+
+_Planned for day 4._",2,makerspace-next-migration day-04 routing,Medium
+19,15,Story,"Home page parity, including dynamic client logos","Check the home page: hero carousel, stats, innovation modules, testimonials video, explore blogs, FAQ. Client logos are read from public/images/client at build, the same way as Laravel's glob.
+
+h3. Acceptance criteria
+* Logos appear in the same order as on Laravel
+* Logo filenames with spaces or @ load (URL-encoded)
+
+_Planned for day 5._",3,makerspace-next-migration day-05 pages,Medium
+20,15,Story,"Product page parity: Masters, Masters X, Arena, Franchise, Community, Kaushal","Check every product page, including the swipers, GSAP animations, innovation module pop-ups and deep-dive sections.
+
+h3. Acceptance criteria
+* DOM parity check passes for all 6 pages
+* No new console errors compared with Laravel
+
+_Planned for day 5._",5,makerspace-next-migration day-05 pages,Medium
+21,15,Story,"About, Contact, Privacy, Blog list and 4 blog posts","Check the remaining pages, including the inline world map on About and the contact form section on Contact.
+
+h3. Acceptance criteria
+* DOM parity check passes for all pages in this group
+
+_Planned for day 5._",3,makerspace-next-migration day-05 pages,Medium
+22,,Epic,Enquiry form & backend,"Port POST /enquiries and the /thankyou flow so leads are stored and emailed as before.
+
+*Planned:* Day 6 | *Stories:* 5 | *Points:* 12",,makerspace-next-migration,High
+23,22,Story,Port enquiry validation and responses,"pages/api/enquiries.js, with /enquiries rewritten to it. Same rules and messages as EnquiriesController: trim, empty becomes null, required, max length, email. Accepts multipart, urlencoded and JSON. The 422 error shape is unchanged.
+
+h3. Acceptance criteria
+* Invalid input returns 422 with Laravel-style field errors
+* The frontend popup and contact form keep working without any JS changes
+
+_Planned for day 6._",3,makerspace-next-migration day-06 backend forms,Medium
+24,22,Story,Store enquiries in the existing MySQL enquiries table,"Insert through mysql2 into the same table and columns (type is saved as organization_type, students as a number, plus timestamps).
+
+h3. Acceptance criteria
+* Row written with the same columns and values as Laravel (check on staging DB)
+* A DB failure returns a generic 500 message and is logged
+
+_Planned for day 6._",3,makerspace-next-migration day-06 backend database,Medium
+25,22,Story,Send the enquiry email over SMTP,"nodemailer using the same MAIL_* settings. The subject is 'Makerspace enquiry by <first name>' and the HTML body has the same field list. A failed send does not block the submission.
+
+h3. Acceptance criteria
+* Email received at CONTACT_EMAIL on staging
+* A send failure is logged and the user still gets the success response
+
+_Planned for day 6._",2,makerspace-next-migration day-06 backend email,Medium
+26,22,Story,Replace CSRF protection and gate /thankyou,"Reject cross-origin posts by checking the Origin header. A successful submit sets an HttpOnly contactSubmitted cookie for 120 minutes. /thankyou redirects to / (302) without it.
+
+h3. Acceptance criteria
+* A cross-origin POST is rejected
+* /thankyou without the cookie redirects to /; with the cookie it shows the page
+
+_Planned for day 6._",2,makerspace-next-migration day-06 backend security,Medium
+27,22,Story,End-to-end test of both enquiry forms,"Submit the footer popup form and the contact page form on staging with the real DB and SMTP.
+
+h3. Acceptance criteria
+* Both forms reach /thankyou
+* DB row and email checked for each form
+
+_Planned for day 6._",2,makerspace-next-migration day-06 qa forms,Medium
+28,,Epic,"SEO, redirects & server rules","Keep rankings and links working: same URLs, redirects, metadata and crawler files.
+
+*Planned:* Day 7 | *Stories:* 4 | *Points:* 7",,makerspace-next-migration,High
+29,28,Story,Port redirects from routes/web.php and .htaccess,"301 redirects (/makerspace-kaushal, /privacy%20policy, /blogs/makerspace-masters, /blogs/beyond-atal-tinekering, /about, /blogs/about), www to apex, and http to https behind the proxy. Trailing slashes are removed.
+
+h3. Acceptance criteria
+* Every redirect checked with curl: status code and target
+
+_Planned for day 7._",2,makerspace-next-migration day-07 seo config,Medium
+30,28,Story,Metadata and structured data parity,"Title, description, canonical, og/twitter tags and the JSON-LD schema on every page match Laravel. og:url and og:image use SITE_URL.
+
+h3. Acceptance criteria
+* DOM parity check covers the head of every page
+* Rich Results test passes on 3 sample pages
+
+_Planned for day 7._",2,makerspace-next-migration day-07 seo,Medium
+31,28,Story,"Serve robots.txt, sitemap.xml and llms.txt, and handle 404s","Static files served with the right content types. Unknown routes return 404.
+
+h3. Acceptance criteria
+* All three files return 200 with the right content type
+* /does-not-exist returns 404
+
+_Planned for day 7._",1,makerspace-next-migration day-07 seo,Medium
+32,28,Story,Branded 404 page,"Optional: a 404 page that uses the site navbar and footer instead of the default Next.js 404.
+
+h3. Acceptance criteria
+* 404 page shows the site header and footer and a link home
+
+_Planned for day 7._",2,makerspace-next-migration day-07 seo pages,Medium
+33,,Epic,QA & parity verification,"Prove the Next.js site matches Laravel and is ready for production.
+
+*Planned:* Days 8-9 | *Stories:* 6 | *Points:* 16",,makerspace-next-migration,High
+34,33,Story,Automated DOM parity check (verify-parity.mjs),"Parse the Laravel and Next HTML with the HTML5 algorithm and compare the trees. Next's own tags, asset hashes, CSRF values and intentional fixes are ignored.
+
+h3. Acceptance criteria
+* npm run verify reports OK for all 15 pages
+
+_Planned for day 8._",3,makerspace-next-migration day-08 qa tooling,Medium
+35,33,Story,Layout comparison at desktop and mobile widths,"Use Playwright to measure section positions and heights at 1440px and 390px on both sites and investigate every difference.
+
+h3. Acceptance criteria
+* Section positions match within a few pixels on every page
+* Every remaining difference is explained
+
+_Planned for day 8._",3,makerspace-next-migration day-08 qa,Medium
+36,33,Story,Fix quirks-mode differences,"8 Blade pages rendered in quirks mode because of output before the doctype. Find the CSS that only worked in quirks mode and make it explicit (Arena: top -80px, height 460px, full-screen slider).
+
+h3. Acceptance criteria
+* Arena layout matches Laravel at both widths
+* Each fix is commented in the code
+
+_Planned for day 8._",3,makerspace-next-migration day-08 qa css,Medium
+37,33,Story,Console error and network audit,"Compare JS errors and failed requests on every page with Laravel. Nothing new is allowed.
+
+h3. Acceptance criteria
+* No Next-only console errors or 4xx/5xx asset requests
+* Errors that already happen on Laravel are listed (for example index.js on /blog)
+
+_Planned for day 9._",2,makerspace-next-migration day-09 qa,Medium
+38,33,Story,Cross-browser and real-device testing,"Chrome, Safari, Firefox and Edge on desktop; iOS Safari and Android Chrome. Check menus, the mega menu, swipers, modals, videos and forms.
+
+h3. Acceptance criteria
+* Test matrix completed with screenshots
+* No blocking issues left open
+
+_Planned for day 9._",3,makerspace-next-migration day-09 qa,Medium
+39,33,Story,Performance and accessibility smoke test,"Lighthouse on Home, About, Arena and a blog post, compared with the Laravel site.
+
+h3. Acceptance criteria
+* Lighthouse scores are equal to or better than Laravel's on every page tested
+
+_Planned for day 9._",2,makerspace-next-migration day-09 qa performance,Medium
+40,,Epic,Deployment & cutover,"Deploy the Next.js site to production and switch traffic over with a way to roll back.
+
+*Planned:* Day 10 | *Stories:* 5 | *Points:* 10",,makerspace-next-migration,High
+41,40,Story,Production environment and secrets,"Set SITE_URL, DB_* and MAIL_* (same values as the Laravel .env) on the host. Node 20.9 or newer.
+
+h3. Acceptance criteria
+* App starts with production env vars
+* No secrets committed to the repo
+
+_Planned for day 10._",2,makerspace-next-migration day-10 devops,Medium
+42,40,Story,CI/CD pipeline (replaces the Jenkinsfile and PM2 config),"Pipeline: npm ci, lint, build, deploy, then run next start under PM2 or another process manager, behind the existing proxy with gzip.
+
+h3. Acceptance criteria
+* A push to main deploys to staging automatically
+* Production deploys are one manual step
+
+_Planned for day 10._",3,makerspace-next-migration day-10 devops,Medium
+43,40,Story,Staging deploy and sign-off,"Deploy to staging, run npm run compare against staging and get stakeholder sign-off.
+
+h3. Acceptance criteria
+* Parity check passes on staging
+* Sign-off recorded on the ticket
+
+_Planned for day 10._",2,makerspace-next-migration day-10 devops qa,Medium
+44,40,Story,Production cutover and rollback plan,"Switch the proxy or DNS to the Next app and keep the Laravel app ready for rollback. After the switch, check redirects, forms, GTM/GA4/Clarity, the sitemap and Search Console.
+
+h3. Acceptance criteria
+* Rollback steps written down and tested on staging
+* Post-cutover checklist completed: analytics firing, a form submission received, 404/5xx monitored for 48 hours
+
+_Planned for day 10._",2,makerspace-next-migration day-10 devops,Medium
+45,40,Story,Handover documentation,"README covering the architecture, how to edit content, commands, env vars and the intentional differences from Laravel.
+
+h3. Acceptance criteria
+* A new developer can edit a page and deploy using only the README
+
+_Planned for day 10._",1,makerspace-next-migration day-10 docs,Medium
+46,,Epic,JSX components & Tailwind,"Replace the captured Laravel HTML with maintainable React components: reusable sections fed by data files, Bootstrap kept for parity, Tailwind v4 added (prefixed tw:) for new styling.",25,makerspace-next-migration frontend,Medium
+47,46,Story,Convert every page to JSX components,"Turn each page's captured markup into JSX section components and page modules (head tags, JSON-LD, legacy script list). Keep Bootstrap and the original CSS; add Tailwind v4 with the tw: prefix and no preflight.
+
+h3. Acceptance criteria
+* All 16 pages render from components, with no raw HTML injection
+* Layout comparison against Laravel passes at 1440px and 390px
+
+_Done._",3,makerspace-next-migration frontend,Medium
+48,46,Story,Reusable section components and data layer,"Shared sections in components/sections (PageHero, FaqSection, PricingPlans, AdvantageTabs, ClassroomsSection, FeatureCards, SoftwareSection, testimonials, innovation modules, BlogArticle …) and content in data/. Header, mega menu and footer driven by data/navigation.js and data/company.js.
+
+h3. Acceptance criteria
+* No section is duplicated across pages
+* Content changes need only a data/ edit
+
+_Done._",5,makerspace-next-migration frontend,Medium
+49,46,Story,Markup and content corrections,"Fix dead href=""#"" CTAs, duplicate ids, wrong or copy-pasted alt text, relative image paths, hidden spam link, fake class names, copy typos.
+
+h3. Acceptance criteria
+* Every CTA opens the enquiry modal or navigates
+* eslint passes with 0 errors
+
+_Done._",2,makerspace-next-migration frontend a11y,Medium
+50,46,Story,Move inline page CSS into asset files,"Inline <style> blocks moved to assets/css/{sections,layout,pages}, linked at the same position so the cascade is unchanged; the identical blog-post CSS is shared.
+
+h3. Acceptance criteria
+* No inline <style> blocks left in page modules
+
+_Done._",1,makerspace-next-migration frontend performance,Medium
+51,46,Story,Page-by-page Tailwind migration (phase 2),"Replace page-specific CSS with tw: utilities one page at a time, then drop the emptied CSS files.
+
+h3. Acceptance criteria
+* Each migrated page passes npm run compare
+* Page CSS file removed once empty",8,makerspace-next-migration frontend,Medium
+52,46,Story,Replace legacy jQuery behaviour with React,"Move FAQ tabs/accordion, advantage tabs, hover image swap and the enquiry stepper from assets/legacy scripts into React state, removing the matching legacy scripts.
+
+h3. Acceptance criteria
+* Behaviour unchanged in functional tests
+* Matching legacy scripts deleted",5,makerspace-next-migration frontend,Medium
+53,46,Story,Content review with the marketing team,"Resolve the content issues found during the refactor: placeholder people in Community 'Power Makers', 'India, USA, Singapore, and UAE' with three offices listed, identical 'What You'll Experience' text on all experience cards, Kaushal FAQ copied from Franchise with tabs hidden, current post listed in 'Explore More Blogs', hot-linked school logo.
+
+h3. Acceptance criteria
+* Each item fixed or accepted as-is on the ticket",1,makerspace-next-migration content,Medium

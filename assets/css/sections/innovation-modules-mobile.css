@@ -1,0 +1,153 @@
+    /* Main popup container */
+    .innovation-popup-mobile .modal-dialog {
+        margin: 1rem;
+        max-width: 440px;
+        width: 100%;
+    }
+    .innovation-popup-mobile .modal-content {
+        background-color: #F8F8F8;
+        border-radius: 20px;
+        border: none;
+        padding: 1.25rem 1.25rem 1.5rem;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        width: 88% !important;
+        margin: auto;
+    }
+    .innovation-popup-mobile .modal-body {
+        padding: 0;
+    }
+
+    .mobile-popup-content {
+        padding: 0.25rem 0.25rem 0.5rem;
+    }
+
+    /* Modal Header Row: Flex container ensures title & close button never collide */
+    .innovation-popup-mobile .mobile-popup-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 1rem;
+    }
+
+    /* Modal Title ("Wood Working", "Pottery labs in schools") */
+    .innovation-popup-mobile .modal-title {
+        font-family: "Montserrat", sans-serif;
+        font-weight: 600;
+        font-size: 18px;
+        line-height: 24px;
+        color: #131313;
+        margin: 0;
+        flex: 1 1 auto;
+        min-width: 0;
+        word-break: break-word;
+        overflow-wrap: break-word;
+    }
+
+    /* Custom Close Button in Mobile Header */
+    .innovation-popup-mobile .custom-close-button {
+        position: static !important;
+        top: auto !important;
+        right: auto !important;
+        flex: 0 0 32px;
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 10;
+        background: none;
+        border: none;
+        padding: 0;
+        margin-top: -3px;
+        font-family: Arial, sans-serif;
+        font-size: 1.8rem;
+        font-weight: 300;
+        line-height: 1;
+        color: #000;
+        opacity: 0.7;
+        cursor: pointer;
+        transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .innovation-popup-mobile .custom-close-button:hover,
+    .innovation-popup-mobile .custom-close-button:focus {
+        opacity: 1;
+        outline: none;
+    }
+
+    .section-title {
+        font-family: "Work Sans", sans-serif;
+        font-weight: 600;
+        font-size: 14px; 
+        color: #4C4C4C !important;
+        margin-bottom: 0.5rem;
+    }
+
+    /* Tools List (Horizontal) */
+    .tools-list-mobile {
+        /* list-style: none; */
+        padding-left: 0;
+        margin-bottom: 1.5rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 1rem;
+        font-family: "Work Sans", sans-serif;
+        font-size: 14px;
+        color: #131313 !important;
+    }
+    /* .tools-list-mobile li:not(:last-child)::after {
+        content: "•";
+        margin-left: 1rem;
+        color: #888;
+    } */
+
+    /* Outcomes List (2 Columns) */
+    .outcomes-list-mobile {
+        list-style-position: inside;
+        padding-left: 0;
+        margin-bottom: 2rem;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        /* gap: 0.5rem 1.5rem; */
+        font-family: "Work Sans", sans-serif;
+        font-size: 1rem;
+        color: #4C4C4C !important;
+    }
+
+    .outcomes-list-mobile li, .tools-list-mobile li {
+        color: #4C4C4C !important;
+        padding-right: 20px;
+
+    }
+
+    .tools-list-mobile li {
+        /* padding-right: 20px; */
+    }
+
+    /* Image at the bottom */
+    .mobile-popup-image img {
+        width: 100%;
+        height: 150px;
+        object-fit: cover;
+        border-radius: 12px;
+    }
+
+    /* Overlay and swiper styles */
+    .innovation-fade-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgb(33 33 33 / 21%);
+        backdrop-filter: blur(2px);
+        z-index: 1050;
+        transition: opacity 0.35s;
+        opacity: 0;
+        pointer-events: none;
+    }
+    .innovation-fade-overlay.active {
+        opacity: 1;
+        pointer-events: all;
+    }
+    .swiper-faded {
+        /* opacity: 0.5 !important;
+        transition: opacity 0.3s; */
+    }

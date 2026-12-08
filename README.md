@@ -1,38 +1,67 @@
 # Makerspace Masters — Next.js
 
-A Next.js 16 (Pages Router) port of the Laravel site (`makerspace-site`). Every page
-produces the **same DOM** as the Laravel version (`npm run verify` checks it).
+A Next.js 16 (Pages Router) port of the Laravel site (`makerspace-site`). Pages are React
+components built from reusable sections and content in `data/`. Bootstrap and the original
+CSS are still used for styling. Tailwind v4 runs alongside them with a `tw:` prefix for new work.
 
-## How it works
+## Project layout
 
-The Laravel site was effectively static: Blade templates and Bootstrap, with jQuery,
-Swiper, GSAP and AOS from CDNs, plus inline scripts. Rewriting it as React would lose
-behaviour, so the rendered Blade markup is served as-is:
+```
+pages/                    routes (one file per URL) + pages/api/enquiries.js
+components/
+  layout/                 Layout (head, header, footer), LegacyScripts, header/, footer/
+  sections/               reusable page sections (see below)
+  ui/                     small building blocks: SectionHeading, EnquiryButton, Quote, CardArrow, icons
+  forms/                  EnquiryForm, FloatingField, CustomDropdown
+  blog/                   BlogArticle (post layout), BlogCard, BlogCardGrid
+  blog-posts/<slug>/      Article.jsx (post body) + page.jsx (SEO tags, styles, scripts)
+  <page>/                 sections used by one page only, and page.jsx with that page's
+                          head tags, JSON-LD and legacy script list
+data/                     site content: navigation, company, FAQs, testimonials, modules, plans, …
+assets/                   CSS/JS run through `npm run assets` (hashed into public/build/assets)
+  css/sections, css/layout, css/pages   styles split out of the old inline <style> blocks
+  legacy/                 the original inline page scripts, run in order by LegacyScripts
+public/                   images, videos, files and the original /css, /js (unchanged)
+styles/globals.css        Tailwind (prefixed `tw:`, no preflight, so Bootstrap is untouched)
+```
 
-| Laravel | Next.js |
-| --- | --- |
-| `resources/views/master.blade.php` layout | `lib/site.js` `renderPage()` assembles head + body in the same order |
-| `common/header`, `navbar`, `footer`, `scripts` | `content/partials/*.html` |
-| `pages/*.blade.php` sections | `content/pages/<slug>.html` (`<!--@@pre/head/seo/css/main/js@@-->` markers) |
-| `@section('title')`, `meta_description`, … | `content/pages.json` |
-| `routes/web.php` | `ROUTES` in `lib/site.js`, `pages/[[...slug]].js`, redirects in `next.config.mjs` |
-| `@vite(...)` (`resources/css`, `resources/js`) | `assets/` → `npm run assets` → hashed files in `public/build/assets` |
-| `public/` (images, videos, css, js, files, …) | `public/` (unchanged copy) |
-| `glob(public/images/client/*)` on `/` | `clientLogos()` in `lib/site.js` (read at build time) |
-| `POST /enquiries` (`EnquiriesController`) | `pages/api/enquiries.js` + `lib/enquiries.js` (same validation, MySQL `enquiries` table, SMTP email) |
-| `/thankyou` gated by the session | `pages/thankyou.js` gated by the `contactSubmitted` cookie set on submit |
-| `.htaccess` (www → apex, https, cache headers) | `redirects()` / `headers()` in `next.config.mjs` |
+### Reusable sections (`components/sections`)
 
-In production, pages set `unstable_runtimeJS: false`, so no React or Next.js JavaScript
-is sent to the browser. Each page is plain prerendered HTML, exactly as the Laravel
-site served it.
+| Component | Used on | Content |
+| --- | --- | --- |
+| `PageHero` | Masters, Masters X, Franchise, Community, Kaushal | props + children |
+| `FaqSection` | Home, Franchise, Kaushal | `data/faqs.jsx` |
+| `testimonials/VideoTestimonials`, `testimonials/TestimonialCard` | Home; product pages | `data/testimonials.js` |
+| `PricingPlans` | Masters, Masters X | `data/pricing-plans.js` |
+| `AdvantageTabs` | Masters, Franchise, Kaushal | `data/advantages.js` |
+| `ClassroomsSection` | Masters, Masters X, Community | `data/classrooms.js` |
+| `FeatureCards` | Arena, Community, Masters X | `data/feature-cards.js` |
+| `SoftwareSection` | Home, Masters, Masters X | `data/software.js` |
+| `HoverImageOptions`, `RevenueHighlights` | Arena, Franchise | `data/arena-franchise.js` |
+| `ExperienceCards` | Arena, Community | `data/experiences.js` |
+| `innovation-modules/*` | Home, Arena, Masters, Masters X | `data/innovation-modules.js`, `data/masters-modules.js` |
+
+Header, mega menu, mobile sidebar and footer are built from `data/navigation.js` and
+`data/company.js`. The enquiry form steps come from `data/enquiry-form.js`.
+
+### Interactivity
+
+Sliders, tabs, accordions, counters and animations still run on the original jQuery,
+Bootstrap, Swiper and GSAP scripts. `LegacyScripts` runs them after hydration in the same
+order the browser did on the Laravel site: classic scripts, then module scripts, then the
+queued `DOMContentLoaded`/`load` handlers. Components keep the class names and ids those
+scripts look for (noted in each component's comment). Any CTA that should open the
+enquiry modal uses `<EnquiryButton>` or `data-bs-target="#buildSpaceModal"`.
 
 ## Editing content
 
-Edit the HTML in `content/pages/<slug>.html` or `content/partials/*.html` directly.
-Use `{{site}}` for the site root and `{{vite:resources/css/x.css}}` for built assets.
-Change titles and descriptions in `content/pages.json`.
-To add a page, add it to `ROUTES` in `lib/site.js`, `content/pages.json` and `content/pages/`.
+- Text, links, images: edit the matching file in `data/`. A new FAQ, plan or
+  testimonial is a new array entry.
+- One-off copy on a page: edit the page's component in `components/<page>/`.
+- New blog post: add `components/blog-posts/<slug>/Article.jsx` (wrap the body in
+  `<BlogArticle>`), a `page.jsx` for SEO tags, a route in `pages/blogs/`, and a card entry in
+  `data/blog-posts.js`.
+- Images are referenced by absolute path from `public/` (`/images/...`).
 
 ## Commands
 
@@ -41,21 +70,26 @@ npm install
 npm run dev        # builds assets, then next dev
 npm run build      # builds assets, then next build
 npm start          # serve the production build (needs the env vars below)
-npm run verify -- http://127.0.0.1:8765 http://localhost:3000   # DOM parity vs the Laravel site
+npm run lint
+npm run compare -- http://127.0.0.1:8765 http://localhost:3000   # layout vs the Laravel site (Playwright)
+node scripts/snapshot-html.mjs save|check <dir>                   # rendered-HTML snapshots for refactors
 ```
 
 Copy `.env.example` to `.env.local` and fill in the DB and mail settings (the same
 values as the Laravel `.env`).
 
+`scripts/migrate-from-laravel.mjs` and `scripts/convert-to-jsx.mjs` are the one-off tools
+that captured the Laravel markup (`content/`) and turned it into the first JSX. They are
+kept for reference only: the components are now hand-maintained, so do not re-run them.
+
 ## Differences from the Laravel site (intentional)
 
 - 8 Blade pages output CSS/JS before `<!DOCTYPE html>`, so browsers rendered them in
   quirks mode. Next.js always emits the doctype first, so these pages render in
-  standards mode. Two unitless CSS lengths on the Arena page and the full-screen Arena
-  slider were adjusted so the layout matches. The rest differ by a few pixels at most
-  (line-height quirk in the footer).
+  standards mode. They differ by a few pixels at most.
 - CSRF tokens are replaced by a same-origin check on `/enquiries`.
 - On a database error, `/enquiries` returns a generic message instead of the raw exception text.
-
-`scripts/migrate-from-laravel.mjs` is the one-off tool that produced `content/` from
-the rendered Laravel site. It is kept for reference.
+- Bugs fixed during the component refactor: dead `href="#"` CTAs now open the enquiry
+  modal; mismatched or copy-pasted alt text; a hidden spam link; the Arena page's duplicate
+  `#moduleModal`; the Masters "Maker Tools" heading repeated over the Multimedia tools; and
+  a few copy typos.

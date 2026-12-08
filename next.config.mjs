@@ -3,7 +3,7 @@ const SITE_HOST = "makerspacemasters.com";
 const YEAR = "public, max-age=31536000";
 
 const nextConfig = {
-  reactStrictMode: true,
+  reactStrictMode: false,
   poweredByHeader: false,
   compress: true,
   experimental: {

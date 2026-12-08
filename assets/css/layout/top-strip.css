@@ -1,0 +1,78 @@
+    .rotating-wrapper {
+        display: inline-block;
+        min-width: 90px;
+        text-align: left;
+    }
+
+    .rotating-word {
+        display: inline-block;
+        white-space: nowrap;
+    }
+
+    /* Diwali Hanging Diyas Below Navbar */
+    .hanging-diya {
+        position: absolute;
+        top: calc(100% - 2px) !important;
+        height: 76px;
+        width: auto;
+        pointer-events: none;
+        z-index: 1035 !important;
+        filter: drop-shadow(0 3px 12px rgba(255, 140, 0, 0.5));
+        transform-origin: top center;
+        animation: diyaSway 3.5s ease-in-out infinite alternate;
+        display: block !important;
+    }
+
+    .hanging-diya-left {
+        padding-top: 3px;
+        left: 118px !important;
+        right: auto !important;
+        margin-right: 0 !important;
+    }
+
+    .hanging-diya-right {
+        padding-top: 3px;
+        right: 118px !important;
+        left: auto !important;
+        margin-left: 0 !important;
+        animation-delay: -1.75s;
+    }
+
+    @keyframes diyaSway {
+        0% {
+            transform: rotate(-1.5deg);
+        }
+        100% {
+            transform: rotate(1.5deg);
+        }
+    }
+
+    @media (min-width: 1200px) and (max-width: 1400px) {
+        .hanging-diya {
+            height: 68px;
+        }
+        .hanging-diya-left {
+            left: 20px !important;
+        }
+        .hanging-diya-right {
+            right: 20px !important;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .hanging-diya {
+            height: 52px;
+        }
+        .hanging-diya-left {
+            left: 12px !important;
+        }
+        .hanging-diya-right {
+            right: 12px !important;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .hanging-diya {
+            animation: none !important;
+        }
+    }

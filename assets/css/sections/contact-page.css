@@ -1,0 +1,246 @@
+    .contact-model-left h2 {
+        font-size: 44px;
+        font-weight: 600;
+        line-height: 58px;
+    }
+
+    .contact-model-left ul li {
+        font-size: 18px;
+        font-weight: 500;
+        line-height: 28px;
+        color: #4C4C4C !important;
+    }
+
+    /* Stepper container */
+    #contact-form-section #stepper {
+        max-width: 420px;
+        margin: 0 auto 2rem auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        padding: 2rem 0rem;
+    }
+
+    /* Stepper item */
+    #contact-form-section .stepper-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-width: 50px;
+    }
+
+    /* Step 1: Pink */
+    #contact-form-section .step-circle[data-step="1"].active,
+    #contact-form-section .step-circle[data-step="1"].completed {
+        background: #FE9F99 !important;
+        border-color: #FE9F99 !important;
+        color: #222 !important;
+    }
+
+    /* Step 2: Green */
+    #contact-form-section .step-circle[data-step="2"].active,
+    #contact-form-section .step-circle[data-step="2"].completed {
+        background: #C9F2B6 !important;
+        border-color: #C9F2B6 !important;
+        color: #222 !important;
+    }
+
+    /* Step 3: Blue */
+    #contact-form-section .step-circle[data-step="3"].active,
+    #contact-form-section .step-circle[data-step="3"].completed {
+        background: #ABBCFE !important;
+        border-color: #ABBCFE !important;
+        color: #222 !important;
+    }
+
+    /* Upcoming steps: gray */
+    #contact-form-section .step-circle:not(.active):not(.completed) {
+        background: #f5f5f5 !important;
+        border-color: #eee !important;
+        color: #222 !important;
+    }
+
+    #contact-form-section .step-circle.completed::before {
+        content: "✓";
+        font-size: 2rem;
+        color: #222;
+        font-weight: bold;
+        display: block;
+    }
+
+    /* Step circle */
+    #contact-form-section .step-circle {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        color: #222;
+        font-weight: 600;
+        font-size: 1.3rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 8px;
+        transition: background 0.2s, color 0.2s;
+        border: 2px solid #eee;
+        background: #f5f5f5;
+        position: relative;
+        z-index: 2;
+    }
+
+    #contact-form-section .step-circle.completed {
+        font-size: 2rem;
+        font-weight: 500;
+    }
+
+    #contact-form-section .step-circle.completed .step-icon::before {
+        content: "✔";
+        font-size: 2rem;
+        color: #222;
+    }
+
+    #contact-form-section .step-line {
+        flex: 1;
+        height: 2px;
+        background: #bbb;
+        margin: 0;
+        align-self: center;
+        min-width: 130px;
+        margin-top: -1rem;
+    }
+
+    #contact-form-section .step-label {
+        font-size: 14px;
+        font-weight: 500;
+        color: #848484;
+        margin: 0 16px;
+        font-family: "Work Sans", sans-serif;
+        transition: color 0.2s, font-weight 0.2s;
+        width: 150px;
+    }
+
+    #contact-form-section .step-label.active,
+    #contact-form-section .step-label.completed {
+        color: #131313 !important;
+        font-weight: 500 !important;
+    }
+
+    /* Form controls */
+    #contact-form-section .form-control-lg {
+        background: #dfdfdf;
+        border: none;
+        border-radius: 16px;
+        font-size: 1.1rem;
+        padding: 16px;
+    }
+
+    #contact-form-section .form-control-lg:focus {
+        box-shadow: none;
+        border: 2px solid #222;
+        background: #fff;
+    }
+
+    /* Buttons */
+    #contact-form-section .btn-dark {
+        border-radius: 12px;
+        font-size: 1.1rem;
+        padding: 8px 32px;
+        color: #F5F5F5;
+        font-weight: 600;
+    }
+
+    #contact-form-section .btn-outline-dark {
+        border-radius: 12px;
+        font-size: 1.1rem;
+        padding: 8px 32px;
+        border: 2px solid #1313131A;
+        color: #13131380;
+        font-weight: 600;
+        background: none;
+    }
+
+    #contact-form-section .btn-outline-dark:hover {
+        border: 2px solid #13131398;
+    }
+
+    #contact-form-section .d-flex.gap-2>.btn {
+        margin-right: 0 !important;
+    }
+
+    /* Responsive */
+    @media only screen and (min-width: 1200px) and (max-width: 1400px) {
+        #contact-form-section .step-circle {
+            width: 45px;
+            height: 45px;
+        }
+
+        #contact-form-section .btn-dark {
+            font-size: 1rem;
+        }
+
+        .modal-dialog {
+            max-width: 999px !important;
+        }
+    }
+
+    @media only screen and (max-width: 768px) {
+        .contact-model-left h2 {
+            font-size: 30px !important;
+            font-weight: 600;
+            line-height: 38px;
+            margin-bottom: 10px !important;
+        }
+
+        .contact-model-left ul li {
+            font-size: 14px !important;
+            font-weight: 400;
+            line-height: 20px;
+            color: #4C4C4C !important;
+        }
+
+        #contact-form-section .stepper-item {
+            min-width: 8px;
+        }
+
+        #contact-form-section #stepper {
+            padding: 1rem 0.5rem !important;
+        }
+
+        #contact-form-section .step-circle {
+            width: 36px !important;
+            height: 36px !important;
+            font-size: 0.95rem !important;
+        }
+
+        #contact-form-section .step-line {
+            min-width: 15px !important;
+            flex: 1 !important;
+            margin-top: -1rem !important;
+        }
+
+        #contact-form-section .step-label {
+            width: auto !important;
+            margin: 0 !important;
+            font-size: 11px !important;
+            line-height: 14px !important;
+            white-space: normal;
+        }
+
+        .contact-model-left {
+            padding: 1.5rem !important;
+        }
+
+        .floating-label {
+            margin-bottom: 10px;
+        }
+
+        .step-form .row {
+            margin-top: 0 !important;
+            margin-right: 0 !important;
+            margin-left: 0 !important;
+            display: block !important;
+        }
+
+        #contact-form-section .form-content-wrapper {
+            padding: 2rem 1rem;
+        }
+    }

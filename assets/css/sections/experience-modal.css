@@ -1,0 +1,192 @@
+    /* --------------------------------------------------
+   MAIN MODAL FIXES
+-------------------------------------------------- */
+
+    /* Modal should behave normally (NOT absolute) */
+    .innovation-popup {
+        border-radius: 24px;
+        z-index: 9999;
+    }
+
+    /* Limit modal height */
+    .innovation-popup .modal-dialog {
+        max-height: 90vh;
+    }
+
+    .innovation-popup .modal-content {
+        max-height: 90vh;
+        overflow: hidden;
+
+        /* Prevent outer scroll */
+    }
+
+    .innovation-popup .modal-body {
+        max-height: calc(90vh - 40px);
+        overflow-y: auto;
+        /* Only body scrolls */
+        padding-right: 10px;
+    }
+
+    /* --------------------------------------------------
+   IMAGE FIX
+-------------------------------------------------- */
+
+    .innovation-popup-text img {
+        width: 100%;
+        height: auto;
+        max-height: 380px;
+        /* Balanced for desktop */
+        object-fit: cover;
+        border-radius: 12px;
+    }
+
+    /* --------------------------------------------------
+   TYPOGRAPHY
+-------------------------------------------------- */
+
+    #modalTitle {
+        font-family: "Montserrat", sans-serif;
+        font-size: 32px;
+        line-height: 40px;
+        font-weight: 600;
+        color: #131313;
+        padding-right: 42px;
+    }
+
+    .innovation-popup-text h5 {
+        font-family: "Work Sans", sans-serif;
+        font-size: 18px;
+        line-height: 28px;
+        font-weight: 600;
+        color: #4C4C4C;
+    }
+
+    .innovation-popup-text ul li {
+        font-family: "Work Sans", sans-serif;
+        font-size: 16px;
+        line-height: 28px;
+        font-weight: 500;
+        color: #4C4C4C !important;
+    }
+
+    /* --------------------------------------------------
+   GRID FOR TOOLS & OUTCOMES
+-------------------------------------------------- */
+    .tools-list,
+    .outcomes-list {
+        margin: 0;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 4px 25px;
+    }
+
+    /* --------------------------------------------------
+   OVERLAY BLUR
+-------------------------------------------------- */
+
+    .innovation-fade-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgb(33 33 33 / 21%);
+        backdrop-filter: blur(2px);
+        z-index: 1000;
+        transition: opacity 0.35s;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .innovation-fade-overlay.active {
+        opacity: 1;
+        pointer-events: all;
+    }
+
+    .swiper-faded {
+        opacity: 0.5 !important;
+        transition: opacity 0.3s;
+    }
+
+    /* --------------------------------------------------
+   RESPONSIVE
+-------------------------------------------------- */
+
+    /* TABLET & MOBILE */
+    @media (max-width: 768px) {
+        .modal-dialog {
+            margin: 0 !important;
+            max-width: 100% !important;
+            height: 100%;
+        }
+
+        .modal-content {
+            border-radius: 0 !important;
+            height: 100%;
+            padding: 10px;
+        }
+
+        .modal-body {
+            padding: 16px !important;
+        }
+
+        /* Image above text */
+        .innovation-popup-text img {
+            width: 100%;
+            height: auto !important;
+            max-height: 280px;
+        }
+
+        /* Reduce grid columns */
+        .tools-list,
+        .outcomes-list {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px 12px;
+        }
+
+        #modalTitle {
+            font-size: 24px !important;
+            line-height: 30px !important;
+            padding-right: 42px !important;
+        }
+
+        .innovation-popup-text h5 {
+            font-size: 16px !important;
+        }
+
+        .innovation-popup-text ul li {
+            font-size: 14px !important;
+            line-height: 22px !important;
+        }
+
+       
+.innovation-popup .modal-content {
+    max-height: 90vh;
+    overflow: hidden;
+     margin: auto;
+    width: 80%;
+}
+
+.top-20{
+    top: 10px !important;
+    right: 10px !important;
+}
+    }
+
+    /* SMALL MOBILE */
+    @media (max-width: 480px) {
+
+        /* Grid becomes single column */
+        .tools-list,
+        .outcomes-list {
+            grid-template-columns: repeat(1, 1fr);
+            gap: 4px 8px;
+        }
+
+        #modalTitle {
+            font-size: 20px !important;
+            line-height: 26px !important;
+            padding-right: 42px !important;
+        }
+
+        .innovation-popup-text img {
+            max-height: 220px;
+        }
+    }

@@ -54,7 +54,9 @@ export default async function handler(req, res) {
   try {
     input = await readBody(req);
   } catch (e) {
-    return res.status(e.status || 400).json({ success: false, message: e.status ? e.message : "Invalid request body" });
+    return res
+      .status(e.status || 400)
+      .json({ success: false, message: e.status ? e.message : "Invalid request body" });
   }
 
   const { data, errors } = validate(input);
@@ -66,7 +68,9 @@ export default async function handler(req, res) {
     await saveEnquiry(data);
   } catch (e) {
     console.error("enquiries: failed to store enquiry", e);
-    return res.status(500).json({ success: false, message: "Something went wrong while saving, please try again!" });
+    return res
+      .status(500)
+      .json({ success: false, message: "Something went wrong while saving, please try again!" });
   }
 
   try {
@@ -78,7 +82,7 @@ export default async function handler(req, res) {
   const secure = process.env.NODE_ENV === "production" ? "; Secure" : "";
   res.setHeader(
     "Set-Cookie",
-    `${THANKYOU_COOKIE}=1; Path=/; Max-Age=${120 * 60}; HttpOnly; SameSite=Lax${secure}`
+    `${THANKYOU_COOKIE}=1; Path=/; Max-Age=${120 * 60}; HttpOnly; SameSite=Lax${secure}`,
   );
   return res.status(200).json({ success: true, message: "Enquiry submitted successfully!" });
 }

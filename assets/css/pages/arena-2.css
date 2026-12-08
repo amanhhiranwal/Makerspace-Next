@@ -1,0 +1,82 @@
+.explore-creator-innovator-portion {
+            margin-top: 7rem
+        }
+
+        .membership-section-bg {
+            min-height: 80vh !important;
+            background: url("/images/franchise/bg-hover.png") no-repeat center center/cover;
+            position: relative;
+            padding: 15px;
+            border-radius: 40px
+        }
+
+
+
+        /* Card design */
+        .membership-card {
+            background: #fff;
+            border-radius: 25px;
+            padding: 20px;
+            max-width: 400px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            margin-bottom: 10px;
+            color: #000;
+        }
+
+        .membership-card-bg {
+            width: 650px;
+            background: #fff;
+            border-radius: 25px;
+            padding: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            margin-bottom: 10px;
+            color: #000;
+            text-align: left
+        }
+
+        .membership-card h3 {
+            font-weight: 700;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .membership-card-bg h3 {
+            font-weight: 700;
+            font-size: 15px;
+            margin-bottom: 5px;
+        }
+
+        .membership-card-bg p {
+            font-family: "Work Sans", sans-serif;
+            font-size: 15px;
+            line-height: 28px;
+            font-weight: 400;
+            color: #lightgray;
+
+        }
+
+
+        .membership-card ul {
+            padding-left: 20px;
+            margin-bottom: 25px;
+            text-align: left;
+            color: #000;
+        }
+
+        .membership-card li {
+            color: #000 !important
+        }
+
+        .membership-btn {
+            background: black;
+            color: white;
+            border-radius: 8px;
+            padding: 10px 25px;
+            font-size: 14px;
+            font-weight: 600;
+            border: none;
+        }
+
+        .mr-bg {
+            margin-right: 10px
+        }

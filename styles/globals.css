@@ -1,0 +1,23 @@
+/*
+ * Tailwind CSS v4, set up to sit alongside the carried-over Bootstrap 5 and site CSS
+ * while pages are migrated one at a time:
+ *
+ * - prefix(tw): utilities are written `tw:flex`, `tw:md:px-6`, so they never collide
+ *   with Bootstrap's own classes (`container`, `mt-5`, `d-flex`, ...).
+ * - No preflight (Tailwind's reset), which would restyle every legacy page.
+ * - Utilities are not put in a cascade layer: Bootstrap and the site CSS are
+ *   unlayered, and unlayered rules always beat layered ones, so layered utilities
+ *   could never override them. Once a page no longer uses Bootstrap, this can
+ *   become a plain `@import "tailwindcss" prefix(tw);`.
+ */
+@import "tailwindcss/theme.css" layer(theme) prefix(tw);
+@import "tailwindcss/utilities.css" prefix(tw);
+
+@source "../components";
+@source "../pages";
+
+@theme {
+  --font-montserrat: "Montserrat", sans-serif;
+  --font-work-sans: "Work Sans", sans-serif;
+  --color-brand-navy: #022640;
+}

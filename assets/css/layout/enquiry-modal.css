@@ -1,0 +1,312 @@
+    .contact-model-left h2 {
+        font-size: 44px;
+        font-weight: 600;
+        line-height: 58px;
+    }
+
+    .contact-model-left ul li {
+        font-size: 18px;
+        font-weight: 500;
+        line-height: 28px;
+        color: #4C4C4C !important;
+
+    }
+
+
+    /* Add to your CSS */
+    .modal-backdrop {
+        background-color: #fff !important;
+        opacity: 0.125 !important;
+    }
+
+    #buildSpaceModal .modal-content {
+        border-radius: 40px;
+        overflow: hidden;
+        min-height: 520px;
+        border: none
+    }
+
+    #buildSpaceModal {
+        background: rgba(33, 33, 33, 0.21);
+        backdrop-filter: blur(2px);
+    }
+
+    #buildSpaceModal .form-content-wrapper {
+        background: #1313130D;
+        border-radius: 24px;
+        box-shadow: 0 2px 16px rgba(50, 60, 70, 0.04);
+        /* height: 35rem; */
+        padding: 2rem 3rem;
+    }
+
+    /* Stepper container */
+    #buildSpaceModal #stepper {
+        max-width: 420px;
+        margin: 0 auto 2rem auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        padding: 2rem 0rem;
+    }
+
+    /* Stepper item */
+    #buildSpaceModal .stepper-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-width: 50px;
+    }
+
+    /* Step 1: Pink */
+    #buildSpaceModal .step-circle[data-step="1"].active,
+    #buildSpaceModal .step-circle[data-step="1"].completed {
+        background: #FE9F99 !important;
+        border-color: #FE9F99 !important;
+        color: #222 !important;
+    }
+
+    /* Step 2: Green */
+    #buildSpaceModal .step-circle[data-step="2"].active,
+    #buildSpaceModal .step-circle[data-step="2"].completed {
+        background: #C9F2B6 !important;
+        border-color: #C9F2B6 !important;
+        color: #222 !important;
+    }
+
+    /* Step 3: Blue */
+    #buildSpaceModal .step-circle[data-step="3"].active,
+    #buildSpaceModal .step-circle[data-step="3"].completed {
+        background: #ABBCFE !important;
+        border-color: #ABBCFE !important;
+        color: #222 !important;
+    }
+
+    /* Upcoming steps: gray */
+    #buildSpaceModal .step-circle:not(.active):not(.completed) {
+        background: #f5f5f5 !important;
+        border-color: #eee !important;
+        color: #222 !important;
+    }
+
+    #buildSpaceModal .step-circle.completed::before {
+        content: "✓";
+        font-size: 2rem;
+        color: #222;
+        font-weight: bold;
+        display: block;
+    }
+
+    /* Active step: green with number */
+
+
+    /* Step labels */
+    /* Step circle: keep as is */
+    #buildSpaceModal .step-circle {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        color: #222;
+        font-weight: 600;
+        font-size: 1.3rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 8px;
+        transition: background 0.2s, color 0.2s;
+        border: 2px solid #eee;
+        background: #f5f5f5;
+        position: relative;
+        z-index: 2;
+    }
+
+    /* Step line: increase negative margin for overlap */
+
+
+    #buildSpaceModal .step-circle.completed {
+        /* background: #b3ffb3;
+        border-color: #b3ffb3; */
+        font-size: 2rem;
+        font-weight: 500;
+    }
+
+    #buildSpaceModal .step-circle.completed .step-icon {
+        font-size: 1rem;
+        font-weight: bold;
+        color: #222;
+    }
+
+    #buildSpaceModal .step-circle.completed .step-icon::before {
+        content: "✔";
+        font-size: 2rem;
+        color: #222;
+    }
+
+    #buildSpaceModal .step-line {
+        flex: 1;
+        height: 2px;
+        background: #bbb;
+        margin: 0;
+        align-self: center;
+        min-width: 130px;
+        margin-top: -1rem;
+    }
+
+    #buildSpaceModal .step-label {
+        font-size: 14px;
+        font-weight: 500;
+        color: #848484;
+        margin: 0 16px;
+        font-family: "Work Sans", sans-serif;
+        transition: color 0.2s, font-weight 0.2s;
+        width: 150px;
+
+
+    }
+
+    #buildSpaceModal .step-label.active,
+    .step-label.completed {
+        display: inline;
+        color: #131313 !important;
+        font-weight: 500 !important;
+    }
+
+
+
+    #buildSpaceModal .form-control-lg {
+        background: #dfdfdf;
+        border: none;
+        border-radius: 16px;
+        font-size: 1.1rem;
+        padding: 16px;
+    }
+
+    #buildSpaceModal .form-control-lg:focus {
+        box-shadow: none;
+        border: 2px solid #222;
+        background: #fff;
+    }
+
+    #buildSpaceModal .btn-dark {
+        border-radius: 12px;
+        font-size: 1.1rem;
+        padding: 8px 32px;
+        color: #F5F5F5;
+        font-weight: 600;
+    }
+
+    #buildSpaceModal .btn-outline-dark {
+        border-radius: 12px;
+        font-size: 1.1rem;
+        padding: 8px 32px;
+        border: 2px solid #1313131A;
+        color: #13131380;
+        font-weight: 600;
+        background: none;
+    }
+
+    #buildSpaceModal .btn-outline-dark:hover {
+        border: 2px solid #13131398;
+
+    }
+
+    #buildSpaceModal .d-flex.gap-2>.btn {
+        margin-right: 0 !important;
+    }
+
+    @media only screen and (min-width: 1200px) and (max-width: 1400px) {
+        #buildSpaceModal .step-circle {
+            width: 45px;
+            height: 45px;
+        }
+
+        #buildSpaceModal .btn-dark {
+            font-size: 1rem;
+        }
+
+        .modal-dialog {
+            max-width: 999px !important;
+        }
+
+
+    }
+
+    @media only screen and (max-width: 768px) {
+        .contact-model-left h2 {
+            font-size: 30px !important;
+            font-weight: 600;
+            line-height: 38px;
+            margin-bottom: 10px !important;
+        }
+
+        .contact-model-left ul li {
+            font-size: 14px !important;
+            font-weight: 400;
+            line-height: 20px;
+            color: #4C4C4C !important;
+        }
+
+        #buildSpaceModal .modal-content {
+            border-radius: 24px !important;
+            margin: 10px;
+        }
+
+        #buildSpaceModal .btn-close {
+            position: absolute !important;
+            top: 14px !important;
+            right: 14px !important;
+            margin: 0 !important;
+            z-index: 1055;
+            width: 1.2rem;
+            height: 1.2rem;
+        }
+
+        #buildSpaceModal .stepper-item {
+            min-width: 8px;
+        }
+
+        #buildSpaceModal #stepper {
+            padding: 0.5rem 0.25rem !important;
+            margin-top: 1.25rem !important;
+            margin-bottom: 1.5rem !important;
+        }
+
+        #buildSpaceModal .step-circle {
+            width: 36px !important;
+            height: 36px !important;
+            font-size: 0.95rem !important;
+        }
+
+        #buildSpaceModal .step-line {
+            min-width: 15px !important;
+            flex: 1 !important;
+            margin: 0 !important;
+            margin-top: -1rem !important;
+        }
+
+        #buildSpaceModal .step-label {
+            width: auto !important;
+            margin: 0 !important;
+            font-size: 11px !important;
+            line-height: 14px !important;
+            white-space: normal;
+        }
+
+        .contact-model-left {
+            padding: 1.5rem !important;
+        }
+
+        .floating-label {
+            margin-bottom: 10px;
+        }
+
+        .step-form .row {
+            margin-top: 0 !important;
+            margin-right: 0 !important;
+            margin-left: 0 !important;
+            display: block !important;
+        }
+
+        #buildSpaceModal .form-content-wrapper {
+            padding: 2rem 1rem;
+        }
+    }

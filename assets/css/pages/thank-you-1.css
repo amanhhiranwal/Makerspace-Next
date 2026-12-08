@@ -1,0 +1,65 @@
+.thank-you-wrapper {
+    min-height: calc(110vh - 160px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.thank-you-box {
+    text-align: center;
+    max-width: 720px;
+    padding: 40px 20px;
+}
+
+.thank-you-title {
+    font-size: 48px;
+    font-weight: 700;
+    margin-bottom: 16px;
+
+    /* Gradient text */
+    background: linear-gradient(90deg, #0b2c4a, #5b8fb9);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+}
+
+.thank-you-text {
+    font-size: 16px;
+    line-height: 1.4;
+    color: #555;
+    margin-bottom: 32px;
+}
+
+.thank-you-btn {
+    display: inline-block;
+    padding: 10px 30px;
+    background: #111;
+    color: #ffffff;            
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 10px;
+    transition: background 0.3s ease, transform 0.2s ease, color 0.3s ease;
+}
+
+.thank-you-btn:hover,
+.thank-you-btn:focus,
+.thank-you-btn:active {
+    background: #000;            
+    color: #ffffff;              
+    transform: translateY(-2px);
+    text-decoration: none;      
+    outline: none;               
+    box-shadow: none;           
+}
+
+@media (max-width: 768px) {
+    .thank-you-title {
+        font-size: 36px;
+    }
+
+    .thank-you-text {
+        font-size: 16px;
+    }
+}

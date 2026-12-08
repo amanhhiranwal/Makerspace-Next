@@ -1,0 +1,594 @@
+/* Hover paragraph */
+    .ma-hover-text {
+        opacity: 0 !important;
+        max-height: 0 !important;
+        overflow: hidden !important;
+        transform: translateY(10px) !important;
+        transition: all 0.35s ease !important;
+    }
+
+    .ma-card:hover .ma-hover-text {
+        opacity: 1 !important;
+        max-height: 200px !important;
+        transform: translateY(0) !important;
+    }
+
+    /* Card styling */
+    .ma-card {
+        border-radius: 24px !important;
+        border: none !important;
+        overflow: hidden !important;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08) !important;
+        height: 100% !important;
+        padding: 20px !important;
+        background-color: #dbd9d9 !important;
+    }
+
+    .ma-card img {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+        border-radius: 24px !important; 
+    }
+
+    .ma-card-body {
+        padding: 1.25rem !important;
+    }
+
+    .ma-card-title {
+        font-weight: 600 !important;
+        font-size: 1.1rem !important;
+    }
+
+    .ma-card-text {
+        color: #6c757d !important;
+        font-size: 0.95rem !important;
+    }
+
+    /* Large image fix */
+    .ma-hero-img {
+        height: 320px !important;
+    }
+
+    @media (min-width: 992px) {
+        .ma-hero-img {
+            height: 100% !important;
+        }
+    }
+
+    .faq-section {
+        align-content: baseline;
+
+    }
+
+    .faq-tab-btn {
+        border: 2px solid #bbb;
+        border-radius: 12px;
+        padding: 4px 12px;
+        font-weight: 400;
+        font-size: 18px;
+        color: #4C4C4C;
+        transition: background 0.2s, color 0.2s;
+        cursor: pointer;
+    }
+
+    .faq-tab-btn.active {
+        background: #222;
+        color: #fff;
+        border-color: #222;
+    }
+
+    .faq-accordion {
+        display: none;
+        margin: 0 auto;
+    }
+
+    .faq-accordion.active {
+        display: block;
+    }
+
+    .faq-item {
+        border-radius: 24px;
+        margin-bottom: 16px;
+        box-shadow: 0px 3px 0px #0000000d;
+        overflow: hidden;
+    }
+
+    .faq-question {
+        width: 100%;
+        text-align: left;
+        background: none;
+        border: none;
+        outline: none;
+        font-size: 1.2rem;
+        font-weight: 400;
+        padding: 10px 32px;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: background 0.2s;
+        font-family: "Work Sans", sans-serif;
+    }
+
+    .faq-question:hover {
+        background: #f0f0f0;
+    }
+
+    .faq-plus {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #00000096;
+        margin-left: 12px;
+        transition: transform 0.2s;
+    }
+
+    .faq-item.open {
+        background: #3030300d;
+    }
+
+    .faq-item.open .faq-plus {
+        transform: rotate(45deg);
+    }
+
+    .faq-answer {
+        font-family: "Work Sans", sans-serif;
+        max-height: 0;
+        overflow: hidden;
+        padding: 0 32px;
+        font-size: 1.1rem;
+        color: #4C4C4C;
+        font-weight: 400;
+        line-height: 28px;
+        width: 90%;
+        text-align: left;
+        transition:
+            max-height 0.4s cubic-bezier(0.6, 0.2, 0.1, 1),
+            padding 0.4s cubic-bezier(0.6, 0.2, 0.1, 1);
+    }
+
+    .faq-item.open .faq-answer {
+        max-height: 400px;
+        padding: 0 32px 15px 32px;
+    }
+
+    .faq-item.open .faq-answer {
+        display: block;
+    }
+
+    .faq-answer ul li {
+        color: #4C4C4C !important;
+        font-weight: 400 !important;
+    }
+
+        /* ===== Hover list behavior (reference style) ===== */
+
+    /* Option container */
+    .option-box-bg {
+        padding: 16px 18px;
+        border-radius: 14px;
+        cursor: pointer;
+        transition: all 0.35s ease;
+    }
+
+    /* TITLE — light by default */
+    .option-box-bg h3 {
+        font-weight: 600;
+        font-size: 15px;
+        margin-bottom: 4px;
+        color: #000;
+        opacity: 0.35;
+        display: flex;
+        align-items: center;
+        transition: all 0.35s ease;
+    }
+
+    /* DESCRIPTION — hidden by default */
+    .option-box-bg p {
+        font-family: "Work Sans", sans-serif;
+        font-size: 14px;
+        line-height: 22px;
+        font-weight: 400;
+        color: #000;
+        opacity: 0;
+        max-height: 0;
+        overflow: hidden;
+        transform: translateY(-4px);
+        transition: all 0.35s ease;
+    }
+
+    /* ICON — light */
+    .option-box-bg .mr-bg {
+        opacity: 0.35;
+        transition: all 0.35s ease;
+    }
+
+    /* ===== HOVER / ACTIVE ===== */
+
+    .option-box-bg:hover,
+    .option-box-bg.active {
+        background: #f2f2f2;
+    }
+
+    .option-box-bg:hover h3,
+    .option-box-bg.active h3 {
+        opacity: 1;
+        font-weight: 700;
+    }
+
+    .option-box-bg:hover p,
+    .option-box-bg.active p {
+        opacity: 0.85;
+        max-height: 140px;
+        transform: translateY(0);
+    }
+
+    .option-box-bg:hover .mr-bg,
+    .option-box-bg.active .mr-bg {
+        opacity: 1;
+    }
+
+    .explore-creator-innovator-portion {
+        margin-top: 7rem
+    }
+
+    .membership-section-bg {
+        min-height: 80vh !important;
+        background: url("/images/franchise/bg-hover.png") no-repeat center center/cover;
+        position: relative;
+        padding: 15px;
+        border-radius: 40px
+    }
+
+
+
+    /* Card design */
+    .membership-card {
+        background: #fff;
+        border-radius: 25px;
+        padding: 20px;
+        max-width: 400px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        margin-bottom: 10px;
+        color: #000;
+    }
+
+    .membership-card-bg {
+        width: 650px;
+        background: #fff;
+        border-radius: 25px;
+        padding: 20px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        margin-bottom: 10px;
+        color: #000;
+        text-align: left
+    }
+
+
+    .membership-card h3 {
+        font-weight: 700;
+        font-size: 28px;
+        margin-bottom: 10px;
+    }
+
+    .membership-card-bg h3 {
+        font-weight: 700;
+        font-size: 15px;
+        margin-bottom: 5px;
+    }
+
+    .membership-card-bg p {
+        font-family: "Work Sans", sans-serif;
+        font-size: 15px;
+        line-height: 28px;
+        font-weight: 400;
+        color: #lightgray;
+
+    }
+
+
+    .membership-card ul {
+        padding-left: 20px;
+        margin-bottom: 25px;
+        text-align: left;
+        color: #000;
+    }
+
+    .membership-card li {
+        color: #000 !important
+    }
+
+    .membership-btn {
+        position: absolute;
+        background: black;
+        color: white;
+        bottom: 100px;
+        border-radius: 8px;
+        padding: 10px 25px;
+        font-size: 14px;
+        font-weight: 600;
+        border: none;
+    }
+
+    .mr-bg {
+        margin-right: 10px
+    }
+
+    /* .bg-image-blue {
+        height: 100vh;
+        width: 100vw;
+        margin: 0;
+        display: grid;
+        place-items: center;
+        place-content: center;
+        background:
+            linear-gradient(90deg, rgba(2, 38, 64, 0.9) 0%, rgba(45, 86, 118, 0.9) 100%),
+            var(--bg-img) no-repeat center / cover;
+
+
+    } */
+
+    .bg-image-blue {
+        height: 100vh;
+        width: 100vw;
+        margin: 0;
+
+        display: grid;
+        place-items: center;
+
+        background-image:
+            linear-gradient(90deg,
+                rgba(2, 38, 64, 0.9) 0%,
+                rgba(45, 86, 118, 0.9) 100%),
+            var(--bg-img);
+
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: cover;
+    }
+
+    @media screen and (max-width:600px) {
+        .bg-image-blue {
+            height: auto !important;
+            padding: 10px;
+        }
+
+        .image-portion {
+            flex-direction: column;
+        }
+    }
+
+    .build-text {
+        font-size: 44px;
+        font-weight: 600;
+        color: #fff !important;
+    }
+
+    .build-sub-text {
+        font-size: 24px;
+        font-weight: 500;
+        color: #BDBDBD;
+    }
+
+
+    .blue-card-arena {
+        max-width: 400px;
+        height: 500px;
+        border-radius: 40px;
+        padding: 20px;
+        background: rgba(23, 37, 54, 0.2);
+        backdrop-filter: blur(1px);
+        position: relative;
+        overflow: hidden;
+    }
+
+    /* Wrap inner content */
+    .inner-zoom-wrapper {
+        transform: scale(1.15);
+        /* 🔥 Default = ZOOM IN */
+        transition: 0.4s ease;
+        padding: 13px;
+    }
+
+    /* 🔥 On hover = ZOOM OUT (normal size) */
+    .blue-card-arena:hover .inner-zoom-wrapper {
+        transform: scale(1);
+    }
+
+    .image-portion-card img {
+        width: 100%;
+        border-radius: 25px;
+
+        transition: 0.4s ease;
+    }
+
+    .blue-card-arena:hover .image-portion-card img {
+        opacity: 1;
+    }
+
+    /* Default = only 1 line */
+    .blue-card-arena p {
+        margin: 0;
+        /* remove space above & below */
+        padding: 0;
+        /* remove extra padding */
+        margin-top: 12px;
+        /* add only the space you want */
+        font-size: 15px;
+        font-weight: 500;
+        color: rgba(255, 255, 255, 0.7);
+        display: -webkit-box;
+        -webkit-line-clamp: 1;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        transition: 0.4s ease;
+    }
+
+    .blue-card-arena:hover p {
+        -webkit-line-clamp: unset;
+        color: white;
+    }
+
+    .outer-tab-arena {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 24px;
+        margin: 0;
+    }
+
+    .outer-tab-arena button {
+        color: #4C4C4C;
+        font-family: 'Work Sans';
+        font-weight: 500;
+        font-style: Medium;
+        font-size: 18px;
+        line-height: 28px;
+        border: 1px solid #4C4C4C;
+        padding: 8px 16px;
+        border-radius: 16px;
+    }
+
+    .outer-tab-arena button.active {
+        background-color: #131313;
+        color: #F5F5F5;
+        transition: all 0.3s ease;
+    }
+
+    .experience-connect-section {
+        --active-tab-bg-color: #f6e2e1;
+    }
+
+    .outer-tab-arena {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        position: relative;
+        z-index: 2;
+        margin-top: -5px;
+    }
+
+    .tab-button-container-arena.active {
+        position: relative;
+        background-color: var(--active-tab-bg-color);
+        padding: 10px;
+        border-radius: 18px 18px 0 0;
+    }
+
+
+
+    @media screen and (max-width:600px) {
+        .outer-tab-arena button {
+           line-height: 18px;
+            font-size: 8px;
+            padding: 1px 8px;
+             border-radius: 7px;
+
+        }
+
+        .tab-button-container-arena.active {
+            position: relative;
+            border-radius: 13px 13px 0 0;
+            padding: 5px !important;
+        }
+
+    }
+
+    @media screen and (max-width: 400px) {
+        .membership-card-bg {
+        width: 310px !important;
+        padding: 5px;
+        margin-left: -11px;
+    }
+    .membership-btn {
+        position: static !important;
+       
+    }
+    .membership-section-bg {
+        padding: 10px !important;
+    }
+}
+
+/* @media screen and (max-width: 768px) {
+        .membership-card-bg {
+        width: 530px !important;
+        padding: 5px;
+        margin-left: -11px;
+    }
+    .membership-btn {
+        position: static !important;
+       
+    }
+    .membership-section-bg {
+        padding: 10px !important;
+    }
+} */
+
+    /* testimonials section css  */
+
+    .testimonial-text {
+        background: #1313131c;
+    }
+
+    .swiper-slide p {
+        font-family: "montserrat", sans-serif;
+        font-weight: 600;
+        font-size: var(--fs-2xl);
+        line-height: 40px;
+        color: #131313
+    }
+
+    .swiper-slide-subhead {
+        font-family: "work sans", sans-serif;
+        font-weight: 500;
+        font-size: var(--fs-md);
+        line-height: 30px;
+        color: #4C4C4C;
+        margin-top: 1rem;
+    }
+
+    .slide-wrapper {
+        padding: 1rem 7rem;
+    }
+
+    .custom-arrow {
+        width: 60px !important;
+        height: 60px !important;
+        border-radius: 50% !important;
+        background: #111 !important;
+        color: #fff !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        font-size: 18px !important;
+        font-weight: bold !important;
+        cursor: pointer !important;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2) !important;
+        transition: all 0.3s ease !important;
+    }
+
+    /* Positioning */
+    .swiper-button-prev {
+        left: 15px;
+    }
+
+    .swiper-button-next {
+        right: 15px;
+    }
+
+    .swiper-button-prev,
+    .swiper-button-next {
+        top: 50%;
+        transform: translateY(-50%);
+    }
+
+    /* Hover effect */
+    .custom-arrow:hover {
+        background: #4C4C4C;
+        color: #111;
+    }
+
+    .swiper-button-prev::after,
+    .swiper-button-next::after {
+        display: none !important;
+    }

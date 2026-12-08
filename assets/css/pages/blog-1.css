@@ -1,0 +1,95 @@
+.card-item {
+        height: fit-content;
+        border-radius: 16px;
+        overflow: hidden;
+        background: #1313130D;
+        transition: box-shadow 0.3s ease;
+        cursor: pointer;
+        padding: 8px;
+    }
+
+    .card-item:hover {
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+    }
+
+    .card-item img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        display: block;
+        border-radius: 16px;
+    }
+
+    .card-body-custom {
+        padding: 6px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .card-text-wrap h6 {
+        font-size: 15px;
+        font-weight: 700;
+        margin-bottom: 6px;
+        color: #111;
+        line-height: 1.4;
+    }
+
+    .card-text-wrap p {
+        font-size: 13px;
+        color: #555;
+        margin: 0;
+        line-height: 1.5;
+    }
+
+    .arrow-btn {
+        min-width: 40px;
+        height: 40px;
+        width: 40px;
+        border-radius: 50%;
+        background: #111;
+        border: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition: background 0.3s ease;
+    }
+
+    .arrow-btn svg {
+        transition: transform 0.3s ease;
+        fill: none;
+        stroke: #fff;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .card-item:hover .arrow-btn {
+        background: #333;
+    }
+
+    .card-item:hover .arrow-btn svg {
+        transform: rotate(-45deg);
+    }
+
+    .grid-wrapper {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    @media (max-width: 1024px) {
+        .grid-wrapper {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (max-width: 576px) {
+        .grid-wrapper {
+            grid-template-columns: 1fr;
+        }
+    }

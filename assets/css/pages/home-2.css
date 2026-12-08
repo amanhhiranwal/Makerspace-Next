@@ -1,0 +1,294 @@
+@media (min-width: 992px) {
+        .schools-left {
+            position: relative;
+        }
+
+        .main-support-card {
+            position: absolute;
+            top: 120px;
+            left: -45px;
+            height: 184px;
+            width: 290px;
+            background: #F5F5F599;
+            border-radius: 16px;
+            box-shadow: 0 10px 32px rgba(50, 60, 70, 0.15);
+            backdrop-filter: blur(8px);
+            padding: 8px 8px;
+            z-index: 2;
+            opacity: 0;
+            transform: translateY(24px);
+        }
+
+        .main-support-card-wrap {
+            width: 274px;
+            padding: 12px 15px;
+            background: #F5F5F599;
+            height: 168px;
+            border-radius: 8px;
+        }
+
+        .small-info-card {
+            position: absolute;
+            right: 100px;
+            bottom: -25px;
+            background: #F5F5F599;
+            border-radius: 16px;
+            box-shadow: 0 10px 32px rgba(50, 60, 70, 0.15);
+            padding: 8px 8px;
+            font-size: 1rem;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            opacity: 0;
+            transform: translateY(24px);
+        }
+
+        .small-support-card-wrap {
+            width: 274px;
+            padding: 12px 15px;
+            background: #F5F5F599;
+            height: 18px;
+            border-radius: 8px;
+        }
+
+        .star-icon {
+            font-size: 2.2em;
+            color: #bbb;
+            margin-right: 6px;
+        }
+
+        .card-feature {
+            background: #F5F5F5;
+            border-radius: 8px;
+            margin: 0.5rem 0;
+            padding: 4px 15px;
+            font-size: 14px;
+            font-family: "Work Sans", sans-serif;
+            box-shadow: 0 10px 32px rgba(50, 60, 70, 0.15);
+        }
+
+        .small-card-feature {
+            background: #F5F5F5;
+            border-radius: 8px;
+            padding: 4px 6px;
+            font-size: 14px;
+            font-family: "Work Sans", sans-serif;
+            box-shadow: 0 10px 32px rgba(50, 60, 70, 0.15);
+        }
+    }
+
+    .learn-more-btn,
+    .schools-right .learn-more-btn {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: auto !important;
+        min-width: max-content !important;
+        max-width: fit-content !important;
+        height: 44px !important;
+        padding: 0 24px !important;
+        font-family: "Work Sans", sans-serif !important;
+        font-size: 14px !important;
+        font-weight: 600 !important;
+        line-height: 1 !important;
+        white-space: nowrap !important;
+        border-radius: 12px !important;
+        background-color: #000000 !important;
+        color: #ffffff !important;
+        text-decoration: none !important;
+        border: none !important;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12) !important;
+        transition: all 0.25s ease !important;
+    }
+
+    .learn-more-btn:hover,
+    .schools-right .learn-more-btn:hover {
+        background-color: #1a1a1a !important;
+        color: #ffffff !important;
+        transform: translateY(-1px) !important;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2) !important;
+    }
+
+    @media (max-width: 768px) {
+        .missions-tab-content {
+            height: auto !important;
+            min-height: unset !important;
+        }
+
+        .learn-more-btn,
+        .schools-right .learn-more-btn {
+            height: 40px !important;
+            padding: 0 20px !important;
+            font-size: 13px !important;
+            border-radius: 12px !important;
+        }
+    }
+
+
+    /* This is the main sidebar container */
+    .left-innovation-modules {
+        display: flex;
+        flex-direction: column;
+        /* height: 500px;  */
+        height: 520px !important;
+        position: relative;
+        z-index: 10;
+    }
+
+    .modules-list-container {
+        flex-grow: 1;
+        overflow-y: auto;
+        scrollbar-width: none;
+
+    }
+
+    .modules-list-container::-webkit-scrollbar {
+        display: none;
+    }
+
+    /* This ensures the <ul> list itself stacks vertically */
+    #modules-tab {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100% !important;
+        margin-left: 10px !important
+    }
+
+
+    /* --- Styling for Individual Modules --- */
+
+    /* Base style for all module buttons */
+    .left-innovation-modules .nav-link {
+        width: 100%;
+        text-align: left;
+        border-bottom: 4px solid transparent;
+        position: relative;
+        z-index: 1;
+        color: #333;
+        background-color: transparent;
+        margin-left: 8px;
+        margin-bottom: 8px !important;
+    }
+
+    /* --- Active Module Arrow --- */
+    .left-innovation-modules .nav-link.active {
+        background-color: #e9ecef;
+        border-radius: 8px;
+        /* border-bottom: 2px solid #022640;  */
+        background-image: none;
+        border-image: none;
+        z-index: 2;
+        padding-left: 35px;
+        background: linear-gradient(to right, #022640, #5786AB);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    /* Apply the SAME gradient to the ARROW so it matches */
+    .left-innovation-modules .nav-link.active::before {
+        content: '►';
+        position: absolute;
+        left: 4px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: linear-gradient(to right, #022640, #5786AB);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+
+    /* --- Side Timer Bar Styles --- */
+    .side-timer-container {
+        position: absolute;
+        top: 80px;
+        left: 0px;
+        width: 4px;
+        height: 90%;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        padding: 10px 0;
+        box-sizing: border-box;
+    }
+
+    /* Each of the three "track" segments */
+    .timer-segment {
+        height: 30%;
+        background-color: #e9ecef;
+        border-radius: 4px;
+        overflow: hidden;
+        position: relative;
+        transition: height 0.4s ease-in-out;
+    }
+
+    .timer-segment.active {
+        height: 60%;
+    }
+
+    .timer-progress {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 0;
+        background: linear-gradient(to top, #022640, #5786AB);
+    }
+
+    .timer-segment.active .timer-progress {
+        height: 100%;
+        transition: height 5s linear;
+    }
+
+    .timer-segment.visited .timer-progress {
+        height: 100%;
+        transition: none;
+    }
+
+
+    /* --- Scroll Arrow Button Styles --- */
+    .scroll-controls {
+        position: absolute;
+        bottom: -60px;
+        right: 30px;
+        display: flex;
+        flex-direction: row;
+        gap: 8px;
+        z-index: 100;
+    }
+
+    .scroll-btn {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background-color: #ffffff;
+        border: 1px solid #e0e0e0;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    #scroll-up-btn img {
+        transform: rotate(180deg);
+    }
+
+    .scroll-btn:hover {
+        background-color: #f5f5f5;
+        transform: translateY(-2px);
+    }
+
+    .scroll-btn svg {
+        fill: #555;
+        width: 22px;
+        height: 22px;
+    }
+
+    .scroll-btn:disabled {
+        opacity: 0.5;
+        /* cursor: not-allowed; */
+        transform: none;
+    }
