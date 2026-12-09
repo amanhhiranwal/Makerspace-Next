@@ -2,7 +2,7 @@ import { company } from "@/data/company";
 
 const [hq] = company.offices;
 const mapSrc =
-  "https://maps.google.com/maps?width=800&height=400&hl=en&q=B66%2C%20B%20Block%2C%20Sector%2065%2C%20Noida%2C%20Uttar%20Pradesh%2C%20201309&t=&z=14&ie=UTF8&iwloc=B&output=embed";
+  "https://maps.google.com/maps?width=800&height=400&hl=en&q=B89%2C%20B%20Block%2C%20Sector%2065%2C%20Noida%2C%20Uttar%20Pradesh%2C%20201309&t=&z=14&ie=UTF8&iwloc=B&output=embed";
 /** Office cards below the map, in display order. */
 const regions = ["UAE - Dubai", "India", "USA - Wyoming"].map((region) =>
   company.offices.find((o) => o.region === region),

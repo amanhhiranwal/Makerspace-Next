@@ -1,40 +1,43 @@
- window.addEventListener("scroll", function () {
-     let carousel = document.querySelector(".carousel-container");
-     let scrollTop = window.scrollY || document.documentElement.scrollTop;
-     let docHeight = document.documentElement.scrollHeight - window.innerHeight;
-     let scrolled = (scrollTop / docHeight) * 100;
+window.addEventListener("scroll", function () {
+    const carousel = document.querySelector(".carousel-container");
+    if (!carousel) return;
 
-     if (scrolled >= 5) {
-         carousel.classList.add("shrink");
-     } else if (scrolled <= 3) {
-         carousel.classList.remove("shrink");
-     }
-     // else {
-     //     carousel.classList.remove("shrink");
-     // }
- });
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const scrolled = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
 
- document.addEventListener("DOMContentLoaded", function () {
-     const carousel = document.querySelector("#makerspaceCarousel");
-     const timerBars = document.querySelectorAll(".timer-bar");
+    if (scrolled >= 5) {
+        carousel.classList.add("shrink");
+    } else if (scrolled <= 3) {
+        carousel.classList.remove("shrink");
+    }
+});
 
-     function setActive(index) {
-         timerBars.forEach((bar, i) => {
-             bar.classList.remove("active");
-             // Reset the fill immediately
-             bar.style.setProperty("--progress", "0%");
-             bar.offsetHeight; // force reflow
-             if (i === index) {
-                 bar.classList.add("active");
-             }
-         });
-     }
-     // Bootstrap carousel event (fires before the slide changes)
-     carousel.addEventListener("slide.bs.carousel", function (e) {
-         setActive(e.to);
-     });
-     setActive(0);
- });
+document.addEventListener("DOMContentLoaded", function () {
+    const carousel = document.querySelector("#makerspaceCarousel");
+    const timerBars = document.querySelectorAll(".timer-bar");
+
+    // This functionality is only required on pages with the carousel.
+    if (!carousel || !timerBars.length) return;
+
+    function setActive(index) {
+        timerBars.forEach((bar, i) => {
+            bar.classList.remove("active");
+            bar.style.setProperty("--progress", "0%");
+            bar.offsetHeight;
+
+            if (i === index) {
+                bar.classList.add("active");
+            }
+        });
+    }
+
+    carousel.addEventListener("slide.bs.carousel", function (e) {
+        setActive(e.to);
+    });
+
+    setActive(0);
+});
 
 document.addEventListener('DOMContentLoaded', () => {
 
@@ -57,11 +60,19 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    const carousel = document.getElementById('makerspaceCarousel');
-    const items = Array.from(carousel.querySelectorAll('.carousel-item'));
-    const videos = Array.from(carousel.querySelectorAll('video'));
-    const cardStack = document.querySelector('.card-stack');
-    const timerBars = Array.from(document.querySelectorAll('.carousel-timers .timer-bar'));
+const carousel = document.getElementById('makerspaceCarousel');
+
+// Initialize spotlight independently of the carousel.
+// initSpotlightGrid();
+
+if (!carousel) return;
+
+const items = Array.from(carousel.querySelectorAll('.carousel-item'));
+const videos = Array.from(carousel.querySelectorAll('video'));
+const cardStack = document.querySelector('.card-stack');
+const timerBars = Array.from(document.querySelectorAll('.carousel-timers .timer-bar'));
+
+if (!cardStack || !items.length) return;
 
 
 
@@ -390,10 +401,13 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     
-    if (!carouselEl) {
-        console.error("Carousel element #makerspaceCarousel not found!");
-        return;
-    }
+  if (!carouselEl || !cardBox || !cardStack || !cards.length) {
+    return;
+}
+
+if (typeof bootstrap === 'undefined' || !bootstrap.Carousel) {
+    return;
+}
 
     const carousel = new bootstrap.Carousel(carouselEl, {
         interval: false, 
@@ -480,16 +494,19 @@ document.addEventListener('DOMContentLoaded', function () {
      }
  };
 
- document.addEventListener("DOMContentLoaded", () => {
-     const sections = document.querySelectorAll(".section-head-wrapper");
-     let index = 0;
+document.addEventListener("DOMContentLoaded", () => {
+    const sections = document.querySelectorAll(".section-head-wrapper");
 
-     setInterval(() => {
-         sections[index].classList.remove("active");
-         index = (index + 1) % sections.length;
-         sections[index].classList.add("active");
-     }, 5000);
- });
+    if (!sections.length) return;
+
+    let index = 0;
+
+    setInterval(() => {
+        sections[index].classList.remove("active");
+        index = (index + 1) % sections.length;
+        sections[index].classList.add("active");
+    }, 5000);
+});
 
  document.addEventListener("DOMContentLoaded", function () {
      const tabs = document.querySelectorAll(".masters-tab");
@@ -505,8 +522,12 @@ document.addEventListener('DOMContentLoaded', function () {
              tabContents.forEach(tc => tc.classList.remove("active"));
 
              tab.classList.add("active");
-             const activeContent = document.querySelector(targetId);
-             activeContent.classList.add("active");
+            if (!targetId || !targetId.startsWith('#')) return;
+
+const activeContent = document.querySelector(targetId);
+if (!activeContent) return;
+
+activeContent.classList.add("active");
 
              document.querySelectorAll(
                  ".animated-card.show, .animated-card.fade-right, .animated-card.fade-up"
@@ -541,10 +562,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const scrollUpBtn = document.getElementById('scroll-up-btn');
     const scrollDownBtn = document.getElementById('scroll-down-btn');
 
-    if (!modulesTab || !scrollContainer || !timerSegments || !scrollUpBtn || !scrollDownBtn) {
-        console.error('Sidebar script failed: A required HTML element was not found.');
-        return;
-    }
+   if (
+    !modulesTab ||
+    !scrollContainer ||
+    !scrollUpBtn ||
+    !scrollDownBtn ||
+    !timerSegments.length
+) {
+    return;
+}
 
     const tabTriggers = modulesTab.querySelectorAll('[data-bs-toggle="pill"], [data-bs-toggle="tab"]');
     if (!tabTriggers.length) return;
@@ -725,15 +751,19 @@ document.addEventListener("DOMContentLoaded", function () {
              accordions.forEach(tab => tab.classList.remove('active'));
              
              const target = btn.getAttribute('data-faq-tab');
-             document.getElementById(target).classList.add('active');
+const targetElement = target ? document.getElementById(target) : null;
+
+if (targetElement) {
+    targetElement.classList.add('active');
+}
          });
      });
 
      // Accordion toggle
      document.querySelectorAll('.faq-question').forEach(q => {
          q.addEventListener('click', function () {
-             const item = q.parentElement;
-             // Close all other open items in the same accordion group
+const item = q.parentElement;
+if (!item || !item.parentElement) return;             // Close all other open items in the same accordion group
              item.parentElement.querySelectorAll('.faq-item.open').forEach(openItem => {
                  if (openItem !== item) openItem.classList.remove('open');
              });
@@ -749,6 +779,9 @@ document.addEventListener("DOMContentLoaded", function () {
     const contents = document.querySelectorAll(".slide-content-mobile");
     const nextBtn = document.getElementById("next-btn");
     const prevBtn = document.getElementById("prev-btn");
+    if (!images.length || !contents.length || !nextBtn || !prevBtn) {
+    return;
+}
 
     let currentIndex = 0;
 
