@@ -1,10 +1,16 @@
     document.addEventListener('DOMContentLoaded', () => {
-        const cards = document.querySelectorAll('.col-md-3');
-        const modal = document.querySelector('#cardModal');
-        const modalTitle = modal.querySelector('#modal-title');
-        const modalDescription = modal.querySelector('#modal-description');
-        const closeBtn = modal.querySelector('.modal-close');
+     const cards = document.querySelectorAll('.col-md-3');
+const modal = document.querySelector('#cardModal');
 
+// This script only runs on pages containing the card modal.
+if (!modal) return;
+
+const modalTitle = modal.querySelector('#modal-title');
+const modalDescription = modal.querySelector('#modal-description');
+const closeBtn = modal.querySelector('.modal-close');
+// const modalCards = modal.querySelector('.modal-cards');
+
+if (!modalTitle || !modalDescription || !closeBtn || !modalCards) return;
         const cardData = {
             "Hands-On Learning": {
                 title: "Hands-On Learning",

@@ -57,6 +57,9 @@
       const mainImage = document.getElementById('main-image');
       const contentTitle = document.getElementById('content-title');
       const contentDescription = document.getElementById('content-description');
+      if (!mainImage || !contentTitle || !contentDescription || !contentTextColumn) {
+    return;
+}
       const contentTextColumn = document.querySelector('.content-text-column'); // Target the text container
 
       let currentIndex = 0;
@@ -220,8 +223,15 @@
 
 
       function updateExperienceContent(key) {
-          const data = window.experienceSectionData.find(item => item.key === key);
-          if (!data) return;
+          const data = (window.experienceSectionData || []).find(item => item.key === key);
+
+if (
+    !data ||
+    !imageElement ||
+    !titleElement ||
+    !descElement ||
+    !tabContainer
+) return;
           imageElement.classList.add("fade-out");
           titleElement.classList.add("fade-out");
           descElement.classList.add("fade-out");

@@ -66,19 +66,29 @@ export default function LegacyScripts({ scripts }) {
         window.addEventListener = winAdd;
       }
 
-      const run = (target, type, fn) => {
-        try {
-          typeof fn === "function" ? fn.call(target, new Event(type)) : fn.handleEvent(new Event(type));
-        } catch (err) {
-          // Surface it as an uncaught error, as the browser would, without
-          // stopping the remaining handlers.
-          if (typeof window.reportError === "function") window.reportError(err);
-          else
-            setTimeout(() => {
-              throw err;
-            });
-        }
-      };
+     const run = (target, type, fn) => {
+  try {
+    if (typeof fn === "function") {
+      fn.call(target, new Event(type));
+    } else if (fn && typeof fn.handleEvent === "function") {
+      fn.handleEvent(new Event(type));
+    }
+  } catch (err) {
+    console.error("Legacy script event handler failed:", {
+      event: type,
+      handler: fn,
+      error: err,
+    });
+
+    if (typeof window.reportError === "function") {
+      window.reportError(err);
+    } else {
+      setTimeout(() => {
+        throw err;
+      });
+    }
+  }
+};
       queued.filter(([, t]) => t === "DOMContentLoaded").forEach((q) => run(...q));
       if (alreadyLoaded) {
         queued.filter(([, t]) => t === "load").forEach((q) => run(...q));

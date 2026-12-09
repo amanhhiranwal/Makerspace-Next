@@ -1,45 +1,69 @@
-  document.addEventListener("DOMContentLoaded", () => {
-      const headerHeight = document.querySelector(".top-strip").offsetHeight +
-          document.querySelector(".navbar").offsetHeight;
-      document.querySelector(".hero-section").style.marginTop = headerHeight + "px";
-  });
 
-  const slides = document.querySelectorAll(".vision-slide:not(.outro-slide)"); // real slides
-  const outroSlide = document.querySelector(".outro-slide"); // single outro container
-  const outroText = outroSlide.querySelector("h3");
+document.addEventListener("DOMContentLoaded", () => {
+    const topStrip = document.querySelector(".top-strip");
+    const navbar = document.querySelector(".navbar");
+    const heroSection = document.querySelector(".hero-section");
 
-  // Outro messages for each slide
-  const outroMessages = [
-      "Curiosity",
-      "Innovation",
-      "Learning"
-  ];
+    if (topStrip && navbar && heroSection) {
+        const headerHeight = topStrip.offsetHeight + navbar.offsetHeight;
+        heroSection.style.marginTop = headerHeight + "px";
+    }
 
-  let currentIndex = 0;
+    const slides = document.querySelectorAll(".vision-slide:not(.outro-slide)");
+    const outroSlide = document.querySelector(".outro-slide");
+    const outroText = outroSlide?.querySelector("h3");
 
-  function showSlide(index) {
-      slides.forEach((slide, i) => slide.classList.remove("active"));
-      outroSlide.classList.remove("active"); // hide outro
-      slides[index].classList.add("active");
-  }
+    const outroMessages = [
+        "Curiosity",
+        "Innovation",
+        "Learning"
+    ];
 
-  function showOutro(index) {
-      slides.forEach(slide => slide.classList.remove("active")); // hide slide
-      outroText.textContent = outroMessages[index];
-      outroSlide.classList.add("active"); // show outro
-  }
+    let currentIndex = 0;
 
-  function nextSlide() {
-      showOutro(currentIndex); // show outro for current slide
-      setTimeout(() => {
-          currentIndex = (currentIndex + 1) % slides.length;
-          showSlide(currentIndex);
-      }, 1000); // outro duration = 1s
-  }
+    function showSlide(index) {
+        if (!slides.length || !slides[index]) return;
 
-  // Start with first slide
-  showSlide(currentIndex);
-  setInterval(nextSlide, 4000); // total interval = 3s slide + 1s outro
+        slides.forEach(slide => slide.classList.remove("active"));
+
+        if (outroSlide) {
+            outroSlide.classList.remove("active");
+        }
+
+        slides[index].classList.add("active");
+    }
+
+    function showOutro(index) {
+        slides.forEach(slide => slide.classList.remove("active"));
+
+        if (!outroSlide || !outroText) return;
+
+        outroText.textContent = outroMessages[index % outroMessages.length];
+        outroSlide.classList.add("active");
+    }
+
+    function nextSlide() {
+        if (!slides.length) return;
+
+        if (outroSlide && outroText) {
+            showOutro(currentIndex);
+
+            setTimeout(() => {
+                currentIndex = (currentIndex + 1) % slides.length;
+                showSlide(currentIndex);
+            }, 1000);
+        } else {
+            currentIndex = (currentIndex + 1) % slides.length;
+            showSlide(currentIndex);
+        }
+    }
+
+    if (slides.length) {
+        showSlide(currentIndex);
+        setInterval(nextSlide, 4000);
+    }
+});
+ // total interval = 3s slide + 1s outro
 
 
 
