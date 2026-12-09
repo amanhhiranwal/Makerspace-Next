@@ -24,9 +24,11 @@
  
 
 const slides = document.querySelectorAll(".vision-slide:not(.outro-slide)"); // real slides
-const outroSlide = document.querySelector(".outro-slide");                     // single outro container
-// const outroText = outroSlide.querySelector("h3");    
-const outroText = outroSlide ? outroSlide.querySelector("h3") : null;                          
+// const outroSlide = document.querySelector(".outro-slide");                     // single outro container
+// // const outroText = outroSlide.querySelector("h3");    
+// const outroText = outroSlide ? outroSlide.querySelector("h3") : null;            
+const outroSlide = document.querySelector(".outro-slide");
+const outroText = outroSlide?.querySelector("h3") || null;              
 
 // Outro messages for each slide
 const outroMessages = [
@@ -44,6 +46,8 @@ function showSlide(index) {
 }
 
 function showOutro(index) {
+        if (!outroSlide || !outroText) return;
+
   slides.forEach(slide => slide.classList.remove("active")); // hide slide
   outroText.textContent = outroMessages[index];
   outroSlide.classList.add("active");  // show outro
@@ -393,7 +397,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // interdisciplinary module for all tabs
 document.addEventListener('DOMContentLoaded', function () {
-    const tabContainer = document.getElementById('pills-tab');
+     tabContainer = document.getElementById('pills-tab');
     const scroller = document.querySelector('.module-tabs'); 
     if (!tabContainer || !scroller) return;
 

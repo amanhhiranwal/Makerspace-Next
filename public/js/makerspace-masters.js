@@ -9,11 +9,11 @@
   const outroText = outroSlide.querySelector("h3");
 
   // Outro messages for each slide
-//   const outroMessages = [
-//       "Curiosity",
-//       "Innovation",
-//       "Learning"
-//   ];
+  const outroMessages = [
+      "Curiosity",
+      "Innovation",
+      "Learning"
+  ];
 
   let currentIndex = 0;
 
