@@ -21,9 +21,9 @@ export default function ExperienceCards({ title, subtitle, items = experiences }
           <div className="news-section-wrapper blog-card-wrapper">
             <ExperienceModal item={selected} />
             <link rel="stylesheet" href={asset("css/sections/experience-modal.css")} />
-            <div className="row g-4 px-5">
+            <div className="row g-4 px-5 ">
               {items.map((item) => (
-                <div className="col-md-4 p-1" key={item.title}>
+                <div className="col-md-4 p-1 pt-2" key={item.title}>
                   <div className="card blogs-cards">
                     <div
                       className="card-inner"
@@ -34,8 +34,8 @@ export default function ExperienceCards({ title, subtitle, items = experiences }
                       <div className="card-visual">
                         <img src={item.image} className="card-img-top" alt={item.title} />
                       </div>
-                      <div className="card-body blog-text">
-                        <h3 className="card-title">{item.title}</h3>
+                      <div className="card-body mt-3 blog-text">
+                        <h4 className="card-title ">{item.title}</h4>
                         <p className="card-desc">{item.description}</p>
                       </div>
                     </div>
