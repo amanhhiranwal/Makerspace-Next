@@ -1,5 +1,12 @@
-    document.addEventListener("DOMContentLoaded", () => {
-        const headerHeight = document.querySelector(".top-strip").offsetHeight +
-            document.querySelector(".navbar").offsetHeight;
-        document.querySelector(".hero-section").style.marginTop = headerHeight + "px";
-    });
+document.addEventListener("DOMContentLoaded", () => {
+    const topStrip = document.querySelector(".top-strip");
+    const navbar = document.querySelector(".navbar");
+    const heroSection = document.querySelector(".hero-section");
+
+    if (!topStrip || !navbar || !heroSection) {
+        return;
+    }
+
+    const headerHeight = topStrip.offsetHeight + navbar.offsetHeight;
+    heroSection.style.marginTop = headerHeight + "px";
+});
