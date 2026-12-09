@@ -145,7 +145,7 @@ export default function PrivacyPageWrapper() {
                 <h5>Our Offices</h5>
                 <p className="policy-p mb-2">
                   <strong>Makerspace Masters India Pvt Ltd</strong>
-                  <br /> B66, Sector 65, Noida, Uttar Pradesh 201301 - INDIA
+                  <br /> B89, Sector 65, Noida, Uttar Pradesh 201301 - INDIA
                 </p>
                 <p className="policy-p mb-2">
                   <strong>Makerspace Masters LLC</strong>
@@ -612,7 +612,7 @@ export default function PrivacyPageWrapper() {
                 <h6 className="text-dark mt-3 mb-1 font-primary fw-semibold">India Office</h6>
                 <p className="policy-p mb-2">
                   Makerspace Masters India Pvt Ltd
-                  <br /> B66, Sector 65, Noida, Uttar Pradesh 201301 - INDIA
+                  <br /> B89, Sector 65, Noida, Uttar Pradesh 201301 - INDIA
                 </p>
                 <h6 className="text-dark mt-3 mb-1 font-primary fw-semibold">USA Office</h6>
                 <p className="policy-p mb-2">

@@ -13,7 +13,7 @@ export const company = {
     {
       name: "Makerspace Masters India Pvt Ltd",
       region: "India",
-      address: "B66, Sector 65, Noida, Uttar Pradesh 201301 – INDIA",
+      address: "B89, Sector 65, Noida, Uttar Pradesh 201301 – INDIA",
     },
     {
       name: "Makerspace Masters LLC",
