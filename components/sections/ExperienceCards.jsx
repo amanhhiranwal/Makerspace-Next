@@ -35,8 +35,8 @@ export default function ExperienceCards({ title, subtitle, items = experiences }
                         <img src={item.image} className="card-img-top" alt={item.title} />
                       </div>
                       <div className="card-body mt-3 blog-text">
-                        <h4 className="card-title ">{item.title}</h4>
-                        <p className="card-desc">{item.description}</p>
+                        <h4 className="card-title fs-5">{item.title}</h4>
+                        <p className="card-desc text-truncate-3">{item.description}</p>
                       </div>
                     </div>
                     <div className="text-end arrow-fixed">

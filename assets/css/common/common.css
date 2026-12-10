@@ -993,6 +993,22 @@ input:focus::placeholder {
        background-clip: text;
        color: transparent;
    }
+.text-truncate-3 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+  padding: 0;
+  white-space: normal;
+  overflow-wrap: anywhere; /* long words can't break the last line */
+}
+
+.text-truncate-3 > *,
+.text-truncate-3 p,
+.text-truncate-3 br {
+  display: inline;
+}
 @media screen and (max-width: 1366px) {
     .global-cards {
         right: -2% !important;
