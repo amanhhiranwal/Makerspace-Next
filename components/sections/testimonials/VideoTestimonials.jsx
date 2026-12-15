@@ -7,7 +7,7 @@ import { videoTestimonials } from "@/data/testimonials";
  */
 export default function VideoTestimonials({ testimonials = videoTestimonials }) {
   return (
-    <section className="testimonials-section container p-0 d-flex justify-content-center">
+    <section className="testimonials-section container-fluid p-0 d-flex justify-content-center  navbar-alignment">
       <div className="rounded-4 col-12">
         <div className="misson-wrapper section-wrapper">
           <div className="section-headings mb-4">

@@ -9,10 +9,10 @@ export default function BlogCardGrid({
   posts = blogPosts,
 }) {
   return (
-    <div className="container-fluid">
+    <div className="">
       <SectionHeading className="text-center mb-5" title={title} subtitle={subtitle} />
       <div className="news-section-wrapper blog-card-wrapper">
-        <div className="row col-md-10 col-sm-12 g-4">
+        <div className="row col-md-12 col-sm-12 g-4">
           {posts.map((post) => (
             <div className="col-6 col-md-3 p-1" key={post.slug}>
               <BlogCard post={post} />

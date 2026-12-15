@@ -1,7 +1,7 @@
 /** "Build Your Makerspace" call to action above the footer; the button opens the enquiry modal. */
 export default function ContactCta() {
   return (
-    <section className="contact-section container py-5 p-0" id="contact-section">
+    <section className="contact-section container navbar-alignment py-5 p-0" id="contact-section">
       <div className="contact-wrapper section-headings col-12 mx-auto">
         <div className="text-center contact-text mb-4">
           <h2 className="montserrat">Build Your Makerspace</h2>

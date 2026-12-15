@@ -1,0 +1,21 @@
+
+{
+  "watch": [
+    "app",
+    "pages",
+    "components",
+    "assets",
+    "public",
+    "scripts",
+    "next.config.mjs"
+  ],
+  "ext": "js,jsx,mjs,cjs,css,scss,sass,json,html,svg",
+  "ignore": [
+    "node_modules",
+    ".next",
+    ".git",
+    "public/build"
+  ],
+  "delay": "700",
+  "exec": "npm run assets && npx next dev --webpack"
+}

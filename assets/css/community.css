@@ -1172,6 +1172,15 @@
     .slide-wrapper {
         padding: 0rem 3rem;
     }
+      .swiper-slide {
+       text-align: center;
+       font-size: 18px;
+       display: flex;
+       justify-content: center;
+       align-items: center;
+       margin-right: 15px !important;
+   }
+
 
     .swiper-slide p {
         font-family: "montserrat", sans-serif;

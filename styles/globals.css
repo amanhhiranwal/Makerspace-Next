@@ -10,14 +10,33 @@
  *   could never override them. Once a page no longer uses Bootstrap, this can
  *   become a plain `@import "tailwindcss" prefix(tw);`.
  */
-@import "tailwindcss/theme.css" layer(theme) prefix(tw);
-@import "tailwindcss/utilities.css" prefix(tw);
-
-@source "../components";
-@source "../pages";
 
 @theme {
   --font-montserrat: "Montserrat", sans-serif;
   --font-work-sans: "Work Sans", sans-serif;
   --color-brand-navy: #022640;
+
+
+
+    /* Neutral */
+  --color-neutral-0: #ffffff;
+  --color-neutral-100: #f5f5f5;
+  --color-neutral-200: #bdbdbd;
+  --color-neutral-300: #848484;
+  --color-neutral-400: #4c4c4c;
+  --color-neutral-500: #131313;
+  --color-neutral-alpha-5b: rgb(19 19 19 / 0.05);
+  --color-neutral-alpha-10b: rgb(19 19 19 / 0.1);
+  --color-neutral-alpha-20b: rgb(19 19 19 / 0.2);
+  --color-neutral-alpha-50b: rgb(19 19 19 / 0.5);
+  --color-neutral-alpha-5w: rgb(245 245 245 / 0.05);
+  --color-neutral-alpha-20w: rgb(245 245 245 / 0.2);
+  --color-neutral-alpha-40w: rgb(245 245 245 / 0.4);
+  --color-neutral-alpha-60w: rgb(245 245 245 / 0.6);
+}
+
+.navbar-alignment {
+    width: 83.333333%;
+    margin-left: auto;
+    margin-right: auto;
 }

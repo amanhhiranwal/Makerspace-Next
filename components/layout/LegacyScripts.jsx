@@ -79,6 +79,7 @@ export default function LegacyScripts({ scripts }) {
       handler: fn,
       error: err,
     });
+    
 
     if (typeof window.reportError === "function") {
       window.reportError(err);

@@ -24,7 +24,7 @@ export default function PricingPlans({
 }) {
   const s = SPACING[spacing];
   return (
-    <section className="pricing-section content-section">
+    <section className="pricing-section content-section ">
       <div className="p-0">
         <div className="misson-wrapper section-wrapper">
           <SectionHeading
@@ -36,7 +36,7 @@ export default function PricingPlans({
             subtitleClassName="main-subtitle"
           />
         </div>
-        <div className="container">
+        <div className=" navbar-alignment">
           <div className="row justify-content-center gy-4">
             {plans.map((plan, i) => (
               <div key={plan.name} className="col-12 col-md-6 col-lg-4">

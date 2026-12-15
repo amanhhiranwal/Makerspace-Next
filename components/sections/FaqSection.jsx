@@ -19,7 +19,7 @@ export default function FaqSection({
   columnClassName = "col-10",
 }) {
   return (
-    <section className={cx("faq-section container-fluid row bg-white", className)}>
+    <section className={cx("faq-section container-fluid row bg-white ", className)}>
       <SectionHeading
         title={title}
         subtitle={subtitle}
@@ -27,9 +27,9 @@ export default function FaqSection({
         titleClassName="montserrat text-center"
         subtitleClassName="montserrat text-center"
       />
-      <div className={cx(columnClassName, "p-0")}>
+      <div className={cx(" navbar-alignment",columnClassName, "p-0")}>
         {showTabs && (
-          <div className="d-flex justify-content-center mb-4 flex-wrap gap-2">
+          <div className="d-flex justify-content-center mb-4 flex-wrap gap-2 ">
             {tabs.map((tab, i) => (
               <button
                 key={tab.id}

@@ -351,8 +351,6 @@ export const scripts = {
     { src: asset("legacy/blog/01-head.js") },
     { src: asset("legacy/franchise/01-head.js") },
     { src: asset("legacy/franchise/02-head.js") },
-    { src: asset("legacy/franchise/03-head.js") },
-    { src: asset("legacy/franchise/04-head.js") },
     { src: asset("legacy/franchise/05-head.js") },
     { src: asset("legacy/franchise/06-head.js") },
     { src: asset("legacy/franchise/07-head.js") },

@@ -482,8 +482,11 @@ body {
     height: 22px;
     transition: transform 0.3s ease;
 }
+.module-detail-card {
+    position: relative ;
+}
 
-.plus-icon {
+.module-detail-card .plus-icon {
     position: absolute;
     bottom: -10px;
     right: -15px;
@@ -495,36 +498,38 @@ body {
     justify-content: center;
     align-items: center;
     cursor: pointer;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
-    transition: transform 0.2s;
+    transform: rotate(0deg);
+    transition: transform 0.2s ease;
+    transform-origin: center;
+    backface-visibility: hidden;
 }
 
-.plus-icon::before,
-.plus-icon::after {
+/* Plus icon changes to X when the card is hovered */
+.module-detail-card:hover .plus-icon {
+    transform: rotate(-45deg);
+}
+
+.module-detail-card .plus-icon::before,
+.module-detail-card .plus-icon::after {
     content: "";
     position: absolute;
     background: white;
-    transition: transform 0.2s;
 }
 
-.plus-icon::before {
+.module-detail-card .plus-icon::before {
     width: 18px;
     height: 2.2px;
 }
 
-.plus-icon::after {
+.module-detail-card .plus-icon::after {
     width: 2.2px;
     height: 18px;
-}
-
-.module-detail-card:hover .plus-icon {
-    transform: rotate(-45deg);
 }
 
 .custom-dropdown {
     position: relative;
     width: 100%;
-    font-family: "Work Sans", sans-serif;
+    /* font-family: "Work Sans", sans-serif; */
 }
 
 /* button */

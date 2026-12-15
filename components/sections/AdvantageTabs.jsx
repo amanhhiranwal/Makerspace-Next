@@ -20,9 +20,9 @@ export default function AdvantageTabs({
   imageClassName = "col-12 col-md-8",
 }) {
   return (
-    <section id="makerspaceAdvantage" className="advantage-section content-section">
-      <div className="interactive-container col-10 p-0">
-        <div className="misson-wrapper section-wrapper">
+    <section id="makerspaceAdvantage" className="advantage-section content-section ">
+      <div className="interactive-container col-10 p-0 navbar-alignment">
+        <div className="misson-wrapper section-wrapper ">
           <SectionHeading
             id={headingId}
             title={title}

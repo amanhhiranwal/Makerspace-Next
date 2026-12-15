@@ -12,11 +12,11 @@ export default function SoftwareSection({
   return (
     <section className="industry-section content-section">
       <div className="col-10 p-0">
-        <div className="misson-wrapper section-wrapper">
+        <div className="misson-wrapper section-wrapper ">
           <SectionHeading title={title} subtitle={subtitle} inner={inner} className="text-center" />
         </div>
         <div className="software-grid d-flex">
-          <div className="col-12 px-3">
+          <div className="col-12 px-0">
             {rows.map((row, i) => (
               <div key={i} className={cx("row g-4", i < rows.length - 1 && "mb-4")}>
                 {row.map((cat) => (

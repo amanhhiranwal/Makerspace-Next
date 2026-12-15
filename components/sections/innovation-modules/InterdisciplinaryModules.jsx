@@ -27,7 +27,7 @@ function rows(items, size) {
  */
 export default function InterdisciplinaryModules({ tabs = mastersModules }) {
   return (
-    <section className="interdisciplinary-module content-section">
+    <section className="interdisciplinary-module navbar-alignment content-section ">
       <div className="col-10 p-0">
         <div className="misson-wrapper section-wrapper mt-4">
           <SectionHeading

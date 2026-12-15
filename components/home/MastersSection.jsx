@@ -1,7 +1,8 @@
 export default function MastersSection() {
   return (
     <section className="masters-section one-mission-section bg-white">
-      <div className="misson-wrapper section-wrapper">
+      {/* <div className="misson-wrapper section-wrapper"> */}
+      <div className="navbar-alignment misson-wrapper section-wrapper">
         <div className="section-headings">
           {/* <h2 class="montserrat text-center">One Mission. Four Ways to Build It.</h2> */}
           <h2 className="montserrat text-center">One Mission. Three Ways to Build It.</h2>
@@ -10,9 +11,9 @@ export default function MastersSection() {
           </p>
         </div>
       </div>
-      <div className="container-fluid">
-        <div className="row masters-tabs col-11 g-4 mx-auto">
-          <div className="col-12 col-md-4 px-2 px-md-3 pb-3 pb-md-0">
+      <div className="">
+  <div className="row navbar-alignment masters-tabs g-4">
+          <div className="col-10 col-md-4 px-2 px-md-3 pb-3 pb-md-0">
             <a
               href="#content1"
               className="masters-tab is-pink active"
@@ -111,7 +112,7 @@ export default function MastersSection() {
         </div>
       </div>
       {/* Tab Contents */}
-      <div className="tab-contents container my-5">
+      <div className="tab-contents col-10 mx-auto my-5">
         {/* Content 1 */}
         <div id="content1" className="bottom-tab-content active container">
           <div className="row align-items-center missions-tab-content">

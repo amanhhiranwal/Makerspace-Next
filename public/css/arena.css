@@ -115,15 +115,16 @@
     min-height: 34rem;
 }
 
-#modules-tabContent {
-    padding: 0.5rem 0rem 0rem 0rem;
-}
+  #modules-tabContent {
+       padding: 0rem;
+   }
 
 .module-card {
     background: #e9e9e9aa;
     border-radius: 24px;
     margin: 1rem 0rem;
     width: 100%;
+   
 }
 
 .module-detail-card {
@@ -136,8 +137,10 @@
         transform 0.3s ease,
         box-shadow 0.3s ease;
     cursor: pointer;
+   
     overflow: visible !important;
 }
+
 
 .module-detail-card img {
     border-radius: 20px;
@@ -173,7 +176,18 @@
     transform: scaleX(0.95) scaleY(0.96);
     box-shadow: inset 0 6px 15px rgba(189, 188, 188, 0.2);
 }
+/* .module-detail-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
 
+.module-detail-card:hover {
+    transform: scaleX(0.95) scaleY(0.96);
+    box-shadow: inset 0 6px 15px rgba(189, 188, 188, 0.2);
+}
+
+.module-detail-card:hover .plus-icon {
+    transform: rotate(-45deg);
+} */
 /* responsive for ths */
 
 @media (max-width: 768px) {
