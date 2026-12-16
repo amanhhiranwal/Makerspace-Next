@@ -217,7 +217,7 @@
     color: #555 !important;
 }
 
-@media only screen and (min-width: 992px) and (max-width: 1367px) {
+/* @media only screen and (min-width: 992px) and (max-width: 1367px) {
 
     .navbar-left,
     .navbar-right {
@@ -227,7 +227,7 @@
     .navbar-right {
         margin-right: -2rem;
     }
-}
+} */
 
 @media only screen and (min-width: 1200px) and (max-width: 1400px) {
 
@@ -266,14 +266,14 @@
 
 @media (max-width: 768px) {
 
-        .navbar-right,
+        /* .navbar-right,
         .navbar-left {
             display: none !important;
-        }
+        } */
 
-        .ms-logo {
+        /* .ms-logo {
             height: 36px;
-        }
+        } */
 
         .hanging-diya {
             height: 52px;
@@ -287,13 +287,13 @@
             right: 12px;
         }
 
-        .burger-menu {
+        /* .burger-menu {
             display: block !important;
             border: none;
             position: absolute;
             left: -20px;
             top: -22px;
-        }
+        } */
 
         #closeSidebarBtn {
             font-size: 1.3rem;
@@ -625,3 +625,89 @@
             }
         }
     }
+
+    /* =========================================
+   RESPONSIVE NAVBAR
+========================================= */
+
+/* Tablet landscape and desktop */
+@media (min-width: 1024px) {
+    .navbar-glass > .col-10 {
+        width: 83.333333%;
+        max-width: 83.333333%;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .navbar-left,
+    .navbar-right {
+        display: flex !important;
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    .burger-menu {
+        display: none !important;
+    }
+}
+
+/* Tablet portrait and mobile */
+@media (max-width: 1023px) {
+    .navbar-glass {
+        top: 40px;
+    }
+
+    .navbar-glass > .col-10 {
+        width: calc(100% - 48px);
+        max-width: none;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .navbar-left,
+    .navbar-right {
+        display: none !important;
+    }
+
+    .navbar-logo {
+        left: 50%;
+    }
+
+    .ms-logo {
+        height: 40px;
+        width: auto;
+        max-width: 65vw;
+    }
+
+    .burger-menu {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        top: auto;
+        left: auto;
+        padding: 8px;
+        border: none;
+        background: transparent;
+        z-index: 2;
+    }
+
+    .navbar {
+        height: 72px;
+    }
+}
+
+/* Small mobile */
+@media (max-width: 425px) {
+    .navbar-glass > .col-10 {
+        width: calc(100% - 36px);
+    }
+
+    .ms-logo {
+        height: 34px;
+    }
+
+    .burger-menu {
+        padding: 6px;
+    }
+}
