@@ -1721,14 +1721,20 @@
        /* border-color: #222; */
    }
 
-   .faq-accordion {
-       display: none;
-       margin: 0 auto;
-   }
+.faq-tab-content,
+.faq-accordion {
+    width: 100%;
+    box-sizing: border-box;
+}
 
-   .faq-accordion.active {
-       display: block;
-   }
+.faq-accordion {
+    display: none;
+    margin: 0;
+}
+
+.faq-accordion.active {
+    display: block;
+}
 
    .faq-item {
        border-radius: 24px;

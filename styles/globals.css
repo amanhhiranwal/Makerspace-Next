@@ -37,6 +37,27 @@
 
 .navbar-alignment {
     width: 83.333333%;
+    max-width: 83.333333%;
     margin-left: auto;
     margin-right: auto;
+
+    /* Match Bootstrap col-10 horizontal gutters */
+    padding-left: 12px;
+    padding-right: 12px;
+
+    box-sizing: border-box;
+}
+@media (max-width: 991.98px) {
+    .navbar-alignment {
+        width: 91.666667%;
+        max-width: 91.666667%;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .navbar-alignment {
+        width: 100%;
+        max-width: 100%;
+        padding-inline: 16px;
+    }
 }

@@ -16,7 +16,7 @@ const preventDefault = (event) => event.preventDefault();
 export default function Navbar() {
   return (
     <nav className="navbar navbar-expand-lg fixed-top navbar-glass justify-content-center">
-      <div className="col-10 d-flex align-items-center justify-content-between position-relative">
+      <div className="navbar-alignment d-flex align-items-center justify-content-between position-relative">
         <div className="navbar-left d-flex gap-4">
           <MenuLink
             id="mega-menu-trigger"

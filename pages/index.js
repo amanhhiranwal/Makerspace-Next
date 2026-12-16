@@ -29,7 +29,6 @@ export default function HomePage({ clientLogos }) {
       scripts={scripts}
     >
       <PageTitle />
-      {/* Add spacing if navbar is fixed */}
       <CarouselContainer />
       <StatsSection />
       <MastersSection />
@@ -45,7 +44,7 @@ export default function HomePage({ clientLogos }) {
       {mainStyles[0]}
       <ClientsSection clientLogos={clientLogos} />
       {/* FAQ Section */}
-      <FaqSection tabs={homeFaqs} columnClassName="col-9" />
+      <FaqSection tabs={homeFaqs} columnClassName="col-10" />
       {mainStyles[1]}
       {mainStyles[2]}
       {/* Initialize Swiper */}

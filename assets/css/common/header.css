@@ -286,14 +286,21 @@
             right: 12px;
         }
 
-        .burger-menu {
-            display: block !important;
-            border: none;
-            position: absolute;
-            left: -20px;
-            top: -22px;
-        }
+       .burger-menu {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: none;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+}
 
+.burger-menu img {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+}
         #closeSidebarBtn {
             font-size: 1.3rem;
         }
@@ -624,3 +631,20 @@
             }
         }
     }
+    .ms-logo {
+    width: 294px;
+    max-width: 100%;
+    height: auto;
+}
+
+@media (max-width: 767px) {
+    .ms-logo {
+        width: 190px;
+    }
+}
+
+@media (max-width: 425px) {
+    .ms-logo {
+        width: 155px;
+    }
+}
