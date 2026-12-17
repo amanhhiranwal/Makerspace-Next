@@ -30,7 +30,7 @@ export default function StatsSection() {
             <p>Institutions onboarded</p>
           </div>
         </div>
-        <div className="changing-sections text-center">
+        <div className="navbar-alignment changing-sections text-center">
           <div className="section-head-wrapper active">
             <div className="section-head">
               <h2 className="montserrat">Design Creates Impact</h2>

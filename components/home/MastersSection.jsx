@@ -12,104 +12,73 @@ export default function MastersSection() {
         </div>
       </div>
       <div className="">
-  <div className="row navbar-alignment masters-tabs g-4">
-          <div className="col-10 col-md-4 px-2 px-md-3 pb-3 pb-md-0">
-            <a
-              href="#content1"
-              className="masters-tab is-pink active"
-              data-bs-toggle="tab"
-              role="tab"
-              aria-controls="content1"
-              aria-selected="true"
-            >
-              <div>
-                <div className="masters-tab-title montserrat">Makerspace Masters</div>
-                <div className="masters-tab-sub worksans">For Schools</div>
-              </div>
-              <span className="tab-arrow">
-                <svg viewBox="0 0 24 24" className="arrow-ico">
-                  <path
-                    d="M7 17L17 7M9 7h8v8"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </span>
-            </a>
-          </div>
-          <div className="col-12 col-md-4 px-2 px-md-3 pb-3 pb-md-0">
-            <a
-              href="#content2"
-              className="masters-tab is-green"
-              data-bs-toggle="tab"
-              role="tab"
-              aria-controls="content2"
-              aria-selected="false"
-            >
-              <div>
-                <div className="masters-tab-title montserrat">Masters X</div>
-                <div className="masters-tab-sub worksans">{"For Colleges & Institutions"}</div>
-              </div>
-              <span className="tab-arrow">
-                <svg viewBox="0 0 24 24" className="arrow-ico">
-                  <path
-                    d="M7 17L17 7M9 7h8v8"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </span>
-            </a>
-          </div>
-          <div className="col-12 col-md-4 px-2 px-md-3 pb-3 pb-md-0">
-            <a
-              href="#content3"
-              className="masters-tab is-blue"
-              data-bs-toggle="tab"
-              role="tab"
-              aria-controls="content3"
-              aria-selected="false"
-            >
-              <div>
-                <div className="masters-tab-title montserrat">Masters +</div>
-                <div className="masters-tab-sub worksans">{"For Partners & Franchisees"}</div>
-              </div>
-              <span className="tab-arrow">
-                <svg viewBox="0 0 24 24" className="arrow-ico">
-                  <path
-                    d="M7 17L17 7M9 7h8v8"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </span>
-            </a>
-          </div>
-          {/* <div class="col-6 col-md-3 px-3">
-                <a href="#content4" class="masters-tab is-grey" data-bs-toggle="tab" role="tab"
-                    aria-controls="content4" aria-selected="false">
-                    <div>
-                        <div class="masters-tab-title montserrat">Masters Community</div>
-                        <div class="masters-tab-sub worksans">For Educators & Learners</div>
-                    </div>
-                    <span class="tab-arrow">
-                        <svg viewBox="0 0 24 24" class="arrow-ico">
-                            <path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2"
-                                stroke-linecap="round" stroke-linejoin="round" />
-                        </svg>
-                    </span>
-                </a>
-            </div> */}
-        </div>
+<div className="row navbar-alignment masters-tabs g-6">
+  {/* First card */}
+  <div className="col-12 col-md-4">
+    <a
+      href="#content1"
+      className="masters-tab is-pink active"
+      data-bs-toggle="tab"
+      role="tab"
+      aria-controls="content1"
+      aria-selected="true"
+    >
+      <div>
+        <div className="masters-tab-title montserrat">Makerspace Masters</div>
+        <div className="masters-tab-sub worksans">For Schools</div>
+      </div>
+      <span className="tab-arrow">
+        <svg viewBox="0 0 24 24" className="arrow-ico">
+          <path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </span>
+    </a>
+  </div>
+
+  {/* Second card */}
+  <div className="col-12 col-md-4">
+    <a
+      href="#content2"
+      className="masters-tab is-green"
+      data-bs-toggle="tab"
+      role="tab"
+      aria-controls="content2"
+      aria-selected="false"
+    >
+      <div>
+        <div className="masters-tab-title montserrat">Masters X</div>
+        <div className="masters-tab-sub worksans">For Colleges & Institutions</div>
+      </div>
+      <span className="tab-arrow">
+        <svg viewBox="0 0 24 24" className="arrow-ico">
+          <path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </span>
+    </a>
+  </div>
+
+  {/* Third card */}
+  <div className="col-12 col-md-4">
+    <a
+      href="#content3"
+      className="masters-tab is-blue"
+      data-bs-toggle="tab"
+      role="tab"
+      aria-controls="content3"
+      aria-selected="false"
+    >
+      <div>
+        <div className="masters-tab-title montserrat">Masters +</div>
+        <div className="masters-tab-sub worksans">For Partners & Franchisees</div>
+      </div>
+      <span className="tab-arrow">
+        <svg viewBox="0 0 24 24" className="arrow-ico">
+          <path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </span>
+    </a>
+  </div>
+</div>
       </div>
       {/* Tab Contents */}
       <div className="tab-contents col-10 mx-auto my-5">

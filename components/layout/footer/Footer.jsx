@@ -6,7 +6,7 @@ const linkClass = "text-decoration-none text-dark";
 /** Site footer: logo and tagline, quick links, socials, contact details and offices. */
 export default function Footer() {
   return (
-    <footer className="d-flex justify-content-center container p-0">
+    <footer className="d-flex justify-content-center container p-0 navbar-alignment">
       <div className="col-12">
         <div className="row col-12 align-items-center top-footer">
           <div className="col-md-6 text-center text-md-start mb-3 mb-md-0">

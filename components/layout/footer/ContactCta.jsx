@@ -5,10 +5,10 @@ export default function ContactCta() {
       <div className="contact-wrapper section-headings col-12 mx-auto">
         <div className="text-center contact-text mb-4">
           <h2 className="montserrat">Build Your Makerspace</h2>
-          <h3 className="worksans">
+          <p className="fs-2">
             Whether you’re ready to start your makerspace, have questions about our process, or just want to
             explore possibilities, we’d love to hear from you.
-          </h3>
+          </p>
         </div>
         <div className="col-12 text-center pt-2 pt-md-4 d-flex justify-content-center">
           <a className="btn btn-dark btn-sm black-btn contact-btn" href="#" id="buildSpaceFooterBtn">

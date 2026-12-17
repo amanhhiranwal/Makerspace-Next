@@ -4,6 +4,7 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import { experiences } from "@/data/experiences";
 import { asset } from "@/lib/assets";
 
+
 const modalTrigger = { "data-bs-toggle": "modal", "data-bs-target": "#experienceModal" };
 
 /**
@@ -21,7 +22,7 @@ export default function ExperienceCards({ title, subtitle, items = experiences }
           <div className="news-section-wrapper blog-card-wrapper">
             <ExperienceModal item={selected} />
             <link rel="stylesheet" href={asset("css/sections/experience-modal.css")} />
-            <div className="row g-4 px-5 ">
+            <div className="row g-4 px-0 navbar-alignment">
               {items.map((item) => (
                 <div className="col-md-4 p-1 pt-2" key={item.title}>
                   <div className="card blogs-cards">
