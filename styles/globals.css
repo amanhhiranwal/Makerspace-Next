@@ -40,6 +40,8 @@
     max-width: 83.333333%;
     margin-left: auto;
     margin-right: auto;
+    padding: 0;
+    
 
     /* Match Bootstrap col-10 horizontal gutters */
     /* padding-left: 12px;

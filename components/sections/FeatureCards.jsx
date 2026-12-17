@@ -17,7 +17,7 @@ export default function FeatureCards({
   const Title = titleAsH1 ? "h1" : "h2";
   return (
     <section className={cx("makerspace-x-Advantage advantage-section", className)}>
-      <div className={cx("interactive-container col-10 p-0", innerClassName)}>
+      <div className={cx("interactive-container navbar-alignment", innerClassName)}>
         <div className="misson-wrapper section-wrapper">
           <div className="inner-section-headings text-center">
             <Title className="main-title" style={titleAsH1 ? H1_AS_H2 : undefined}>
