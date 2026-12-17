@@ -8,11 +8,11 @@
 }
 
 /* When shrinking */
-.hero-section.shrink {
+/* .hero-section.shrink {
     width: 90%;
     border-radius: 0 0 80px 80px;
     margin: 0 auto;
-}
+} */
 
 /* Main Background Image */
 .hero-bg {
@@ -579,7 +579,7 @@
 
 
 .advantage-section {
-    padding: 0rem 1rem;
+    padding: 0rem 0rem;
     /* margin-bottom: 7rem; */
 }
 

@@ -30,8 +30,8 @@ export default function AdvantageSection() {
   }, [active]);
 
   return (
-    <section id="makerspaceAdvantage" className="advantage-section content-section mt-5">
-      <div className="container position-relative">
+    <section id="makerspaceAdvantage" className="advantage-section content-section  mt-5">
+      <div className=" position-relative navbar-alignment">
         <div className="misson-wrapper section-wrapper">
           <div id="why-masters-x" className="inner-section-headings text-center">
             <h2 className="main-title">Why Masters X?</h2>
