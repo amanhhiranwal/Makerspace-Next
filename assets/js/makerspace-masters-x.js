@@ -150,56 +150,56 @@ document.addEventListener("DOMContentLoaded", () => {
     startSlideshow();
 });
 
-document.addEventListener("DOMContentLoaded", () => {
-    const advantageNav = document.querySelector(".advantage-nav");
-    if (!advantageNav) return;
+// document.addEventListener("DOMContentLoaded", () => {
+//     const advantageNav = document.querySelector(".advantage-nav");
+//     if (!advantageNav) return;
 
-    const navItems = advantageNav.querySelectorAll(".advantage-nav-item");
-    const advantageImage = document.querySelector(".advantage-image");
-    const advantageData = window.advantageSectionData || [];
+//     const navItems = advantageNav.querySelectorAll(".advantage-nav-item");
+//     const advantageImage = document.querySelector(".advantage-image");
+//     const advantageData = window.advantageSectionData || [];
 
-    if (!navItems.length || !advantageData.length) return;
+//     if (!navItems.length || !advantageData.length) return;
 
-    let currentIndex = 0;
-    let intervalId;
+//     let currentIndex = 0;
+//     let intervalId;
 
-    const setActiveItem = (index) => {
-        if (!advantageData[index]) return;
+//     const setActiveItem = (index) => {
+//         if (!advantageData[index]) return;
 
-        navItems.forEach((item, i) => {
-            item.classList.toggle("active", i === index);
-        });
+//         navItems.forEach((item, i) => {
+//             item.classList.toggle("active", i === index);
+//         });
 
-        if (advantageImage) {
-            advantageImage.style.opacity = "0";
+//         if (advantageImage) {
+//             advantageImage.style.opacity = "0";
 
-            setTimeout(() => {
-                advantageImage.src = advantageData[index].image;
-                advantageImage.style.opacity = "1";
-            }, 600);
-        }
-    };
+//             setTimeout(() => {
+//                 advantageImage.src = advantageData[index].image;
+//                 advantageImage.style.opacity = "1";
+//             }, 600);
+//         }
+//     };
 
-    const startAutoPlay = () => {
-        clearInterval(intervalId);
+//     const startAutoPlay = () => {
+//         clearInterval(intervalId);
 
-        intervalId = setInterval(() => {
-            currentIndex = (currentIndex + 1) % navItems.length;
-            setActiveItem(currentIndex);
-        }, 5000);
-    };
+//         intervalId = setInterval(() => {
+//             currentIndex = (currentIndex + 1) % navItems.length;
+//             setActiveItem(currentIndex);
+//         }, 5000);
+//     };
 
-    navItems.forEach((item, index) => {
-        item.addEventListener("click", () => {
-            clearInterval(intervalId);
-            currentIndex = index;
-            setActiveItem(currentIndex);
-        });
-    });
+//     navItems.forEach((item, index) => {
+//         item.addEventListener("click", () => {
+//             clearInterval(intervalId);
+//             currentIndex = index;
+//             setActiveItem(currentIndex);
+//         });
+//     });
 
-    setActiveItem(0);
-    startAutoPlay();
-});
+//     setActiveItem(0);
+//     startAutoPlay();
+// });
 
 // Experience connect section
 document.addEventListener("DOMContentLoaded", () => {
@@ -284,74 +284,74 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 // AI advantage sections
-document.addEventListener("DOMContentLoaded", () => {
-    const initializeAdvantageSection = (containerSelector) => {
-        const container = document.querySelector(containerSelector);
-        if (!container) return;
+// document.addEventListener("DOMContentLoaded", () => {
+//     const initializeAdvantageSection = (containerSelector) => {
+//         const container = document.querySelector(containerSelector);
+//         if (!container) return;
 
-        const navItems = container.querySelectorAll(".advantage-nav-item");
-        const mediaItems = container.querySelectorAll(".advantage-media");
-        const imageTarget = container.querySelector(".advantage-image");
-        const sectionData = window.advantageSectionData || [];
+//         const navItems = container.querySelectorAll(".advantage-nav-item");
+//         const mediaItems = container.querySelectorAll(".advantage-media");
+//         const imageTarget = container.querySelector(".advantage-image");
+//         const sectionData = window.advantageSectionData || [];
 
-        if (!navItems.length) return;
+//         if (!navItems.length) return;
 
-        let currentIndex = 0;
-        let timer;
-        const DURATION = 5000;
+//         let currentIndex = 0;
+//         let timer;
+//         const DURATION = 5000;
 
-        const setActiveItem = (index) => {
-            if (!navItems[index]) return;
+//         const setActiveItem = (index) => {
+//             if (!navItems[index]) return;
 
-            currentIndex = index;
+//             currentIndex = index;
 
-            navItems.forEach((item, i) => {
-                item.classList.toggle("active", i === index);
-            });
+//             navItems.forEach((item, i) => {
+//                 item.classList.toggle("active", i === index);
+//             });
 
-            if (mediaItems.length > 0) {
-                mediaItems.forEach(item => item.classList.remove("active"));
+//             if (mediaItems.length > 0) {
+//                 mediaItems.forEach(item => item.classList.remove("active"));
 
-                const mediaId = navItems[index].getAttribute("data-video");
-                if (mediaId) {
-                    const activeMedia = container.querySelector(`#${mediaId}`);
-                    activeMedia?.classList.add("active");
-                }
-            }
+//                 const mediaId = navItems[index].getAttribute("data-video");
+//                 if (mediaId) {
+//                     const activeMedia = container.querySelector(`#${mediaId}`);
+//                     activeMedia?.classList.add("active");
+//                 }
+//             }
 
-            if (imageTarget && sectionData[index]) {
-                imageTarget.style.opacity = "0";
+//             if (imageTarget && sectionData[index]) {
+//                 imageTarget.style.opacity = "0";
 
-                setTimeout(() => {
-                    imageTarget.src = sectionData[index].image;
-                    imageTarget.style.opacity = "1";
-                }, 300);
-            }
-        };
+//                 setTimeout(() => {
+//                     imageTarget.src = sectionData[index].image;
+//                     imageTarget.style.opacity = "1";
+//                 }, 300);
+//             }
+//         };
 
-        const startTimer = () => {
-            clearInterval(timer);
+//         const startTimer = () => {
+//             clearInterval(timer);
 
-            timer = setInterval(() => {
-                const nextIndex = (currentIndex + 1) % navItems.length;
-                setActiveItem(nextIndex);
-            }, DURATION);
-        };
+//             timer = setInterval(() => {
+//                 const nextIndex = (currentIndex + 1) % navItems.length;
+//                 setActiveItem(nextIndex);
+//             }, DURATION);
+//         };
 
-        navItems.forEach((item, index) => {
-            item.addEventListener("click", () => {
-                setActiveItem(index);
-                startTimer();
-            });
-        });
+//         navItems.forEach((item, index) => {
+//             item.addEventListener("click", () => {
+//                 setActiveItem(index);
+//                 startTimer();
+//             });
+//         });
 
-        setActiveItem(0);
-        startTimer();
-    };
+//         setActiveItem(0);
+//         startTimer();
+//     };
 
-    initializeAdvantageSection("#makerspaceAdvantage");
-    initializeAdvantageSection("#aiMagicAdvantage");
-});
+//     initializeAdvantageSection("#makerspaceAdvantage");
+//     initializeAdvantageSection("#aiMagicAdvantage");
+// });
 
 // Interdisciplinary module tabs
 document.addEventListener("DOMContentLoaded", () => {

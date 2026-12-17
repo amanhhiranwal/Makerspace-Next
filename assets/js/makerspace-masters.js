@@ -145,69 +145,69 @@
   });
 
 
-  document.addEventListener('DOMContentLoaded', () => {
-      const advantageNav = document.querySelector('.advantage-nav');
+//   document.addEventListener('DOMContentLoaded', () => {
+//       const advantageNav = document.querySelector('.advantage-nav');
 
-      // If the advantage section isn't on the page, don't run the script
-      if (!advantageNav) {
-          return;
-      }
+//       // If the advantage section isn't on the page, don't run the script
+//       if (!advantageNav) {
+//           return;
+//       }
 
-      const navItems = advantageNav.querySelectorAll('.advantage-nav-item');
-      const advantageImage = document.querySelector('.advantage-image');
-      let currentIndex = 0;
-      let intervalId;
+//       const navItems = advantageNav.querySelectorAll('.advantage-nav-item');
+//       const advantageImage = document.querySelector('.advantage-image');
+//       let currentIndex = 0;
+//       let intervalId;
 
-      // Data for the images is now read from the Blade template
-      const advantageData = window.advantageSectionData || [];
+//       // Data for the images is now read from the Blade template
+//       const advantageData = window.advantageSectionData || [];
 
-      const setActiveItem = (index) => {
-          // Guard against missing data
-          if (!advantageData[index]) return;
+//       const setActiveItem = (index) => {
+//           // Guard against missing data
+//           if (!advantageData[index]) return;
 
-          navItems.forEach((item, i) => {
-              item.classList.remove('active');
-              if (i === index) {
-                  item.classList.add('active');
-              }
-          });
+//           navItems.forEach((item, i) => {
+//               item.classList.remove('active');
+//               if (i === index) {
+//                   item.classList.add('active');
+//               }
+//           });
 
-          // Update the main image with a smoother fade transition
-          if (advantageImage) {
-              // 1. Start fading the image out
-              advantageImage.style.opacity = '0';
+//           // Update the main image with a smoother fade transition
+//           if (advantageImage) {
+//               // 1. Start fading the image out
+//               advantageImage.style.opacity = '0';
 
-              // 2. Wait for the fade-out to finish, then change the source
-              setTimeout(() => {
-                  advantageImage.src = advantageData[index].image;
-                  // 3. Fade the new image back in
-                  advantageImage.style.opacity = '1';
-              }, 600); // This duration should match the CSS transition time
-          }
-      };
+//               // 2. Wait for the fade-out to finish, then change the source
+//               setTimeout(() => {
+//                   advantageImage.src = advantageData[index].image;
+//                   // 3. Fade the new image back in
+//                   advantageImage.style.opacity = '1';
+//               }, 600); // This duration should match the CSS transition time
+//           }
+//       };
 
-      const startAutoPlay = () => {
-          clearInterval(intervalId); // Clear previous interval
-          intervalId = setInterval(() => {
-              currentIndex = (currentIndex + 1) % navItems.length;
-              setActiveItem(currentIndex);
-          }, 5000); // 3 seconds
-      };
+//       const startAutoPlay = () => {
+//           clearInterval(intervalId); // Clear previous interval
+//           intervalId = setInterval(() => {
+//               currentIndex = (currentIndex + 1) % navItems.length;
+//               setActiveItem(currentIndex);
+//           }, 5000); // 3 seconds
+//       };
 
-      navItems.forEach((item, index) => {
-          item.addEventListener('click', () => {
-              clearInterval(intervalId); // Stop the autoplay on click
-              currentIndex = index;
-              setActiveItem(currentIndex);
-          });
-      });
+//       navItems.forEach((item, index) => {
+//           item.addEventListener('click', () => {
+//               clearInterval(intervalId); // Stop the autoplay on click
+//               currentIndex = index;
+//               setActiveItem(currentIndex);
+//           });
+//       });
 
-      // Initial setup
-      if (navItems.length > 0) {
-          setActiveItem(0);
-          startAutoPlay();
-      }
-  });
+//       // Initial setup
+//       if (navItems.length > 0) {
+//           setActiveItem(0);
+//           startAutoPlay();
+//       }
+//   });
 
 
 
@@ -302,78 +302,78 @@ if (
 
   // ai section
 
-  document.addEventListener('DOMContentLoaded', () => {
+//   document.addEventListener('DOMContentLoaded', () => {
 
-      const initializeAdvantageSection = (containerSelector) => {
-          const container = document.querySelector(containerSelector);
-          if (!container) {
-              return;
-          }
+//       const initializeAdvantageSection = (containerSelector) => {
+//           const container = document.querySelector(containerSelector);
+//           if (!container) {
+//               return;
+//           }
 
-          const navItems = container.querySelectorAll('.advantage-nav-item');
-          const mediaItems = container.querySelectorAll('.advantage-media');
-          const imageTarget = container.querySelector('.advantage-image');
-
-
-          const sectionData = window.advantageSectionData || [];
-
-          if (navItems.length === 0) {
-              return;
-          }
-
-          let currentIndex = 0;
-          let timer;
-          const DURATION = 5000;
-
-          const setActiveItem = (index) => {
-              currentIndex = index;
-
-              navItems.forEach((item, i) => {
-                  item.classList.toggle('active', i === index);
-              });
-
-              if (mediaItems.length > 0) {
-                  mediaItems.forEach(item => item.classList.remove('active'));
-                  const mediaId = navItems[index].getAttribute('data-video');
-                  const activeMedia = container.querySelector(`#${mediaId}`);
-                  if (activeMedia) {
-                      activeMedia.classList.add('active');
-                  }
-              }
-
-              if (imageTarget && sectionData[index]) {
-                  imageTarget.style.opacity = '0';
-                  setTimeout(() => {
-                      imageTarget.src = sectionData[index].image;
-                      imageTarget.style.opacity = '1';
-                  }, 300);
-              }
-          };
-
-          const startTimer = () => {
-              clearInterval(timer);
-              timer = setInterval(() => {
-                  const nextIndex = (currentIndex + 1) % navItems.length;
-                  setActiveItem(nextIndex);
-              }, DURATION);
-          };
-
-          navItems.forEach((item, index) => {
-              item.addEventListener('click', () => {
-                  setActiveItem(index);
-                  startTimer();
-              });
-          });
+//           const navItems = container.querySelectorAll('.advantage-nav-item');
+//           const mediaItems = container.querySelectorAll('.advantage-media');
+//           const imageTarget = container.querySelector('.advantage-image');
 
 
-          setActiveItem(0);
-          startTimer();
-      };
+//           const sectionData = window.advantageSectionData || [];
+
+//           if (navItems.length === 0) {
+//               return;
+//           }
+
+//           let currentIndex = 0;
+//           let timer;
+//           const DURATION = 5000;
+
+//           const setActiveItem = (index) => {
+//               currentIndex = index;
+
+//               navItems.forEach((item, i) => {
+//                   item.classList.toggle('active', i === index);
+//               });
+
+//               if (mediaItems.length > 0) {
+//                   mediaItems.forEach(item => item.classList.remove('active'));
+//                   const mediaId = navItems[index].getAttribute('data-video');
+//                   const activeMedia = container.querySelector(`#${mediaId}`);
+//                   if (activeMedia) {
+//                       activeMedia.classList.add('active');
+//                   }
+//               }
+
+//               if (imageTarget && sectionData[index]) {
+//                   imageTarget.style.opacity = '0';
+//                   setTimeout(() => {
+//                       imageTarget.src = sectionData[index].image;
+//                       imageTarget.style.opacity = '1';
+//                   }, 300);
+//               }
+//           };
+
+//           const startTimer = () => {
+//               clearInterval(timer);
+//               timer = setInterval(() => {
+//                   const nextIndex = (currentIndex + 1) % navItems.length;
+//                   setActiveItem(nextIndex);
+//               }, DURATION);
+//           };
+
+//           navItems.forEach((item, index) => {
+//               item.addEventListener('click', () => {
+//                   setActiveItem(index);
+//                   startTimer();
+//               });
+//           });
 
 
-      initializeAdvantageSection('#makerspaceAdvantage');
-      initializeAdvantageSection('#aiMagicAdvantage');
-  });
+//           setActiveItem(0);
+//           startTimer();
+//       };
+
+
+//       initializeAdvantageSection('#makerspaceAdvantage');
+//       initializeAdvantageSection('#aiMagicAdvantage');
+//   });
 
 
   // interdisciplinary module for all tabs
