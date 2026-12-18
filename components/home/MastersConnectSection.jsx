@@ -16,7 +16,7 @@ export default function MastersConnectSection() {
         </div>
       </div>
       <div className="wrapper d-flex justify-content-center">
-        <div className="col-10 d-flex">
+        <div className="col-10 d-flex pb-10">
           {/* Left text side */}
           <div className="text-side col-6 p-0">
             <div className="wrapper">
