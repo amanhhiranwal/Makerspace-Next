@@ -17,9 +17,9 @@ export default function ExperienceCards({ title, subtitle, items = experiences }
     <section className="news-insights-section container-fluid p-0 mb-5 mt-5">
       <div className="news-section-wrapper">
         <link rel="stylesheet" href={asset("css/sections/experience-cards.css")} />
-        <div className="container-fluid">
+        <div className="">
           <SectionHeading className="text-center mb-5" title={title} subtitle={subtitle} />
-          <div className="news-section-wrapper blog-card-wrapper">
+          <div className="news-section-wrapper blog-card-wrapper" >
             <ExperienceModal item={selected} />
             <link rel="stylesheet" href={asset("css/sections/experience-modal.css")} />
             <div className="row g-4 px-0 navbar-alignment">

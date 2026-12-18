@@ -26,7 +26,7 @@ export default function FeatureCards({
             <p className="main-subtitle">{subtitle}</p>
           </div>
         </div>
-        <div className={cx("container", containerClassName)}>
+        <div className={cx("", containerClassName)}>
           <div className="row justify-content-center g-4">
             {cards.map((card) => (
               <div key={card.title} className={cx("col-12 col-md-6", `col-lg-${12 / cards.length}`)}>
