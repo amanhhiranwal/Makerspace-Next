@@ -1,7 +1,7 @@
 export default function Modal() {
   return (
     <div className="modal fade" id="videoModal" tabIndex="-1" aria-hidden="true">
-      <div className="modal-dialog modal-dialog-centered modal-lg">
+      <div className="modal-dialog modal-dialog-centered modal-xl">
         <div className="modal-content bg-dark border-0 rounded-5">
           <div className="modal-body p-0 position-relative">
             <button

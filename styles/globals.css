@@ -33,6 +33,32 @@
   --color-neutral-alpha-20w: rgb(245 245 245 / 0.2);
   --color-neutral-alpha-40w: rgb(245 245 245 / 0.4);
   --color-neutral-alpha-60w: rgb(245 245 245 / 0.6);
+
+    /* Primary (red) */
+  --color-primary-100: #fe9f99;
+  --color-primary-200: #fc3e33;
+  --color-primary-300: #cf0e03;
+  --color-primary-alpha-5: rgb(252 62 51 / 0.1);
+  --color-primary-alpha-10: rgb(252 62 51 / 0.2);
+  --color-primary-alpha-50: rgb(252 62 51 / 0.5);
+
+  /* Secondary (green) */
+  --color-secondary-100: #c9f2b6;
+  --color-secondary-200: #92e56c;
+  --color-secondary-300: #56c623;
+  --color-secondary-400: #368d0e;
+  --color-secondary-alpha-5: rgb(146 229 108 / 0.1);
+  --color-secondary-alpha-10: rgb(146 229 108 / 0.2);
+  --color-secondary-alpha-50: rgb(146 229 108 / 0.5);
+
+  /* Tertiary (blue) */
+  --color-tertiary-100: #abbcfe;
+  --color-tertiary-200: #5679fd;
+  --color-tertiary-300: #0333e8;
+  --color-tertiary-alpha-5: rgb(86 121 253 / 0.1);
+  --color-tertiary-alpha-10: rgb(86 121 253 / 0.2);
+  --color-tertiary-alpha-50: rgb(86 121 253 / 0.5);
+
 }
 
 .navbar-alignment {
@@ -62,4 +88,37 @@
         max-width: 100%;
         padding-inline: 16px;
     }
+}
+
+/* Blurred background when video modal opens */
+/* body.modal-open .modal-backdrop.show {
+    opacity: 1 !important;
+    background: rgba(0, 0, 0, 0.45) !important;
+
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+} */
+
+/* Blurred background when video modal opens */
+body.modal-open .modal-backdrop.show {
+    position: fixed;
+    inset: 0;
+    background: rgb(33 33 33 / 21%) !important;
+    backdrop-filter: blur(2px) !important;
+    -webkit-backdrop-filter: blur(2px) !important;
+    opacity: 1 !important;
+    transition: opacity 0.35s;
+}
+
+.header h1 {
+    line-height: 1.3 !important;
+    padding: 0.1em 0 0.3em !important;
+    margin: 0 0 calc(1rem - 0.3em) 0 !important;
+    overflow: visible !important;
+    display: block;
+    background: linear-gradient(to right, #022640, #5786AB);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
 }

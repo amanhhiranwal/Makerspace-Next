@@ -16,6 +16,8 @@
 .innovation-popup .modal-content {
     max-height: 90vh;
     overflow: hidden; /* Prevent outer scroll */
+   background: #e2e2e2;
+   
 }
 
 .innovation-popup .modal-body {
@@ -45,8 +47,13 @@
     font-size: 32px;
     line-height: 40px;
     font-weight: 600;
-    color: #131313;
+    /* color: #131313;
+     */
+     color:#fc3e33;
     padding-right: 42px;
+}
+.innovation-popup-text h5{
+    color: #022640!important;
 }
 
 .innovation-popup-text h5 {

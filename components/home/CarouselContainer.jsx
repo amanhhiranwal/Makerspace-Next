@@ -13,7 +13,7 @@ export default function CarouselContainer() {
             </div>
           </div>
           <div className="carousel-item">
-            <video
+            {/* <video
               id="video2"
               muted
               playsInline
@@ -23,7 +23,10 @@ export default function CarouselContainer() {
               style={{ width: "100%", height: "auto" }}
             >
               <source data-src="/videos/Robotics.mp4?v=2" type="video/mp4" />
-            </video>
+            </video> */}
+            <video id="video2" muted playsInline preload="none" width="1280" height="720">
+  <source data-src="/videos/Robotics.mp4?v=2" type="video/mp4" />
+</video>
             <div className="carousel-caption custom-caption">
               <h2>Design. Build. Iterate.</h2>
             </div>

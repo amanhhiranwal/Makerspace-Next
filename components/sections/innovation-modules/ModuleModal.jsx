@@ -14,8 +14,11 @@ export function ModuleModal() {
       data-bs-backdrop="false"
     >
       <div className="modal-dialog modal-dialog-centered modal-xl mt-4">
-        <div className="modal-content border-0 rounded-5" style={{ background: "#F5F5F5" }}>
-          <div className="modal-body p-4 position-relative">
+        {/* <div className="modal-content border-0 rounded-5" style={{ background: "#F5F5F5" }}> */}
+
+<div className="modal-content border-0 rounded-5 tw:bg-primary-alpha-5">
+  
+         <div className="modal-body p-4 position-relative">
             <button
               type="button"
               className="btn-close position-absolute top-0 end-0 m-3"
@@ -28,9 +31,9 @@ export function ModuleModal() {
               </div>
               <div className="col-md-7 innovation-popup-text">
                 <h3 id="modalTitle" className="mb-3" />
-                <h5>Tools &amp; Equipment:</h5>
+                <h5 >Tools &amp; Equipment:</h5>
                 <ul id="modalTools" className="tools-list" />
-                <h5 className="mt-3">Learning Outcomes:</h5>
+                <h5 className="mt-3  ">Learning Outcomes:</h5>
                 <ul id="modalOutcomes" className="outcomes-list d-inline-block" />
               </div>
             </div>

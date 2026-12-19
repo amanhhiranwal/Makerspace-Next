@@ -69,7 +69,9 @@ function ExperienceModal({ item }) {
       data-bs-backdrop="false"
     >
       <div className="modal-dialog modal-xl mt-4 modal-dialog-centered">
-        <div className="modal-content border-0 rounded-5" style={{ background: "#f5f5f5" }}>
+        {/* <div className="modal-content border-0 rounded-5" style={{ background: "#f5f5f5" }}> */}
+        <div className="modal-content border-0 rounded-5 tw:bg-primary-alpha-5">   
+        
           <div className="modal-body p-4 position-relative">
             <button
               type="button"
