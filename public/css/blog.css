@@ -34,6 +34,7 @@
     margin: 0 0 calc(1rem - 0.3em) 0 !important;
     overflow: visible !important;
     display: block;
+    font-weight: 600;
     background: linear-gradient(to right, #022640, #5786AB);
     -webkit-background-clip: text;
     background-clip: text;

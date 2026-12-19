@@ -9,8 +9,8 @@ export default function StatsSection() {
         <div className="hover-grid-lines" />
         <div className="hover-grid-icons" />
       </div>
-      <div className="content-wrapper">
-        <div className="counter-row d-flex justify-content-around text-center my-2 my-md-5 level">
+      <div className="content-wrapper navbar-alignment">
+        <div className="counter-row d-flex justify-content-around text-center my-2 my-md-5 level ">
           <div className="counter-box level-item red-counter">
             <h2 className="counter js-count-up" data-value="200">
               0

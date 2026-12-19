@@ -3028,6 +3028,7 @@
     width: 60px;
     object-fit: contain;
     transition: all 0.3s ease;
+    margin-bottom: 2px;
 }
 
 /* Label */
@@ -3038,35 +3039,40 @@
     align-items: center;
     text-align: center;
     cursor: pointer;
+
 }
 
 .icon-label {
     position: absolute;
     bottom: -5px;
     /* adjust upward/downward */
-    font-size: 16px;
-    font-family: "work sans", sans-serif;
+    font-size: 14px;
+    /* font-family: "work sans", sans-serif; */
     font-weight: 500;
     color: #4C4C4C;
-    background: #F5F5F5;
+    /* background: #F5F5F5; */
+    background: transparent;
     opacity: 0;
     transform: translateY(5px) scale(0.95);
     transition: all 0.3s ease;
     padding: 2px 6px;
     border-radius: 4px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.16);
+    /* box-shadow: 0 2px 4px rgba(0, 0, 0, 0.16); */
     white-space: nowrap;
     /* if you want single line always */
 }
 
 .icon-item span {
+    
 
     line-height: 1;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.16);
+    /* box-shadow: 0 2px 4px rgba(0, 0, 0, 0.16); */
     /* shadow below text */
-    padding: 2px 6px;
+    padding: 4px 6px;
     border-radius: 4px;
-    background: #F5F5F5;
+    
+    font-weight: 700;
+    /* background: #F5F5F5; */
 }
 
 /* Hover effect: shrink icon, reveal label */

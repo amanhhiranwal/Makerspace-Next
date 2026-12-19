@@ -110,7 +110,7 @@ body.modal-open .modal-backdrop.show {
     transition: opacity 0.35s;
 }
 
-.header h1 {
+/* .header h1 {
     line-height: 1.3 !important;
     padding: 0.1em 0 0.3em !important;
     margin: 0 0 calc(1rem - 0.3em) 0 !important;
@@ -121,4 +121,4 @@ body.modal-open .modal-backdrop.show {
     background-clip: text;
     -webkit-text-fill-color: transparent;
     color: transparent;
-}
+} */
