@@ -22,7 +22,7 @@
                     slidesPerView: 'auto',
                     spaceBetween: 40,
                     loop: true,
-                    speed: 1400,
+                    speed: 2200,
                     autoplay: {
                         delay: 0,
                         disableOnInteraction: false,
