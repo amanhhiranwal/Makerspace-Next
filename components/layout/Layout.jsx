@@ -98,7 +98,8 @@ export default function Layout({
         }}
       />
       <SiteHeader />
-      <main className="py-4 montserrat">{children}</main>
+      {/* <main className="py-4 montserrat">{children}</main> */}
+      <main className="py-4">{children}</main>
       <SiteFooter />
       {after}
       <LegacyScripts scripts={allScripts} />

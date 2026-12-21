@@ -61,6 +61,22 @@
 
 }
 
+/* Global Typography */
+
+/* Body and general content */
+body {
+    font-family: var(--font-work-sans);
+}
+
+/* All headings */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-montserrat);
+}
 .navbar-alignment {
     width: 83.333333%;
     max-width: 83.333333%;
