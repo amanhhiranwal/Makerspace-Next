@@ -22,7 +22,10 @@ export default function StartupSchoolRevolutionPage() {
     >
       <Article />
       {mainStyles[0]}
-      <BlogCardGrid title="Explore More Blogs" />
+       <div className="navbar-alignment">
+                    <BlogCardGrid title="Explore More Blogs" />
+      
+            </div>
     </Layout>
   );
 }
