@@ -2,7 +2,7 @@ import { cx } from "@/lib/cx";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { softwareRows } from "@/data/software";
 
-import "@/styles/software-sec.css"
+import "./software-sec.css"
 
 /** "Industry Grade Software" — tool icons grouped by category. */
 export default function SoftwareSection({

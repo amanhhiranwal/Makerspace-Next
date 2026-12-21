@@ -7,7 +7,7 @@ import InnovationModules from "@/components/sections/innovation-modules/Innovati
 import InnovationModulesMobile from "@/components/sections/innovation-modules/InnovationModulesMobile";
 import MastersConnectSection from "@/components/home/MastersConnectSection";
 import MasterConnectMobileSection from "@/components/home/MasterConnectMobileSection";
-import SoftwareSection from "@/components/sections/SoftwareSection";
+import SoftwareSection from "@/components/sections/SoftwareSection/SoftwareSection";
 import NewsInsightsSection from "@/components/home/NewsInsightsSection";
 import VideoTestimonials from "@/components/sections/testimonials/VideoTestimonials";
 import Modal from "@/components/home/Modal";

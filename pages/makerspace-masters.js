@@ -7,7 +7,7 @@ import MakerspaceInteractiveSection from "@/components/masters/MakerspaceInterac
 import AdvantageTabs from "@/components/sections/AdvantageTabs";
 import { mastersAdvantage } from "@/data/advantages";
 import InterdisciplinaryModules from "@/components/sections/innovation-modules/InterdisciplinaryModules";
-import SoftwareSection from "@/components/sections/SoftwareSection";
+import SoftwareSection from "@/components/sections/SoftwareSection/SoftwareSection";
 import ExperienceConnectSection from "@/components/shared/ExperienceConnectSection";
 import PricingPlans from "@/components/sections/PricingPlans";
 import { mastersPlans } from "@/data/pricing-plans";

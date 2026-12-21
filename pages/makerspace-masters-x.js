@@ -5,7 +5,7 @@ import AdvantageSection from "@/components/masters-x/AdvantageSection";
 import FeatureCards from "@/components/sections/FeatureCards";
 import { mastersXAdvantage } from "@/data/feature-cards";
 import InterdisciplinaryModules from "@/components/sections/innovation-modules/InterdisciplinaryModules";
-import SoftwareSection from "@/components/sections/SoftwareSection";
+import SoftwareSection from "@/components/sections/SoftwareSection/SoftwareSection";
 import ExperienceConnectSection from "@/components/shared/ExperienceConnectSection";
 import PricingPlans from "@/components/sections/PricingPlans";
 import { mastersXPlans } from "@/data/pricing-plans";
