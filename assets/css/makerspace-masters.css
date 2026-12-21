@@ -738,109 +738,6 @@
     margin-top: 8px;
 } */
 
-/* Grid for Software Categories */
-.software-grid {
-    padding: 0;
-}
-
-
-/* Individual Category Box */
-.software-category {
-    position: relative;
-    border: 2px dashed #BDBDBD;
-    border-radius: 30px;
-    text-align: center;
-    gap: 56px;
-}
-
-
-.software-category h3 {
-    position: absolute;
-    top: -16px;
-    left: 50%;
-    transform: translateX(-50%);
-    /* center horizontally */
-
-    background-color: #f5f5f5;
-    display: inline-block;
-    padding: 0 10px;
-    margin: 0;
-
-    font-size: 18px;
-    color: #4C4C4C;
-    font-weight: 400;
-    line-height: 30px;
-    white-space: nowrap;
-}
-
-
-/* Container for Icons */
-/* Container */
-.icons-container {
-    display: flex;
-    justify-content: space-evenly;
-    align-items: center;
-    padding: 35px 0px;
-}
-
-/* Icon */
-.icon-item img {
-    height: 60px;
-    width: 60px;
-    object-fit: contain;
-    transition: all 0.3s ease;
-}
-
-/* Label */
-.icon-item {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    cursor: pointer;
-}
-
-.icon-label {
-    position: absolute;
-    bottom: -5px;
-    /* adjust upward/downward */
-    font-size: 16px;
-    font-family: "work sans", sans-serif;
-    font-weight: 400;
-    color: #4C4C4C;
-    background: #F5F5F5;
-    opacity: 0;
-    transform: translateY(5px) scale(0.95);
-    transition: all 0.3s ease;
-    padding: 2px 6px;
-    border-radius: 4px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.16);
-    white-space: nowrap;
-    /* if you want single line always */
-}
-
-.icon-item span {
-
-    line-height: 1;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.16);
-    /* shadow below text */
-    padding: 2px 6px;
-    border-radius: 4px;
-    background: #F5F5F5;
-}
-
-/* Hover effect: shrink icon, reveal label */
-.icon-item:hover img {
-    transform: scale(0.8);
-}
-
-.icon-item:hover .icon-label {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-}
-
-
 /* experience-connect-section */
 .experience-connect-grid {
     background-color: #FC3E331A;
@@ -1692,19 +1589,6 @@
 
 
 
-
-    .software-grid {
-        padding: 0 0px;
-    }
-
-    .icons-container {
-        padding: 15px 0px;
-    }
-
-    .icon-item img {
-        height: 40px;
-        width: 40px;
-    }
 
     .experience-connect-grid {
         flex-direction: column;

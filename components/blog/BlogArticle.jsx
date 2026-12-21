@@ -5,8 +5,8 @@
  */
 export default function BlogArticle({ title, subtitle, updated, readTime, excerpt, banner, toc, children }) {
   return (
-    <section className="main-blog-container container-fluid">
-      <div className="blog-container col-9 pt-3">
+    <section className="main-blog-container container-fluid navbar-alignment">
+      <div className="blog-container col-9  pt-3">
         <header className="header">
           <h1>{title}</h1>
           <h2>{subtitle}</h2>

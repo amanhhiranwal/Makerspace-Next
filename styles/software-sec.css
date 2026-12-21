@@ -1,0 +1,146 @@
+/* Grid for Software Categories */
+.software-grid {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.software-grid > .col-12 {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+/* Individual Category Box */
+.software-category {
+    position: relative;
+    border: 2px dashed #BDBDBD;
+    border-radius: 30px;
+    text-align: center;
+    gap: 56px;
+}
+
+/* Category Heading */
+.software-category h3 {
+    position: absolute;
+    top: -16px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #f5f5f5;
+    display: inline-block;
+    padding: 0 10px;
+    margin: 0;
+    font-size: 18px;
+    color: #4C4C4C;
+    font-weight: 500;
+    line-height: 30px;
+    white-space: nowrap;
+}
+
+/* Icons Container */
+.icons-container {
+    flex-wrap: wrap;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    padding: 35px 0;
+}
+
+/* Individual Icon */
+.icon-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    cursor: pointer;
+}
+
+/* Icon Image */
+.icon-item img {
+    height: 60px;
+    width: 60px;
+    object-fit: contain;
+    transition: all 0.3s ease;
+    margin-bottom: 2px;
+}
+
+/* Icon Label */
+.icon-label {
+    position: absolute;
+    bottom: -5px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #4C4C4C;
+    background: transparent;
+    opacity: 0;
+    transform: translateY(5px) scale(0.95);
+    transition: all 0.3s ease;
+    padding: 2px 6px;
+    border-radius: 4px;
+    white-space: nowrap;
+}
+
+/* Icon Text */
+.icon-item span {
+    line-height: 1;
+    padding: 4px 6px;
+    border-radius: 4px;
+    font-weight: 700;
+}
+
+/* Hover: Shrink Icon */
+.icon-item:hover img {
+    transform: scale(0.8);
+}
+
+/* Hover: Reveal Label */
+.icon-item:hover .icon-label {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* Mobile Adjustments */
+@media only screen and (min-width: 350px) and (max-width: 600px) {
+    .software-grid {
+        padding: 0;
+    }
+
+    .icons-container {
+        padding: 15px 0;
+    }
+
+    .icon-item img {
+        height: 40px;
+        width: 40px;
+    }
+}
+
+/* Label reveal animation override */
+.icon-item .icon-label {
+    bottom: -14px;
+    left: 50%;
+    padding: 4px 14px;
+    border-radius: 999px;
+
+    clip-path: inset(0 50% 0 50% round 999px);
+    opacity: 0;
+
+    transform: translateX(-50%) translateY(6px);
+
+    transition:
+        clip-path 0.9s cubic-bezier(0.65, 0, 0.35, 1),
+        opacity 0.6s ease,
+        transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+
+    pointer-events: none;
+    color:#fc3e33;
+}
+
+.icon-item:hover .icon-label {
+    clip-path: inset(0 0 0 0 round 999px);
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+.icon-item:hover img {
+    transform: translateY(-4px) scale(0.9);
+}
