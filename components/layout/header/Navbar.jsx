@@ -1,5 +1,6 @@
 import { crawlLinks, megaMenu } from "@/data/navigation";
 import MenuLink from "./MenuLink";
+import '@/assets/css/layout/mega-menu.css'
 
 /** Mega menu data for assets/legacy/layout/01-header.js (it builds the menu panels). */
 const megaMenuJson = JSON.stringify(megaMenu).replace(/</g, "\\u003c");

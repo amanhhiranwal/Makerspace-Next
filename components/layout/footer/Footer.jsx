@@ -2,6 +2,7 @@ import { company, footerLinks } from "@/data/company";
 
 const columnClass = "mb-4 border-start quick-links border-top-mobile";
 const linkClass = "text-decoration-none text-dark";
+import '@/assets/css/common/footer.css'
 
 /** Site footer: logo and tagline, quick links, socials, contact details and offices. */
 export default function Footer() {

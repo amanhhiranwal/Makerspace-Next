@@ -82,14 +82,14 @@ export default function Layout({
 
         <link rel="preload" as="style" href={asset("css/common/common.css")} />
         <link rel="stylesheet" href={asset("css/common/common.css")} />
-        <link rel="preload" as="style" href={asset("css/common/header.css")} />
-        <link rel="stylesheet" href={asset("css/common/header.css")} />
-        <link rel="preload" as="style" href={asset("css/common/footer.css")} />
-        <link rel="stylesheet" href={asset("css/common/footer.css")} />
+        {/* <link rel="preload" as="style" href={asset("css/common/header.css")} /> */}
+        {/* <link rel="stylesheet" href={asset("css/common/header.css")} /> */}
+        {/* <link rel="preload" as="style" href={asset("css/common/footer.css")} />
+        <link rel="stylesheet" href={asset("css/common/footer.css")} /> */}
         {head}
         {/* Header styles (were inline in the navbar; the header is the first thing in <body>, so the cascade is unchanged) */}
-        <link rel="stylesheet" href={asset("css/layout/mega-menu.css")} />
-        <link rel="stylesheet" href={asset("css/layout/top-strip.css")} />
+        {/* <link rel="stylesheet" href={asset("css/layout/mega-menu.css")} /> */}
+        {/* <link rel="stylesheet" href={asset("css/layout/top-strip.css")} /> */}
       </Head>
       <noscript
         dangerouslySetInnerHTML={{
