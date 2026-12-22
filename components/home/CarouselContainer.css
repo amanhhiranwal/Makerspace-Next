@@ -481,3 +481,32 @@
 
   will-change: transform;
 }
+
+
+.carousel-container {
+  width: 100%;
+  margin-inline: auto;   /* stays centred throughout */
+  border-radius: 0;
+  overflow: hidden;      /* corners clip cleanly while animating */
+  transition: width 0.6s ease, border-radius 0.6s ease;
+}
+
+.carousel-container.shrink {
+  width: 83.333333%;
+  border-radius: 0 0 80px 80px;
+}
+
+@media (max-width: 991.98px) {
+  .carousel-container.shrink { width: 91.666667%; }
+}
+
+@media (max-width: 575.98px) {
+  .carousel-container.shrink {
+    width: calc(100% - 32px);
+    border-radius: 0 0 32px 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-container { transition: none; }
+}

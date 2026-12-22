@@ -16,7 +16,7 @@ import { ModuleModal } from "./ModuleModal";
 export default function InnovationModules({ modules = innovationModules, variant = "default" }) {
   const arena = variant === "arena";
   return (
-    <section className={cx("container", !arena && "my-5", "innovation-modules", arena && "py-1")}>
+    <section className={cx("", !arena && "my-5", "innovation-modules", arena && "py-1")}>
       <div className="row col-10">
         <div className="misson-wrapper section-wrapper">
           <SectionHeading

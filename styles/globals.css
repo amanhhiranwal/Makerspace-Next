@@ -77,21 +77,21 @@ h5,
 h6 {
     font-family: var(--font-montserrat);
 }
-.navbar-alignment {
-    width: 83.333333%;
+/* .navbar-alignment { */
+    /* width: 83.333333%;
     max-width: 83.333333%;
     margin-left: auto;
     margin-right: auto;
-    padding: 0;
+    padding: 0; */
     
 
     /* Match Bootstrap col-10 horizontal gutters */
     /* padding-left: 12px;
     padding-right: 12px; */
 
-    box-sizing: border-box;
-}
-@media (max-width: 991.98px) {
+    /* box-sizing: border-box; */
+/* } */
+/* @media (max-width: 991.98px) {
     .navbar-alignment {
         width: 91.666667%;
         max-width: 91.666667%;
@@ -104,8 +104,32 @@ h6 {
         max-width: 100%;
         padding-inline: 16px;
     }
+} */
+
+.navbar-alignment {
+  width: 83.333333%;
+  /* max-width: 83.333333%;
+   */
+   max-width: 100%;
+  margin-inline: auto;
+  padding-inline: 0; /* leaves top and bottom padding free */
+  box-sizing: border-box;
 }
 
+@media (max-width: 991.98px) {
+  .navbar-alignment {
+    width: 91.666667%;
+    max-width: 91.666667%;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .navbar-alignment {
+    width: 100%;
+    max-width: 100%;
+    padding-inline: 16px;
+  }
+}
 /* Blurred background when video modal opens */
 /* body.modal-open .modal-backdrop.show {
     opacity: 1 !important;
@@ -125,16 +149,3 @@ body.modal-open .modal-backdrop.show {
     opacity: 1 !important;
     transition: opacity 0.35s;
 }
-
-/* .header h1 {
-    line-height: 1.3 !important;
-    padding: 0.1em 0 0.3em !important;
-    margin: 0 0 calc(1rem - 0.3em) 0 !important;
-    overflow: visible !important;
-    display: block;
-    background: linear-gradient(to right, #022640, #5786AB);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    color: transparent;
-} */

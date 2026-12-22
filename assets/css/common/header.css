@@ -293,7 +293,7 @@
     border: none;
     display: flex !important;
     align-items: center;
-    justify-content: center;
+    justify-content: left;
 }
 
 .burger-menu img {
@@ -662,8 +662,29 @@
 } */
 
 
-@media (min-width: 769px) and (max-width: 991.98px) {
-  .navbar-alignment .ms-logo {
-    width: 180px;
-  }
+/* Navbar outer container */
+.navbar.navbar-glass {
+    width: 100%;
+    left: 0;
+    right: 0;
 }
+
+/* Constrain all navbar content */
+
+/* Keep left and right content inside alignment */
+.navbar-alignment > .navbar-left,
+.navbar-alignment > .navbar-right {
+    position: relative;
+    left: auto;
+    right: auto;
+    margin-inline: 0 !important;
+    transform: none;
+    flex: 0 1 auto;
+    min-width: 0;
+}
+
+/* Keep logo centered within alignment */
+.navbar-alignment > .navbar-logo {
+    left: 50%;
+}
+

@@ -13,8 +13,8 @@ export default function SoftwareSection({
 }) {
   return (
     <section className="industry-section content-section">
-      <div className="col-10 p-0">
-        <div className="misson-wrapper section-wrapper ">
+      <div className="navbar-alignment">
+        <div className="misson-wrapper section-wrapper">
           <SectionHeading title={title} subtitle={subtitle} inner={inner} className="text-center" />
         </div>
         <div className="software-grid d-flex">

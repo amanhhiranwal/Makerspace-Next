@@ -12,7 +12,7 @@ import { ModuleModalMobile } from "./ModuleModal";
 export default function InnovationModulesMobile({ modules = innovationModules }) {
   return (
     <section className="innovation-module-mobile d-none">
-      <div className="misson-wrapper">
+      <div className="misson-wrapper navbar-alignment">
         <SectionHeading
           title="Our Innovation Modules"
           subtitle="Build ideas into real-world skills"
