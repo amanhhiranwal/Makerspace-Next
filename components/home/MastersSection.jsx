@@ -81,7 +81,7 @@ export default function MastersSection() {
 </div>
       </div>
       {/* Tab Contents */}
-      <div className="tab-contents col-10 mx-auto my-5">
+      <div className="tab-contents navbar-alignment my-5">
         {/* Content 1 */}
         <div id="content1" className="bottom-tab-content active container">
           <div className="row align-items-center missions-tab-content">
