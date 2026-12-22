@@ -79,6 +79,8 @@ export default function CarouselContainer() {
   const videoRefs = useRef([]);
   const isAnimating = useRef(false);
   const animationTimeout = useRef(null);
+  
+  const cardStackRef = useRef(null);
 
   const activeIndex = cardOrder[0] - 1;
 
@@ -121,6 +123,30 @@ export default function CarouselContainer() {
     }, 600);
   }, []);
 
+
+  // Handle mouse wheel scrolling over the card stack.
+useEffect(() => {
+  const cardStack = cardStackRef.current;
+
+  if (!cardStack) return;
+
+  const handleWheel = (event) => {
+    event.preventDefault();
+
+    if (event.deltaY === 0) return;
+
+    performCycle(event.deltaY > 0 ? "down" : "up");
+  };
+
+  cardStack.addEventListener("wheel", handleWheel, {
+    passive: false,
+  });
+
+  return () => {
+    cardStack.removeEventListener("wheel", handleWheel);
+  };
+}, [performCycle]);
+
   // Scroll the carousel container into its smaller layout.
   useEffect(() => {
     const handleScroll = () => {
@@ -149,19 +175,47 @@ export default function CarouselContainer() {
   }, []);
 
   // Play the active video and pause the other videos.
-  useEffect(() => {
-    videoRefs.current.forEach((video, index) => {
-      if (!video) return;
+  // useEffect(() => {
+  //   videoRefs.current.forEach((video, index) => {
+  //     if (!video) return;
 
-      if (index === activeIndex) {
-        video.load();
-        video.play().catch(() => {});
-      } else {
-        video.pause();
-        video.currentTime = 0;
+  //     if (index === activeIndex) {
+  //       video.load();
+  //       video.play().catch(() => {});
+  //     } else {
+  //       video.pause();
+  //       video.currentTime = 0;
+  //     }
+  //   });
+  // }, [activeIndex]);
+
+
+
+useEffect(() => {
+  videoRefs.current.forEach((video, index) => {
+    if (!video) return;
+
+    if (index === activeIndex) {
+      // Play the active video without forcing a reload.
+      const playPromise = video.play();
+
+      if (playPromise !== undefined) {
+        playPromise.catch((error) => {
+          // Ignore interruptions caused by video source changes.
+          if (error.name !== "AbortError") {
+            console.error("Video autoplay failed:", error);
+          }
+        });
       }
-    });
-  }, [activeIndex]);
+    } else {
+      video.pause();
+      video.currentTime = 0;
+    }
+  });
+}, [activeIndex]);
+
+
+
 
   // Clean up the animation timeout.
   useEffect(() => {
@@ -239,13 +293,10 @@ export default function CarouselContainer() {
         </div>
 
         <div className="card-box global-cards animated-card">
-          <div
-            className="card-stack"
-            onWheel={(event) => {
-              event.preventDefault();
-              performCycle(event.deltaY > 0 ? "down" : "up");
-            }}
-          >
+         <div
+  ref={cardStackRef}
+  className="card-stack"
+>
             {cardOrder.map((cardId) => {
               const slide = SLIDES[cardId - 1];
               const isActive = cardId === cardOrder[0];

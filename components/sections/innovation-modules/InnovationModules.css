@@ -1,0 +1,306 @@
+/* =========================================================
+   InnovationModules + ModuleCard (desktop)
+   ========================================================= */
+
+/* ---------- Section ---------- */
+.innovation-modules {
+    display: flex;
+    justify-content: center;
+    padding: 6rem 0;
+}
+
+/* ---------- Left: module tabs ---------- */
+.left-innovation-modules h3 {
+    font-family: "Work Sans", sans-serif;
+    font-size: 32px;
+    line-height: 58px;
+    font-weight: 400;
+    color: #131313;
+}
+
+.left-innovation-modules ul li {
+    font-family: "Work Sans", sans-serif;
+    font-size: 20px;
+    line-height: 36px;
+    font-weight: 600;
+    margin: 3px;
+    border-top-left-radius: 16px;
+    border-bottom-left-radius: 16px;
+}
+
+.left-innovation-modules .nav-link {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    text-align: left;
+    font-family: "Work Sans", sans-serif;
+    font-size: 20px;
+    line-height: 36px;
+    font-weight: 600;
+    color: #333;
+    border-radius: 16px 0 0 16px;
+    transition: all 0.3s ease;
+}
+
+.left-innovation-modules .nav-link:hover {
+    background: linear-gradient(to right, #022640, #5786AB);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.left-innovation-modules .nav-link.active {
+    color: #F5F5F5;
+    background-color: transparent !important;
+}
+
+.left-innovation-modules .nav-link::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 10px;
+    width: 4px;
+    height: 100%;
+    border-radius: 2px;
+    opacity: 0;
+    transform: translateX(-100%);
+    transition: transform 0.6s ease, background-color 0.6s ease, opacity 0.4s ease;
+}
+
+.left-innovation-modules .nav-link.active::after {
+    left: auto;
+    right: 0;
+    transform: translateX(0);
+    opacity: 1;
+}
+
+/* ---------- Right: cards area ---------- */
+.right-innovation-modules {
+    position: relative;
+    min-height: 34rem;
+    overflow: hidden;
+    border: 2px solid var(--Colors-Neutral-Alpha-10-B, #1313131A);
+    border-radius: 24px;
+}
+
+#modules-tabContent {
+    padding: 1rem;
+}
+
+.tab-pane .row {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 1rem;
+    padding: 0 0 1rem;
+    margin: 0;
+    scroll-behavior: smooth;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.tab-pane .row::-webkit-scrollbar {
+    display: none;
+}
+
+/* ---------- Swiper ---------- */
+.right-innovation-modules .mySwiper {
+    width: 100%;
+    max-height: 700px;
+    margin-top: 0;
+    padding: 1rem;
+    overflow: visible;
+}
+
+.right-innovation-modules .swiper {
+    overflow: hidden !important;
+    clip-path: inset(0 0 0 15px);
+}
+
+.right-innovation-modules .swiper-slide {
+    display: flex;
+    height: 100%;
+    box-sizing: border-box;
+    overflow: visible !important;
+}
+
+/* ---------- Card column ---------- */
+.module-card {
+    width: 100%;
+    height: auto;
+    max-height: none;
+    margin: 1rem 0;
+    background: #e9e9e9aa;
+    border-radius: 24px;
+    box-sizing: border-box;
+}
+
+.right-innovation-modules .module-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 1 1 100% !important;
+    margin: 0;
+}
+
+/* ---------- Module card ---------- */
+.module-detail-card {
+    position: relative;
+    height: auto;
+    max-height: 532px;
+    box-sizing: border-box;
+    overflow: visible !important;
+    background: rgb(19 19 19 / 0.05) !important;
+    border-radius: 24px !important;
+    box-shadow: none !important;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+/* Card shrinks on hover, except while the plus icon is hovered */
+.module-detail-card:hover:not(:has(.plus-icon:hover)) {
+    transform: scale(0.95, 0.96);
+}
+
+.module-detail-card img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+/* ---------- Plus icon ---------- */
+/* Extra 10px invisible hover area stops flicker at the icon's edge */
+.module-detail-card span.plus-icon {
+    position: absolute;
+    bottom: -20px;
+    right: -25px;
+    width: 75px;
+    height: 75px;
+    box-sizing: border-box;
+    border: 10px solid transparent;
+    border-radius: 50%;
+    background: black padding-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+/* Card or icon hover: icon rotates */
+.module-detail-card:hover span.plus-icon {
+    transform: rotate(-45deg);
+}
+
+/* Icon hover: cancel every card hover effect */
+.module-detail-card:hover:has(.plus-icon:hover) {
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+
+.module-detail-card .plus-icon::before,
+.module-detail-card .plus-icon::after {
+    content: "";
+    position: absolute;
+    background: white;
+}
+
+.module-detail-card .plus-icon::before {
+    width: 18px;
+    height: 2.2px;
+}
+
+.module-detail-card .plus-icon::after {
+    width: 2.2px;
+    height: 18px;
+}
+
+/* ---------- Card text ---------- */
+.module-inner-card h5 {
+    font-family: "Work Sans", sans-serif;
+    font-size: 22px;
+    line-height: 30px;
+    font-weight: 400;
+    text-align: left;
+}
+
+.module-inner-card ul {
+    margin-bottom: 0;
+    padding: 0.2rem 1rem 0.2rem 2rem;
+    background: #F5F5F5;
+    border-radius: 16px;
+    text-align: left;
+}
+
+.module-inner-card ul li {
+    font-family: "Work Sans", sans-serif;
+    font-size: 16px;
+    line-height: 28px;
+    font-weight: 400;
+    color: #4C4C4C !important;
+}
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+
+/* High-density tablets */
+@media only screen and (min-device-width: 1024px) and (max-device-width: 1366px) and (-webkit-min-device-pixel-ratio: 2) {
+    .left-innovation-modules h3 {
+        font-size: 28px !important;
+    }
+
+    .left-innovation-modules .nav-link {
+        font-size: 19px !important;
+    }
+}
+
+@media only screen and (min-width: 992px) and (max-width: 1365px) {
+    .left-innovation-modules h3 {
+        font-size: 24px !important;
+    }
+
+    .left-innovation-modules .nav-link {
+        font-size: 16px !important;
+    }
+
+    .module-inner-card h5 {
+        font-size: 16px;
+    }
+}
+
+@media only screen and (min-width: 1200px) and (max-width: 1400px) {
+    .innovation-modules {
+        padding: 3rem 0 !important;
+    }
+}
+
+@media (min-width: 1441px) {
+    .innovation-modules {
+        max-width: 100% !important;
+    }
+}
+
+/* Mobile uses its own component */
+@media (max-width: 768px) {
+    .innovation-modules {
+        display: none;
+    }
+}
+
+.module-detail-card:hover {
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+/* Hover is read from the static parent; icon hover is excluded */
+.module-card:hover .module-detail-card:not(:has(.plus-icon:hover)) {
+    transform: scale(0.95, 0.96) !important;
+}
+
+.module-card:hover span.plus-icon {
+    transform: rotate(-45deg);
+}
+

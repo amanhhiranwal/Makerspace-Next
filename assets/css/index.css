@@ -1388,10 +1388,20 @@
        text-align: left;
    }
 
-   .module-detail-card:hover {
-       transform: scaleX(0.95) scaleY(0.96);
-       box-shadow: inset 0 6px 15px rgba(189, 188, 188, 0.2);
-   }
+  /* Cancel any old hover rule on the card itself */
+.module-detail-card:hover {
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+/* Hover is read from the static parent; icon hover is excluded */
+.module-card:hover .module-detail-card:not(:has(.plus-icon:hover)) {
+    transform: scale(0.95, 0.96) !important;
+}
+
+.module-card:hover span.plus-icon {
+    transform: rotate(-45deg);
+}
 
    .connect-video {
        width: 998px;

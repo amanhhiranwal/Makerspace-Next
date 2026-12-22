@@ -4,6 +4,7 @@ import { asset } from "@/lib/assets";
 import { cx } from "@/lib/cx";
 import { ModuleCard } from "./ModuleCard";
 import { ModuleModal } from "./ModuleModal";
+import './InnovationModules.css'
 
 /**
  * Desktop Innovation Modules: module tabs on the left (auto-advanced by the page
