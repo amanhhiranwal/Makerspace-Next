@@ -3275,3 +3275,21 @@
 
 
 
+/* Image fills its column, so its left edge lines up */
+/* .tab-contents .schools-left img {
+  width: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 768px) {
+  .tab-contents .row {
+    margin-inline: 0;
+  }
+  .tab-contents .row > * {
+    padding-inline: 0 !important;
+  }
+  .tab-contents .schools-left,
+  .tab-contents .schools-left img {
+    max-width: 100% !important;
+  }
+} */
