@@ -131,16 +131,16 @@ h6 {
   }
 }
 /* Blurred background when video modal opens */
-/* body.modal-open .modal-backdrop.show {
+body.modal-open .modal-backdrop.show {
     opacity: 1 !important;
     background: rgba(0, 0, 0, 0.45) !important;
 
     backdrop-filter: blur(10px) !important;
     -webkit-backdrop-filter: blur(10px) !important;
-} */
+}
 
 /* Blurred background when video modal opens */
-body.modal-open .modal-backdrop.show {
+/* body.modal-open .modal-backdrop.show {
     position: fixed;
     inset: 0;
     background: rgb(33 33 33 / 21%) !important;
@@ -148,4 +148,19 @@ body.modal-open .modal-backdrop.show {
     -webkit-backdrop-filter: blur(2px) !important;
     opacity: 1 !important;
     transition: opacity 0.35s;
-}
+} */
+
+  .innovation-fade-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgb(33 33 33 / 21%);
+        backdrop-filter: blur(2px);
+        z-index: 1000;
+        transition: opacity 0.35s;
+        opacity: 0;
+        pointer-events: none;
+          background: rgba(0, 0, 0, 0.45) !important;
+
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+    }
